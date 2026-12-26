@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Only this page's own script may run. If you change anything inside the script, the sha256 value must be worked out again, or the page stays blank. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2lQoS871ErCll9+sSU40gpxcoQFdaVNrn7GXFbWEjQI=' https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src data:; img-src https: http: data: blob:; media-src https: http: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SrGgftnCivsn/dUPYBrfgK8f1ijfTqKtfJWghMh6a6M=' https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src data:; img-src https: http: data: blob:; media-src https: http: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jed TemPad</title>
 <!-- version 35 -->
@@ -3127,7 +3127,7 @@ function eLon(x){return((x+180)%360+360)%360-180}
 // (M1, M5, X1, X10, X20) into 15, 22, 25, 35 and 38 MHz.
 function eRadio(p){if(!eD.dr)return 0;var i=Math.round((eLon(p[0])+178)/4),j=Math.round((89-p[1])/2);i=(i+90)%90;return(eD.dr[Math.max(0,Math.min(89,j))]||[])[i]||0}
 function eGlow(p){if(!eD.ov)return 0;var x=Math.round((eLon(p[0])+360)%360/3)%120,y=Math.max(0,Math.min(60,Math.round((p[1]+90)/3)));return eD.ov[x*61+y]||0}
-function eAtPlace(p){var g=eG(),st=0,i,m=Math.abs(eMag(p)),f=eRadio(p);for(i=1;i<=g;i++)if(m>=EREACH[i])st=Math.max(st,i);if(g&&m>=EREACH[g])st=g;var rd=f>=37.9?5:f>=34.9?4:f>=24.9?3:f>=21.5?2:f>=14.9?1:0;return{st:st,rd:rd,f:f,lv:Math.max(st,rd),glow:eGlow(p),m:m}}
+function eAtPlace(p){var g=eG(),st=0,i,m=Math.abs(eMag(p)),f=eRadio(p);for(i=1;i<=g;i++)if(m>=EREACH[i])st=Math.max(st,i);if(g&&m>=EREACH[g])st=g;var rd=f>=37.9?5:f>=34.9?4:f>=24.9?3:f>=21.95?2:f>=14.9?1:0;return{st:st,rd:rd,f:f,lv:Math.max(st,rd),glow:eGlow(p),m:m}}
 function eGet(u,text,ok,k){var x=new XMLHttpRequest();x.open('GET',EURL+u);x.timeout=30000;function bad(){eErr[k]=1;eList()}x.onerror=x.ontimeout=bad;x.onload=function(){try{if(x.status!==200)throw 0;ok(text?x.responseText:JSON.parse(x.responseText));eErr[k]=0}catch(e){return bad()}eList()};x.send()}
 function eLoad(page){
   if(document.hidden||navigator.onLine===false)return;var n=Date.now();
