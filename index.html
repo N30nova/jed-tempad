@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Only this page's own script may run. If you change anything inside the script, the sha256 value must be worked out again, or the page stays blank. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vkcAc6kMjqNAOYFfCbXYIbYZtWdXYq2BnAEOtwYEcuo=' https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src data:; img-src https: http: data: blob:; media-src https: http: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xU4Kd/FD2YP/MkXJQ+9hvT4sxOW/W/1A4L15jpA9snA=' https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src data:; img-src https: http: data: blob:; media-src https: http: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jed TemPad</title>
 <!-- version 35 -->
@@ -2473,9 +2473,9 @@ $('mapbtn').onclick=function(){mapOn=!mapOn;save('map',mapOn?'1':'0');labels();p
 // World alert map: disease outbreaks from WHO, ongoing armed conflicts from Wikipedia's list, and disasters from GDACS and USGS.
 // Marks sit on the capital city of the first country named, except disasters, which use their own position.
 var GL='AAAAAAAAAAA/+AAf/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////54AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//3/////gAAB+AAYAAAAPAAAAAAAAAAAAAAAAEO3/8/////+AAAfwAAAAAAAD8AAAAAAAAAAAAAADEAcfwf////+AAADAAAAAAAAAOAAAAAAAAAAAAAAE/jr/gAf///+AAAAAAAAPwAA//8AAfAAAAAAAAAAfMAPeAAD///+AAAAAAAA4AAH//wAAAAAAAAAAAAA//z8/4AB///4AAAAAAABwDA/////wHgAAAgAGAAAd/4s//gB///4AAAABgABwH//////7/+AAAAB//4/8/8+Hv4A///wAAAA/8AADH//////////8+wH//////8/vH8Af/+AAAAD//5j//v////////////D////////+B/g//gAAAAH//5///////////////fP////////8P/Af8AP4AAf7+H///////////////AA////////vB+Af4ADgAA/3////////////////+AD///////8CPMAPwAAAAH/P////////////////+AH///////4APwADwAAAAH/P//////////////z/gAA/QH////4APzAAAAAAAH/D/////////////9jgAAAPAA////8AP/gAAAAAMAeD////////////8AHgAAAYAAP////wH/gAAAAAOBuP////////////wAPgAABAAAH////+f/8AAAAA3B5/////////////gAfAAAAAAAT////+f/+AAAAA3H///////////////AOAAAAAAAB///////+AAAAAnv///////////////AIAAAAAAAB///////2AAAAAE///////////////9AAAAAAAAAA//////+HgAAAAH////////////////AAAAAAAAAAf/////+BgAAAAD///////////////7AAAAAAAAAAf//////wAAAAAB///zfx/////////wAAAAAAAAAAf/////6AAAAAAB/7/gfz/////////jgAAAAAAAAAf/////gAAAAAA/wc/gHx////////+HAAAAAAAAAAf/////gAAAAAA/wPf//4////////4EAAAAAAAAAAf////+AAAAAAA/Bjd//5///////3wGAAAAAAAAAAP////8AAAAAAA/AGM//4///////hwEAAAAAAAAAAP////8AAAAAAA+fkI//////////4wcAAAAAAAAAAH////8AAAAAAAP/gAA/////////wz8AAAAAAAAAAB////wAAAAAAAf/gAB/////////4HgAAAAAAAAAAA////gAAAAAAA//8cB/////////4EAAAAAAAAAAAA////AAAAAAAB//////////////4AAAAAAAAAAAAAX/5DAAAAAAAB//////z///////8AAAAAAAAAAAAAb/gBgAAAAAAH//////7///////4AAAAAAAAAAAAAF/gBgAAAAAAP////+/8P//////wAAAAAAAAAAAAAE/gAAAAAAAAP/////f+wP/////oAAAAAAAAAAAAACfgBgAAAAAAf/////P/8D/////IAAAAAAAAAAAAAAfgQ4AAAAAAf/////v/8D//f/4AAAAAAAAAAAAAAAPxwMAAAAAAf/////v/4A/8P+QAAAAAAAAAAAAAAAP7wBwAAAAAf/////n/wA/wP+wAAAAAAAAAAAAAAAD/gAAAAAAAf/////z/gAfgH/AMAAAAAAAAAAAAAAAX8AAAAAAAf/////7+AAfAF/AIAAAAAAAAAAAAAAAB+AAAAAAA///////4AAfAB/gMAAAAAAAAAAAAAAAAcAAAAAAAf//////AAAPAB/gKAAAAAAAAAAAAAAAAMD4AAAAAf/////+cAAOAAvgHAAAAAAAAAAAAAAAAGH/wAAAAP//////8AAGABCACAAAAAAAAAAAAAAAAD//4AAAAH//////8AAFABgADAAAAAAAAAAAAAAAAAP/8AAAAD//////4AABgAwABAAAAAAAAAAAAAAAAAP//gAAAB/H////4AAAACYDgAAAAAAAAAAAAAAAAAP//wAAAAAA////wAAAADYDgAAAAAAAAAAAAAAAAAf//4AAAAAA////gAAAAB4PgAAAAAAAAAAAAAAAAAf//4AAAAAA///+AAAAAA8/uQAAAAAAAAAAAAAAAA///+AAAAAA///8AAAAAAYfIGAAAAAAAAAAAAAAAA////gAAAAA///4AAAAAAcfcDcAAAAAAAAAAAAAAA////+AAAAAf//4AAAAAAOCcj/BAAAAAAAAAAAAAA/////AAAAAP//wAAAAAAGAEAf3AAAAAAAAAAAAAA/////gAAAAP//wAAAAAAD4AAPwAAAAAAAAAAAAAAf////gAAAAP//wAAAAAAAeggPYAAAAAAAAAAAAAAP////AAAAAH//4AAAAAAAADAAMAAAAAAAAAAAAAAP///+AAAAAH//4AAAAAAAAAAAAAAAAAAAAAAAAAAH///+AAAAAH//4IAAAAAAAAHjAAAAAAAAAAAAAAAH///8AAAAAP//4MAAAAAAAAvjAAAAAAAAAAAAAAAD///8AAAAAP//48AAAAAAAB/jgAEAAAAAAAAAAAAA///8AAAAAP//x4AAAAAAAH/7gAAAAAAAAAAAAAAAf//8AAAAAP//B4AAAAAAAH//wAAAAAAAAAAAAAAAf//4AAAAAH/+B4AAAAAAAf//4AAAAAAAAAAAAAAAf//4AAAAAH//BwAAAAAAD///8AIAAAAAAAAAAAAAf//wAAAAAH//BwAAAAAAD///+AAAAAAAAAAAAAAAf/+AAAAAAD/+BwAAAAAAD////AAAAAAAAAAAAAAAf/8AAAAAAD/8AAAAAAAAD////AAAAAAAAAAAAAAA//8AAAAAAD/8AAAAAAAAD////AAAAAAAAAAAAAAA//4AAAAAAB/4AAAAAAAAD////AAAAAAAAAAAAAAA//wAAAAAAA/wAAAAAAAAB////AAAAAAAAAAAAAAA//gAAAAAAA/gAAAAAAAAB/j//AAAAAAAAAAAAAAA//gAAAAAAA/AAAAAAAAAB+A/+AAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAgAP+AAQAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAH8AAIAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAD4AAOAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAA4AA4AAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAYAAwAAAAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',gMode='all',gView={x:20,y:18,z:1},gPick='',gData={o:null,c:null,oa:0,ca:0},gBusy={},gT=0,gLand=null,gWhere=null;
-try{var gs=JSON.parse(load('globe','null'));if(gs&&gs.oa!==undefined)gData=gs}catch(e){}
+try{var gs=JSON.parse(load('globe','null'));if(gs&&gs.oa!==undefined)gData=gs;if(gData.o&&!gData.o.some(function(x){return x.p&&x.p.length}))gData.oa=0}catch(e){}
 var ALSO={'Democratic Republic of the Congo':'DR Congo','Democratic Republic of Congo':'DR Congo','Republic of the Congo':'Congo','Viet Nam':'Vietnam','Lao People’s Democratic Republic':'Laos',"Côte d'Ivoire":'Ivory Coast','Côte d’Ivoire':'Ivory Coast','Türkiye':'Turkey','Republic of Korea':'South Korea','Occupied Palestinian Territory':'Palestine','Somaliland':'Somalia','UK':'United Kingdom','Great Britain':'United Kingdom','Cabo Verde':'Cape Verde','The Gambia':'Gambia','Burma':'Myanmar','East Timor':'Timor-Leste','Kashmir':'India','Syrian Arab Republic':'Syria','Russian Federation':'Russia','Kingdom of Saudi Arabia':'Saudi Arabia','United States of America':'United States','Sahel':'Mali'};
-function gPlaces(t){
+function gLands(t){
   if(!gWhere){gWhere=landList('All').map(function(x){return[x.n,x]});var by={};gWhere.forEach(function(x){by[x[0]]=x[1]});Object.keys(ALSO).forEach(function(k){if(by[ALSO[k]])gWhere.push([k,by[ALSO[k]]])});gWhere=gWhere.filter(function(x){return x[0]});gWhere.sort(function(a,b){return b[0].length-a[0].length})}
   var o=[];gWhere.forEach(function(w){var i=t.indexOf(w[0]);if(i<0||/[A-Za-z]/.test(t.charAt(i-1))||/[a-z]/.test(t.charAt(i+w[0].length)))return;t=t.slice(0,i)+w[0].replace(/./g,'#')+t.slice(i+w[0].length);if(!o.some(function(x){return x.l===w[1]}))o.push({i:i,l:w[1]})});
   return o.sort(function(a,b){return a.i-b.i});
@@ -2484,17 +2484,22 @@ function gText(h){var d=new DOMParser().parseFromString(h||'','text/html').body.
 function gSave(){save('globe',JSON.stringify(gData))}
 function gOut(){
   if(gBusy.o||Date.now()-gData.oa<3*36e5)return;gBusy.o=1;
-  getJSON('https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDate%20desc&$top=30&$select=Title,OverrideTitle,PublicationDate,Summary,ItemDefaultUrl',function(j){
+  function take(j){if(!Array.isArray(j.value))throw 0;
     gBusy.o=0;var seen={},o=[];
     (j.value||[]).forEach(function(x){
       var t=(x.OverrideTitle||x.Title||'').trim(),d=Date.parse(x.PublicationDate);if(!t||/WHO.s |Activities|Multi-|Report/.test(t)&&!/outbreak/i.test(t)||Date.now()-d>120*864e5)return;
-      var w=gPlaces(t),cut=w.length?t.slice(0,w[0].i).replace(/(\s+in|\s+the)?[\s,–—-]*(the\s*)?$/i,''):t.replace(/\s*[-–]\s*[^-–]*$/,''),place=w.length?w.map(function(z){return z.l.n}).join(', '):(t.match(/[-–]\s*([^-–]+)$/)||[])[1]||'Several places',k=cut.toLowerCase().replace(/\(.*\)|virus|disease|infection|[^a-z]/g,'')+'|'+(w.length?w[0].l.n:place);
+      var w=gLands(t),cut=w.length?t.slice(0,w[0].i).replace(/(\s+in|\s+the)?[\s,–—-]*(the\s*)?$/i,''):t.replace(/\s*[-–]\s*[^-–]*$/,''),place=w.length?w.map(function(z){return z.l.n}).join(', '):(t.match(/[-–]\s*([^-–]+)$/)||[])[1]||'Several places',k=cut.toLowerCase().replace(/\(.*\)|virus|disease|infection|[^a-z]/g,'')+'|'+(w.length?w[0].l.n:place);
       if(seen[k])return;seen[k]=1;var z=gText(x.Summary);
       o.push({k:'o',id:'o'+k,t:cut||t,w:place,d:d,p:w.map(function(q){return[q.l.lo,q.l.la]}),s:z.length>320?z.slice(0,320).replace(/\s+\S*$/,'')+'…':z,u:/^\/[\w-]+$/.test(x.ItemDefaultUrl||'')?'https://www.who.int/emergencies/disease-outbreak-news/item'+x.ItemDefaultUrl:''});
     });
-    if(o.length){gData.o=o;gData.oa=Date.now();gSave()}gList();
-  },function(){gBusy.o=0;gBusy.of=1;gList()});
+    if(o.length){gData.o=o;gData.oa=Date.now();gBusy.of=0;gSave()}gList();
+  }
+  getJSON('https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDate%20desc&$top=30&$select=Title,OverrideTitle,PublicationDate,Summary,ItemDefaultUrl',take,function(){gCopy('who',function(l){take({value:l})},function(){gBusy.o=0;gBusy.of=1;gList()})});
 }
+// If WHO or Wikipedia does not answer, the copy that this project's own collector keeps is used
+function gCopy(k,ok,bad){getJSON(nwUrl('world.json')+'?h='+Math.floor(Date.now()/36e5),function(j){if(!j[k]||!Array.isArray(j[k].l)||!j[k].l.length)throw 0;ok(j[k].l)},bad)}
+function gWarRows(l){var o=[];l.forEach(function(r){if(!Array.isArray(r)||r.length<4)return;var n=String(r[2]).slice(0,140),t=String(r[3]),y=/^\d{4}$/.test(r[1])?r[1]:'',w=gLands((/Sahel/.test(n)?'Sahel, ':'')+t);if(!n||!w.length)return;o.push({k:'c',id:'c'+n+y,t:n,w:w.slice(0,5).map(function(z){return z.l.n}).join(', ')+(w.length>5?' and '+(w.length-5)+' more':''),lv:r[0]===3?3:r[0]===2?2:1,s:(r[0]===3?'Major war':r[0]===2?'War':'Conflict')+(y?', since '+y:''),p:[[w[0].l.lo,w[0].l.la]]})});return o}
+function gWarCopy(){gBusy.c=1;function no(){gBusy.c=0;gBusy.cf=1;gList()}gCopy('war',function(l){var o=gWarRows(l);if(o.length<5)throw 0;gBusy.c=gBusy.cf=0;gData.c=o;gData.ca=Date.now();gSave();gList()},no)}
 function gWar(){
   if(gBusy.c||Date.now()-gData.ca<20*36e5)return;gBusy.c=1;
   getJSON('https://en.wikipedia.org/w/api.php?action=parse&page=List_of_ongoing_armed_conflicts&prop=text&format=json&formatversion=2&origin=*',function(j){
@@ -2504,14 +2509,14 @@ function gWar(){
       [['conflicts10000',3,'Major war'],['conflicts1000',2,'War'],['conflicts100',1,'Conflict']].forEach(function(q){
         var t=d.getElementById(q[0]);if(!t)return;[].forEach.call(t.querySelectorAll('tr'),function(tr){
           var c=tr.querySelectorAll('td');if(c.length<4)return;var li=c[1].querySelector('li')||c[1];[].forEach.call(li.querySelectorAll('ul,sup,style,br'),function(e){e.remove()});[].forEach.call(c[3].querySelectorAll('sup,style'),function(e){e.remove()});
-          var n=li.textContent.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim(),w=gPlaces((/Sahel/.test(n)?'Sahel, ':'')+c[3].textContent.replace(/\s+/g,' '));if(!n||!w.length)return;
+          var n=li.textContent.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim(),w=gLands((/Sahel/.test(n)?'Sahel, ':'')+c[3].textContent.replace(/\s+/g,' '));if(!n||!w.length)return;
           var y=(c[0].textContent.match(/\d{4}/)||[''])[0];
           o.push({k:'c',id:'c'+n+y,t:n,w:w.slice(0,5).map(function(z){return z.l.n}).join(', ')+(w.length>5?' and '+(w.length-5)+' more':''),lv:q[1],s:q[2]+(y?', since '+y:''),p:[[w[0].l.lo,w[0].l.la]]});
         });
       });
     }catch(e){}
-    if(o.length>5){gData.c=o;gData.ca=Date.now();gSave()}else gBusy.cf=1;gList();
-  },function(){gBusy.c=0;gBusy.cf=1;gList()});
+    if(o.length>5){gData.c=o;gData.ca=Date.now();gBusy.cf=0;gSave();gList()}else gWarCopy();
+  },gWarCopy);
 }
 function gDis(){var seen={},a=(Date.now()-newsAt.g<216e5?gd:[]).concat(gx,Date.now()-newsAt.q<216e5?qa.filter(function(q){return q.m>=5||q.km<3000}):[]);a=a.filter(function(x){if(!x.p||seen[x.id])return false;seen[x.id]=1;return true}).map(function(x){return{k:'d',id:'d'+x.id,t:x.t,w:'',s:x.s,lv:x.lv,p:[x.p],x:x.x,g:x.x?dJudge(x.x):null,km:x.km}});return a.sort(function(p,q){return(q.g?q.g.d:0)-(p.g?p.g.d:0)||p.km-q.km})}
 function gBase(m){var o=gData.o||[],c=gData.c||[],d=gDis();return m==='o'?o:m==='c'?c:m==='d'?d:o.concat(c,d)}
@@ -3079,7 +3084,7 @@ natOn.card=function(e){
   if(e.k==='wait'&&cd&&cd.k!=='lost')return;if(e.k==='cepas'){var r=null;try{r=cdRead(e.purse,e.log)}catch(x){}cd=r&&isFinite(r.bal)?{k:'cepas',r:r}:{k:'other'}}else if(e.k==='value'){var w=null;try{w=cdWorld(e.c,e.raw)}catch(x){}cd=w?{k:'value',o:w}:{k:'other'}}else if(e.k==='locked')cd={k:'locked',t:e.t};else cd={k:e.k,items:Array.isArray(e.items)?e.items:[]};cdDraw();$('cdbox').scrollTop=0};
 // Virus page, Singapore side. Dengue clusters: NEA, through data.gov.sg. Weekly numbers: Communicable Diseases Agency (CDA) bulletin.
 // Starting numbers are from the week 49 bulletin. Newer bulletins replace them when the device can read CDA's site.
-var vData={d:null,da:0,w:null,wa:0,n:null},vErr={},vBusy={},vPick='',vv=null,vT=0,vOld=false;
+var vData={d:null,da:0,w:null,wa:0,n:null},vErr={},vBusy={},vPick='',vv=null,vbT=0,vOld=false;
 var VSEED={wk:49,yr:2026,when:'6 to 12 Dec 2026',flu:28,cov:1,uri:[2517,2450],r:{'Dengue Fever':[111,38,115,3310,3860],'Chikungunya Fever':[0,0,0,8,33],'Zika Virus Infection':[0,0,0,10,16],'Measles':[1,0,0,61,22],'Mumps':[2,8,3,190,235],'Mpox':[4,0,null,80,21],'Rubella':[0,0,0,0,0],'Acute Hepatitis A':[0,1,1,77,71],'Acute Hepatitis E':[1,2,1,83,55],'Acute Hepatitis B':[0,1,0,29,25],'Avian Influenza':[0,0,0,0,0],'Middle East Respiratory Syndrome':[0,0,0,0,0],'Nipah Virus Infection':[0,0,0,0,0],'Ebola Disease':[0,0,0,0,0],'Yellow Fever':[0,0,0,0,0],'Japanese Encephalitis':[0,0,0,0,0]},p:{'Hand, Foot and Mouth Disease':[21,11],'Chickenpox':[4,2]}};
 VSEED.uri=[2517,null];VSEED.p={'Hand, Foot and Mouth Disease':[21,null],'Chickenpox':[4,null]};
 var VSHOW=[['Dengue Fever','Dengue'],['Measles','Measles'],['Mpox','Mpox'],['Mumps','Mumps'],['Chikungunya Fever','Chikungunya'],['Zika Virus Infection','Zika'],['Acute Hepatitis A','Hepatitis A'],['Acute Hepatitis E','Hepatitis E'],['Acute Hepatitis B','Hepatitis B'],['Rubella','Rubella'],['Avian Influenza','Bird flu'],['Middle East Respiratory Syndrome','MERS'],['Nipah Virus Infection','Nipah'],['Ebola Disease','Ebola'],['Yellow Fever','Yellow fever'],['Japanese Encephalitis','Japanese encephalitis']];
@@ -3146,11 +3151,11 @@ function virusPage(){
   c.onpointerdown=function(e){at=[e.clientX,e.clientY];mv0=0;try{c.setPointerCapture(e.pointerId)}catch(x){}};
   c.onpointermove=function(e){if(!at)return;var dx=e.clientX-at[0],dy=e.clientY-at[1],k=c.getBoundingClientRect().width/c.clientWidth||1;mv0+=Math.abs(dx)+Math.abs(dy);if(mv0<8)return;var S=vScale()*k;vv.x=Math.max(103.6,Math.min(104.05,vv.x-dx/S));vv.y=Math.max(1.2,Math.min(1.48,vv.y+dy/S));at=[e.clientX,e.clientY];vDraw()};
   c.onpointerup=function(e){if(!at)return;at=null;if(mv0>=8)return;var r=c.getBoundingClientRect(),k=c.clientWidth/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,best=null;(vData.d||[]).forEach(function(q){var a=vXY(q.p),d=Math.pow(a[0]-x,2)+Math.pow(a[1]-y,2);if(d<900&&(!best||d<best.d))best={d:d,n:q.n}});vPick=best?best.n:'';vList(true)};c.onpointercancel=function(){at=null};
-  vLoad();vList();clearTimeout(vT);vBeat();
+  vLoad();vList();clearTimeout(vbT);vBeat();
 }
 function vScale(){var c=$('vcv');return Math.min(c.clientWidth/.42,c.clientHeight/.25)*vv.z}
 function vXY(p){var c=$('vcv'),S=vScale();return[c.clientWidth/2+(p[0]-vv.x)*S,c.clientHeight/2-(p[1]-vv.y)*S]}
-function vBeat(){clearTimeout(vT);if(city!=='virus'||!$('vcv'))return;if(!document.hidden&&$('sos').hidden&&$('huge').hidden)vDraw();vT=setTimeout(vBeat,anim?700:3000)}
+function vBeat(){clearTimeout(vbT);if(city!=='virus'||!$('vcv'))return;if(!document.hidden&&$('sos').hidden&&$('huge').hidden)vDraw();vbT=setTimeout(vBeat,anim?700:3000)}
 function vDraw(){
   var c=$('vcv');if(!c||city!=='virus')return;var w=c.clientWidth,h=c.clientHeight,D=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;if(c.width!==Math.round(w*D)||c.height!==Math.round(h*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}
   var x=c.getContext('2d'),on=Date.now()%1400<800;x.setTransform(D,0,0,D,0,0);x.fillStyle='#04080a';x.fillRect(0,0,w,h);
