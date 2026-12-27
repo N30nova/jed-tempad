@@ -14,8 +14,9 @@ try: CACHE = json.load(open('old/cache.json'))
 except Exception: CACHE = {}
 PG, GEO = CACHE.setdefault('pages', {}), CACHE.setdefault('geo', {})
 
+ME = {'User-Agent': 'JedTemPad/1.0 (https://github.com/N30nova/jed-tempad)', 'Accept': 'application/json, */*'}
 def get(u, data=None, t=30):
-    with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=t) as r: return r.read(12_000_000).decode('utf-8', 'replace')
+    with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=ME if 'openstreetmap' in u or 'overpass' in u else UA), timeout=t) as r: return r.read(12_000_000).decode('utf-8', 'replace')
 def clean(s, n): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]*>', ' ', html.unescape(str(s or ''))))).strip()[:n]
 def web(u): return u if isinstance(u, str) and re.fullmatch(r'https://[A-Za-z0-9.-]+(/[^\s"<>]*)?', u) and len(u) < 500 else ''
 def og(s):
@@ -205,7 +206,7 @@ def videos():
 SHOP = 'Animate|Mandarake|Jump Shop|Pok[eé]mon Center|Lashinbang|Suruga-?ya|Melonbooks|Toranoana|K-BOOKS|Kotobukiya|Volks|Donguri|Gundam Base|AmiAmi|Gamers|Animega|アニメイト|まんだらけ|ジャンプショップ|ポケモンセンター|らしんばん|駿河屋|メロンブックス|とらのあな|コトブキヤ|ボークス|どんぐり共和国|ガンダムベース|アニメガ|あみあみ|ゲーマーズ'
 def shops():
     w = OLD.get('sh') or {}
-    if len(w.get('l', [])) > 60 and T - w.get('at', 0) < 7 * 864e5: return w['l']
+    if len(w.get('l', [])) >= 40 and T - w.get('at', 0) < 7 * 864e5: return w['l']
     Q = ['nwr["shop"="anime"];', 'nwr["shop"](24,122,46,146)["name"~"^(%s)"];' % SHOP, 'nwr["shop"](24,122,46,146)["name:en"~"^(%s)",i];' % SHOP.split('|アニ')[0],
          'nwr["shop"](1.15,103.6,1.48,104.1)["name"~"anime|animate|hobby|gundam|figure|otaku|manga|kinokuniya|pok[eé]mon|gacha|gashapon|trading card|comics",i];',
          'nwr["shop"](3,99,24,122)["name"~"animate|アニメイト|安利美特|gundam base|jump shop|mandarake|toranoana|melonbooks",i];']
@@ -214,7 +215,7 @@ def shops():
         for h in ('overpass-api.de', 'overpass.private.coffee', 'overpass-api.de'):
             try:
                 E = json.loads(get('https://%s/api/interpreter' % h, urllib.parse.urlencode({'data': '[out:json][timeout:120];(%s);out center tags;' % q}).encode(), 150))['elements']; print('shops', n, h, len(E)); break
-            except Exception as x: print('shops', n, h, repr(x)[:70]); E = []; time.sleep(20)
+            except Exception as x: print('shops', n, h, repr(x)[:70]); E = []; time.sleep(6)
         for x in E:
             t = x.get('tags', {}); c = x.get('center') or x; nm = clean(t.get('name:en') or t.get('name'), 70); ln = clean(t.get('name'), 70)
             if not nm or 'lat' not in c or t.get('disused:shop') or (n == 1 and re.match(r'Gamers|Volks', nm) and t.get('shop') in ('car', 'clothes')): continue
@@ -225,7 +226,21 @@ def shops():
             r = [nm + (' ' + br if br and br not in nm else ''), ln if ln != nm else '', a, round(c['lon'], 5), round(c['lat'], 5), clean(t.get('opening_hours'), 60), web(t.get('website') or t.get('contact:website') or '')]
             o.append(r)
         time.sleep(5)
-    if len(o) < 60: raise RuntimeError('too few shops: %d' % len(o))
+    if len(o) < 60:
+        # Second way: the map's own place search, one brand at a time
+        for q, cc in [(b, 'jp') for b in 'Animate,アニメイト,Mandarake,まんだらけ,Jump Shop,ジャンプショップ,Pokemon Center,ポケモンセンター,らしんばん,駿河屋,メロンブックス,とらのあな,K-BOOKS,コトブキヤ,ボークス,どんぐり共和国,ガンダムベース,アニメガ,あみあみ,ゲーマーズ'.split(',')] + [(b, 'sg') for b in 'anime,Animate,Gundam,hobby shop,Kinokuniya,Pokemon Center,gashapon,figure shop,card game shop,comics'.split(',')] + [(b, 'tw,hk,kr,th,my,cn,us,gb,fr') for b in ('animate', 'Gundam Base', 'Jump Shop', 'Mandarake')]:
+            time.sleep(1.3)
+            try: E = json.loads(get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&namedetails=1&addressdetails=1&extratags=1&layer=poi&countrycodes=' + cc + '&q=' + urllib.parse.quote(q)))
+            except Exception as x: print('shops place search', q, repr(x)[:60]); continue
+            for x in E:
+                if x.get('category') != 'shop' or cc == 'sg' and x.get('type') not in ('anime', 'toys', 'books', 'games', 'collector', 'model', 'hobby', 'gift', 'comics', 'video_games', 'trading_cards'): continue
+                N, A, X = x.get('namedetails') or {}, x.get('address') or {}, x.get('extratags') or {}
+                nm, ln = clean(N.get('name:en') or N.get('name') or x.get('name'), 70), clean(N.get('name') or x.get('name'), 70); k = (nm, round(float(x['lat']), 3), round(float(x['lon']), 3))
+                if not nm or k in seen: continue
+                seen.add(k); a = ', '.join(y for y in (clean((A.get('house_number', '') + ' ' if A.get('road') else '') + (A.get('road') or ''), 60), clean(A.get('city') or A.get('town') or A.get('province'), 40)) if y)
+                o.append([nm, ln if ln != nm else '', a, round(float(x['lon']), 5), round(float(x['lat']), 5), clean(X.get('opening_hours'), 60), web(X.get('website') or '')])
+        print('shops by place search', len(o))
+    if len(o) < 40: raise RuntimeError('too few shops: %d' % len(o))
     return o
 
 os.makedirs(OUT, exist_ok=True); R = {'at': T, 'ev': {}}
