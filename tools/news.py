@@ -9,8 +9,11 @@ FEEDS = ['https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml',
          'https://www.businesstimes.com.sg/rss/companies-markets']
 # Deals are news too
 def deal_titles():
-    try: return [x['t'] for x in json.load(open('old/deals.json'))['deals']['l']]
-    except Exception: return []
+    o = []
+    for f, g in (('deals', lambda j: j['deals']['l']), ('robots', lambda j: j['l'][:24])):
+        try: o += [x['t'] for x in g(json.load(open('old/%s.json' % f)))]
+        except Exception: pass
+    return o
 LANG = {'zh': 'zho_Hans', 'ms': 'zsm_Latn', 'ta': 'tam_Taml', 'id': 'ind_Latn', 'tl': 'tgl_Latn', 'hi': 'hin_Deva', 'ja': 'jpn_Jpan', 'ko': 'kor_Hang', 'es': 'spa_Latn', 'fr': 'fra_Latn'}
 
 def key(s):

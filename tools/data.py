@@ -192,6 +192,31 @@ def learn():
             time.sleep(1)
     print('dead links', bad); j['bad'] = bad; return j
 
+# ---- Robotics news: titles, a short first part, and the link to the full story
+BOT = re.compile(r'robot|humanoid|exoskeleton|prosthe|teleoperat|drone|quadruped|cobot|autonomous vehicle|self-driving|actuator|gripper|haptic', re.I)
+def robots():
+    o, seen = [], set()
+    for f, n, all_ in (('https://spectrum.ieee.org/feeds/topic/robotics.rss', 'IEEE Spectrum', 1), ('https://news.mit.edu/topic/mitrobotics-rss.xml', 'MIT News', 1), ('https://robohub.org/feed/', 'Robohub', 1), ('https://www.sciencedaily.com/rss/computers_math/robotics.xml', 'ScienceDaily', 0), ('https://blogs.nvidia.com/blog/category/robotics/feed/', 'NVIDIA', 1), ('https://techxplore.com/rss-feed/robotics-news/', 'Tech Xplore', 1)):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f, headers={'User-Agent': 'Mozilla/5.0 (JedTemPad hobby project; github.com)'}), timeout=30) as h: x = ET.fromstring(h.read(8_000_000))
+        except Exception as e: print(n, repr(e)[:80]); continue
+        k = 0
+        for i in x.iter('item'):
+            t = clean(i.findtext('title'), 160); u = web(i.findtext('link')); b = clean(i.findtext('description'), 2000)
+            try: d = parsedate_to_datetime(i.findtext('pubDate'))
+            except Exception: continue
+            if not t or not u or t.lower() in seen or (NOW - d).days > 45 or k >= 14 or not all_ and not BOT.search(t + ' ' + b[:400]): continue
+            seen.add(t.lower()); k += 1; b = b if len(b) <= 260 else b[:260].rsplit(' ', 1)[0] + '…'
+            o.append({'t': t, 'd': iso(d), 'u': u, 'f': n, 'x': b})
+        print(n, k)
+    if len(o) < 5: raise RuntimeError('too few robot stories')
+    return sorted(o, key=lambda z: z['d'], reverse=True)[:45]
+
+old = last('robots.json')
+try: B = {'at': ms, 'l': robots()}
+except Exception as e: print('robots kept', repr(e)[:120]); B = old
+if B: json.dump(B, open(os.path.join(OUT, 'robots.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 old = last('deals.json'); H = {}
 for n, f in (('deals', deals), ('learn', learn)):
     try: H[n] = {'at': ms, 'l': f()}

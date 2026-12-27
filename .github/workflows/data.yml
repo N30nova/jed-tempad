@@ -17,7 +17,7 @@ jobs:
       - name: Fetch the last copy
         run: |
           mkdir old
-          git fetch --depth=1 origin data && { git show FETCH_HEAD:market.json > old/market.json; git show FETCH_HEAD:events.json > old/events.json; git show FETCH_HEAD:world.json > old/world.json; git show FETCH_HEAD:deals.json > old/deals.json; } || true
+          git fetch --depth=1 origin data && { git show FETCH_HEAD:market.json > old/market.json; git show FETCH_HEAD:events.json > old/events.json; git show FETCH_HEAD:world.json > old/world.json; git show FETCH_HEAD:deals.json > old/deals.json; git show FETCH_HEAD:robots.json > old/robots.json; } || true
       - name: Collect
         run: python3 tools/data.py out
       # The data branch always holds one commit, so the project does not grow every hour
