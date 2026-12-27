@@ -91,6 +91,54 @@ def luma():
         time.sleep(1)
     return sorted(o, key=lambda x: (x['k'] != 'race', x['s']))[:45]
 
+from html.parser import HTMLParser
+VOID = {'br', 'img', 'hr', 'wbr', 'input', 'link', 'meta', 'col', 'source', 'area'}
+class Tree(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.top = self.now = ('root', {}, [], None)
+    def handle_starttag(self, t, a):
+        # A new row, cell or list item closes the one that was left open
+        for shut, stop in ((('td', 'th'), 'tr'), (('tr',), 'table'), (('li',), 'ul')):
+            if t in shut:
+                n = self.now
+                while n[3] and n[0] not in shut + (stop, 'table', 'ol'): n = n[3]
+                if n[0] in shut: self.now = n[3]
+        e = (t, dict(a), [], self.now); self.now[2].append(e)
+        if t not in VOID: self.now = e
+    def handle_endtag(self, t):
+        n = self.now
+        while n[3] and n[0] != t: n = n[3]
+        if n[3]: self.now = n[3]
+    def handle_data(self, d): self.now[2].append(d)
+def walk(n, t):
+    for c in n[2]:
+        if not isinstance(c, str):
+            if c[0] == t: yield c
+            yield from walk(c, t)
+def words(n, skip=()): return ''.join(c if isinstance(c, str) else '' if c[0] in skip else words(c, skip) for c in n[2])
+
+def wars():
+    u = 'https://en.wikipedia.org/w/api.php?action=parse&page=List_of_ongoing_armed_conflicts&prop=text&format=json&formatversion=2'
+    r = urllib.request.Request(u, headers={'User-Agent': 'JedTemPad/1.0 (https://github.com/N30nova/jed-tempad) python-urllib'})
+    with urllib.request.urlopen(r, timeout=40) as f: h = json.loads(f.read(9_000_000))['parse']['text']
+    t = Tree(); t.feed(h); o = []
+    for b in walk(t.top, 'table'):
+        lv = {'conflicts10000': 3, 'conflicts1000': 2, 'conflicts100': 1}.get(b[1].get('id'))
+        if not lv: continue
+        for tr in walk(b, 'tr'):
+            c = [x for x in tr[2] if not isinstance(x, str) and x[0] == 'td']
+            if len(c) < 4: continue
+            li = next(walk(c[1], 'li'), c[1]); y = re.search(r'\d{4}', words(c[0]))
+            n = clean(re.sub(r'\[[^\]]*\]', '', words(li, ('ul', 'sup', 'style'))), 140); w = clean(words(c[3], ('sup', 'style')), 600)
+            if n and w: o.append([lv, y.group(0) if y else '', n, w])
+    if len(o) < 8: raise RuntimeError('too few conflicts: %d' % len(o))
+    return o
+def who():
+    q = urllib.parse.urlencode({'$orderby': 'PublicationDate desc', '$top': 30, '$select': 'Title,OverrideTitle,PublicationDate,Summary,ItemDefaultUrl'}, quote_via=urllib.parse.quote, safe='$,')
+    o = [{**{k: clean(x.get(k), 200) for k in ('Title', 'OverrideTitle', 'PublicationDate', 'ItemDefaultUrl')}, 'Summary': clean(x.get('Summary'), 420)} for x in get('https://www.who.int/api/news/diseaseoutbreaknews?' + q)['value']]
+    if len(o) < 5: raise RuntimeError('too few outbreaks')
+    return o
+
 def last(name):
     for p in (name, os.path.join('old', name)):
         try: return json.load(open(p))
@@ -109,3 +157,10 @@ for n, f in (('devpost', devpost), ('ctf', ctf), ('code', code), ('luma', luma))
         print(n, 'kept', repr(e)[:120])
         if n in old and ms - old[n].get('at', 0) < 7 * 864e5: S[n] = old[n]
 if S: json.dump({'at': min(v['at'] for v in S.values()), 's': S}, open(os.path.join(OUT, 'events.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+old = last('world.json'); G = {}
+for n, f in (('who', who), ('war', wars)):
+    try: G[n] = {'at': ms, 'l': f()}; print(n, len(G[n]['l']))
+    except Exception as e:
+        print(n, 'kept', repr(e)[:120])
+        if n in old: G[n] = old[n]
+if G: json.dump(G, open(os.path.join(OUT, 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
