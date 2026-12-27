@@ -1,0 +1,27 @@
+name: Update prices and events
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: data
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the last copy
+        run: |
+          mkdir old
+          git fetch --depth=1 origin data && { git show FETCH_HEAD:market.json > old/market.json; git show FETCH_HEAD:events.json > old/events.json; } || true
+      - name: Collect
+        run: python3 tools/data.py out
+      # The data branch always holds one commit, so the project does not grow every hour
+      - name: Save
+        run: |
+          ls -l out
+          cd out && git init -q -b data && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Prices and events'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
