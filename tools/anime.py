@@ -57,13 +57,14 @@ def where(q):
         GEO[q] = [round(float(j[0]['lon']), 5), round(float(j[0]['lat']), 5)] if j else None
         return GEO[q]
     except Exception as e: LAST[0] = time.time(); print('geo', q[:40], repr(e)[:60]); return None
-where.left = 90
+where.left = 110
 
-def page(u, z, extra=None):
+START = time.time()
+def page(u, z, mod=None):
     """One event page: name, dates, place, picture"""
     c = PG.get(u)
-    if c and (c.get('no') or c.get('e', '') < TODAY or T - c['at'] < 3 * 864e5): return c
-    if page.left <= 0: return c
+    if c and (c['at'] > mod if mod else c.get('no') or c.get('e', '') < TODAY or T - c['at'] < 3 * 864e5): return c
+    if page.left <= 0 or time.time() - START > page.till: return c
     page.left -= 1; time.sleep(.7)
     try: s = get(u)
     except Exception as e: print('page', u[-50:], repr(e)[:60]); return c
@@ -81,7 +82,7 @@ def page(u, z, extra=None):
     if not b: PG[u] = {'at': T, 'no': 1}
     else: PG[u] = o
     return PG[u]
-page.left = 330
+page.left, page.till = 200, 0
 
 def ev(o, u, k, src, cc, at, off=''):
     r = {'t': o['t'], 'b': o['b'], 'e': o['e'], 'p': o['p'], 'c': cc, 'k': k, 'u': u, 'i': o.get('i', ''), 'x': o.get('x', ''), 's': src}
@@ -90,11 +91,16 @@ def ev(o, u, k, src, cc, at, off=''):
     return r
 
 def singapore():
-    U = [u for u in re.findall(r'<loc>(.*?)</loc>', get('https://acgevents.sg/sitemap.xml')) if re.fullmatch(r'https://acgevents\.sg/events/[a-z0-9-]+', u)]
-    if len(U) < 5: raise RuntimeError('no list')
+    # The site is slow, so a page is read again only after its own list says that it changed. Events on the front page come first
+    M = {}
+    for u, d in re.findall(r'<loc>(https://acgevents\.sg/events/[a-z0-9-]+)</loc>\s*<lastmod>([^<]+)', get('https://acgevents.sg/sitemap.xml')):
+        try: M[u] = int(datetime.fromisoformat(d.replace('Z', '+00:00')).timestamp() * 1000)
+        except Exception: pass
+    if len(M) < 5: raise RuntimeError('no list')
+    F = set(re.findall(r'/events/([a-z0-9-]+)', get('https://acgevents.sg/'))); page.till = time.time() - START + 420
     o = []
-    for u in U:
-        c = page(u, 8)
+    for u in sorted(M, key=lambda u: (u.split('/')[-1] not in F, -M[u])):
+        c = page(u, 8, M[u])
         if not c or c.get('no') or c['z'] or c['e'] < TODAY: continue
         m = re.search(r'\b(\d{6})\b', c['p']); at = where(('Singapore ' + m[1]) if m else c['p'].split(',')[0] + ', Singapore') or where(re.sub(r',.*', '', c['p']) + ', Singapore')
         if at and not (103.55 < at[0] < 104.15 and 1.13 < at[1] < 1.49): at = None
@@ -103,23 +109,27 @@ def singapore():
     return o
 
 def region():
-    s = get('https://nijimap.com/'); o = []
+    s = get('https://nijimap.com/'); o = []; page.till = time.time() - START + 120
     for u in sorted(set(re.findall(r'"url":"(https://nijimap\.com/[a-z0-9]{15})"', s))):
-        c = page(u, 8)
+        c = page(u, 0)                      # this list writes local time as if it were UTC
         if not c or c.get('no') or c['z'] or c['e'] < TODAY: continue
         cc = c['c'] if re.fullmatch('[A-Z]{2}', c['c']) else {'Malaysia': 'MY', 'Singapore': 'SG', 'Indonesia': 'ID'}.get(c['c'], '')
         d = dict(c); d['i'] = '' if c['i'].endswith('/banner.png') else c['i']; k = kind(c['t']); o.append(ev(d, u, 'con' if k == 'other' else k, 'nijimap.com', cc, c.get('g')))
     return o
 
 def japan():
-    U, o = {}, []
-    for n in (1, 2, 3):
-        for i in ET.fromstring(get('https://collabo-cafe.com/en/feed/' + ('' if n == 1 else '?paged=%d' % n)).strip()).iter('item'):
+    U, o = {}, []; page.till = time.time() - START + 360
+    for n in range(1, 4 if sum(k.startswith('https://collabo') for k in PG) > 150 else 10):
+        try: F = list(ET.fromstring(get('https://collabo-cafe.com/en/feed/' + ('' if n == 1 else '?paged=%d' % n)).strip()).iter('item'))
+        except Exception as e:
+            print('feed page', n, repr(e)[:60])
+            if n == 1: raise
+            break
+        for i in F:
             u = web((i.findtext('link') or '').strip())
             if '/en/events/' in u: U[u] = clean(i.findtext('title'), 180)
         time.sleep(1)
     if len(U) < 5: raise RuntimeError('no feed')
-    for u in U: PG.get(u) or None
     for u in list(U) + [u for u in PG if u.startswith('https://collabo-cafe.com/') and u not in U]:
         c = page(u, 9)
         if not c or c.get('no') or c['z'] or c['e'] < TODAY: continue
@@ -127,7 +137,12 @@ def japan():
         t = c.get('h') or c['t']; at = None; near = 0
         cc = 'JP' if c['c'] in ('JP', 'Japan', '') else c['c'] if re.fullmatch('[A-Z]{2}', c['c']) else ''
         if not re.search(r'nationwide|online|locations|stores|animate\b|convenience', c['p'].lower()):
-            at = where(', '.join(x for x in (c['p'], c['l'], 'Japan' if cc == 'JP' else c['c']) if x))
+            J = 'Japan' if cc == 'JP' else c['c']; R = re.sub(r' (Metropolis|Prefecture)$', '', c['r']); q = re.sub(r'\s*\(.*?\)|,.*$|\b(Lot|\d+(st|nd|rd|th)? Floor|\d+F|B\d+F?)\b.*$', '', c['p']).strip(' ,-')
+            if len(q) > 3: at = where(', '.join(x for x in (q, R, J) if x)) or where(q + ', ' + J)
+            # A venue found far from its own prefecture is somewhere else with the same name
+            if at and R:
+                h = where(R + ', ' + J)
+                if h and (abs(h[0] - at[0]) > 1.3 or abs(h[1] - at[1]) > 1.1): at = None
         if not at and (c['l'] or c['r']): at = where(', '.join(x for x in (c['l'], c['r'], 'Japan' if cc == 'JP' else c['c']) if x)); near = 1
         d = dict(c); d['t'] = t; d['p'] = ', '.join(dict.fromkeys(x for x in (c['p'], c['l'], c['r']) if x))
         r = ev(d, u, kind(t + ' ' + c['p']), 'collabo-cafe.com', cc, at)
@@ -138,7 +153,7 @@ def japan():
 # The largest shows. Each date was read on the organiser's own page, and is checked again on every run: if the page no longer shows it, the entry is marked
 BIG = [('Comic Market 109 (Comiket)', '2026-12-29', '2026-12-31', 'Tokyo Big Sight, Tokyo', 'JP', [139.7966, 35.6300], 'https://www.comiket.co.jp/info-a/TAFO/C109TAFO/index.html', r'December 29-31, 2026'),
        ('Comic Market 110 (Comiket)', '2027-08-14', '2027-08-15', 'Tokyo Big Sight, Tokyo', 'JP', [139.7966, 35.6300], 'https://www.comiket.co.jp/info-a/TAFO/C109TAFO/index.html', r'August 14-15, 2027'),
-       ('AnimeJapan 2027', '2027-03-27', '2027-03-28', 'INTEX Osaka, Osaka', 'JP', [135.4157, 34.6380], 'https://anime-japan.jp/en/', r'March 27 ?\(Sat\) ?- ?28'),
+       ('AnimeJapan 2027', '2027-03-27', '2027-03-28', 'INTEX Osaka, Osaka', 'JP', [135.4157, 34.6380], 'https://anime-japan.jp/en/about/', r'March 27 \[Sat\] - March 28 \[Sun\] 2027'),
        ('AFA Thailand 2027', '2027-05-29', '2027-05-30', 'Queen Sirikit National Convention Center, Bangkok', 'TH', [100.5595, 13.7237], 'https://animefestival.asia/', r'29-30 May 2027'),
        ('Creators Super Fest 2027', '2027-07-31', '2027-08-01', 'Suntec Singapore, Halls 403-405', 'SG', [103.8572, 1.2935], 'https://animefestival.asia/', r'31 Jul . 1 Aug 2027'),
        ('Anime Expo 2027', '2027-07-02', '2027-07-05', 'Los Angeles Convention Center, Los Angeles', 'US', [-118.2690, 34.0403], 'https://www.anime-expo.org/', r'July 2-5, 2027'),

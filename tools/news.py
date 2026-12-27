@@ -10,7 +10,7 @@ FEEDS = ['https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml',
 # Deals are news too
 def deal_titles():
     o = []
-    for f, g in (('deals', lambda j: j['deals']['l']), ('robots', lambda j: j['l'][:24])):
+    for f, g in (('deals', lambda j: j['deals']['l']), ('robots', lambda j: j['l'][:24]), ('anime', lambda j: j['ne']['l'][:24])):
         try: o += [x['t'] for x in g(json.load(open('old/%s.json' % f)))]
         except Exception: pass
     return o

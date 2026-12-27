@@ -16,3 +16,5 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(caches.open(KEEP).then(function (c) { return c.match(q.url).then(function (r) { return r || fetch(q).then(function (n) { if (n.ok && n.type !== 'opaque') c.put(q.url, n.clone()); return n; }); }); }));
   }
 });
+// A tapped task notification brings the open page to the front
+self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(function(l){return l.length?l[0].focus():self.clients.openWindow('./')}))});
