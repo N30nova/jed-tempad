@@ -207,7 +207,7 @@ SHOP = 'Animate|Mandarake|Jump Shop|Pok[eé]mon Center|Lashinbang|Suruga-?ya|Mel
 KINDS = {'anime', 'toys', 'books', 'games', 'game', 'video_games', 'collector', 'second_hand', 'hobby', 'model', 'gift', 'comics', 'music', 'trading_cards', 'art', 'video', 'yes', 'figures', 'doll', 'variety_store'}
 def shops():
     w = OLD.get('sh') or {}
-    if len(w.get('l', [])) >= 40 and T - w.get('at', 0) < 7 * 864e5: return w['l']
+    if len(w.get('l', [])) >= 40 and T - w.get('at', 0) < 7 * 864e5: return [x for x in w['l'] if not re.match(r'(?i)mangal', x[0])]
     Q = ['nwr["shop"="anime"];', 'nwr["shop"](24,122,46,146)["name"~"^(%s)"];' % SHOP, 'nwr["shop"](24,122,46,146)["name:en"~"^(%s)",i];' % SHOP.split('|アニ')[0],
          'nwr["shop"](1.15,103.6,1.48,104.1)["name"~"anime|animate|hobby|gundam|figure|otaku|manga|kinokuniya|pok[eé]mon|gacha|gashapon|trading card|comics",i];',
          'nwr["shop"](3,99,24,122)["name"~"animate|アニメイト|安利美特|gundam base|jump shop|mandarake|toranoana|melonbooks",i];']
@@ -247,7 +247,7 @@ def shops():
 os.makedirs(OUT, exist_ok=True); R = {'at': T, 'ev': {}}
 def part(n, f, old):
     t = time.time()
-    try: l = f(); print(n, len(l), '%.0f s' % (time.time() - t)); return {'at': old.get('at', T) if l is old.get('l') else T, 'l': l}
+    try: l = f(); print(n, len(l), '%.0f s' % (time.time() - t)); return {'at': old.get('at', T) if n == 'shops' and T - old.get('at', 0) < 7 * 864e5 else T, 'l': l}
     except Exception as e: print('KEPT', n, repr(e)[:120]); return old or {'at': 0, 'l': []}
 for n, f in (('world', world), ('singapore', singapore), ('region', region), ('japan', japan)): R['ev'][n] = part(n, f, OLD.get('ev', {}).get(n, {}))
 R['ne'] = part('news', news, OLD.get('ne', {})); R['vi'] = part('videos', videos, OLD.get('vi', {})); R['sh'] = part('shops', shops, OLD.get('sh', {}))
