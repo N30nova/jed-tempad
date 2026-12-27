@@ -1,6 +1,7 @@
 """Collects a few market prices and upcoming events for Jed TemPad. Run by GitHub every hour, no keys needed.
 Each source may fail by itself: its last good part is then kept, with its own time, so that the page can show how old it is."""
-import json, os, re, sys, time, html, urllib.parse, urllib.request
+import json, os, re, sys, time, html, urllib.error, urllib.parse, urllib.request
+from email.utils import parsedate_to_datetime
 from datetime import datetime, timedelta, timezone
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
@@ -164,6 +165,41 @@ for n, f in (('devpost', devpost), ('ctf', ctf), ('code', code), ('luma', luma))
         print(n, 'kept', repr(e)[:120])
         if n in old and ms - old[n].get('at', 0) < 7 * 864e5: S[n] = old[n]
 if S: json.dump({'at': min(v['at'] for v in S.values()), 's': S}, open(os.path.join(OUT, 'events.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+# ---- Certificates, vouchers and deals. The list in learn.json is written by hand. Here every link is tried, so a dead one is marked in the app
+import xml.etree.ElementTree as ET
+SALE = re.compile(r"1-for-1|buy \d|\d% ?off|\bfree\b|\bsale\b|\bdeals?\b|promo|discount|voucher|cashback|clearance|warehouse|from \$|\$\d", re.I)
+def deals():
+    o = []
+    for f, n in (('https://www.greatdeals.com.sg/feed', 'Great Deals Singapore'), ('https://www.sgcheapo.com/feed/', 'SGCheapo')):
+        try:
+            r = urllib.request.Request(f, headers={'User-Agent': 'Mozilla/5.0 (JedTemPad hobby project; github.com)'})
+            with urllib.request.urlopen(r, timeout=30) as h: x = ET.fromstring(h.read(4_000_000))
+        except Exception as e: print(n, repr(e)[:80]); continue
+        for i in x.iter('item'):
+            t = clean(i.findtext('title'), 140); d = parsedate_to_datetime(i.findtext('pubDate')); u = web(i.findtext('link'))
+            if t and u and SALE.search(t) and (NOW - d).days < 14: o.append({'t': t, 'd': iso(d), 'u': u, 'f': n})
+    if not o: raise RuntimeError('no deals')
+    return sorted(o, key=lambda z: z['d'], reverse=True)[:20]
+def learn():
+    j = json.load(open('learn.json')); bad = []
+    for u in sorted({x['u'] for k in ('certs', 'vouchers') for x in j[k]}):
+        for i in range(2):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'}), timeout=25): break
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410) and i: bad.append(u)
+            except Exception: pass   # a slow site is not a dead one
+            time.sleep(1)
+    print('dead links', bad); j['bad'] = bad; return j
+
+old = last('deals.json'); H = {}
+for n, f in (('deals', deals), ('learn', learn)):
+    try: H[n] = {'at': ms, 'l': f()}
+    except Exception as e:
+        print(n, 'kept', repr(e)[:120])
+        if n in old: H[n] = old[n]
+if H: json.dump(H, open(os.path.join(OUT, 'deals.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 old = last('world.json'); G = {}
 for n, f in (('who', who), ('war', wars)):
     try: G[n] = {'at': ms, 'l': f()}; print(n, len(G[n]['l']))

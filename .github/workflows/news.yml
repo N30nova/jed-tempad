@@ -1,0 +1,43 @@
+name: Translate headlines
+on:
+  schedule:
+    # Twice an hour, because GitHub sometimes skips or delays a run
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: news
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the last copy
+        run: |
+          mkdir old
+          git fetch --depth=1 origin news && git show FETCH_HEAD:news.json > old/news.json || true
+          git fetch --depth=1 origin data && git show FETCH_HEAD:deals.json > old/deals.json || true
+      # The open translation model NLLB-200 (Meta, CC BY-NC 4.0). It is kept between runs
+      - uses: actions/cache@v4
+        id: model
+        with:
+          path: model
+          key: nllb-200-distilled-600M-int8
+      - name: Get the translation model
+        if: steps.model.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p model
+          for f in config.json model.bin shared_vocabulary.txt sentencepiece.bpe.model; do curl -fsSL --retry 3 -o model/$f https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/resolve/main/$f; done
+      - run: pip install -q ctranslate2 sentencepiece
+      - run: python3 tools/news.py out model
+      - name: Save
+        run: |
+          cd out && git init -q -b news && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Headlines'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" news
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/news.yml/enable"
