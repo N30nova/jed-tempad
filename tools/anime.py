@@ -204,6 +204,7 @@ def videos():
     return sorted(o, key=lambda x: -x['d'])
 
 SHOP = 'Animate|Mandarake|Jump Shop|Pok[eé]mon Center|Lashinbang|Suruga-?ya|Melonbooks|Toranoana|K-BOOKS|Kotobukiya|Volks|Donguri|Gundam Base|AmiAmi|Gamers|Animega|アニメイト|まんだらけ|ジャンプショップ|ポケモンセンター|らしんばん|駿河屋|メロンブックス|とらのあな|コトブキヤ|ボークス|どんぐり共和国|ガンダムベース|アニメガ|あみあみ|ゲーマーズ'
+KINDS = {'anime', 'toys', 'books', 'games', 'game', 'video_games', 'collector', 'second_hand', 'hobby', 'model', 'gift', 'comics', 'music', 'trading_cards', 'art', 'video', 'yes', 'figures', 'doll', 'variety_store'}
 def shops():
     w = OLD.get('sh') or {}
     if len(w.get('l', [])) >= 40 and T - w.get('at', 0) < 7 * 864e5: return w['l']
@@ -218,7 +219,7 @@ def shops():
             except Exception as x: print('shops', n, h, repr(x)[:70]); E = []; time.sleep(6)
         for x in E:
             t = x.get('tags', {}); c = x.get('center') or x; nm = clean(t.get('name:en') or t.get('name'), 70); ln = clean(t.get('name'), 70)
-            if not nm or 'lat' not in c or t.get('disused:shop') or (n == 1 and re.match(r'Gamers|Volks', nm) and t.get('shop') in ('car', 'clothes')): continue
+            if not nm or 'lat' not in c or t.get('disused:shop') or n in (1, 2, 4) and (t.get('shop') not in KINDS or re.match(r'(?i)volkswagen|フォルクス', nm)): continue
             k = (nm, round(c['lat'], 3), round(c['lon'], 3))
             if k in seen: continue
             seen.add(k); a = ', '.join(y for y in (clean(((t.get('addr:housenumber', '') + ' ') if t.get('addr:street') else '') + t.get('addr:street', ''), 60), clean(t.get('addr:city'), 40)) if y)
