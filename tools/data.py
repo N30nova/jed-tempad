@@ -29,7 +29,14 @@ def market():
             pts = [(int((t + z) // 86400), float(v)) for t, v in zip(days, c) if v]
             old = [v for d, v in pts if d < (last + z) // 86400]          # closes before the day of the last price
             p = float(m['regularMarketPrice'])
-            o.append({'g': g, 'k': k, 'n': n, 'p': round(p, 4), 'v': round(old[-1], 4), 'c': clean(m.get('currency'), 5), 't': last * 1000, 'h': [round(v, 4) for v in old[-22:]] + [round(p, 4)]})
+            v = old[-1]
+            # Gold, oil and currencies trade almost all day. Their official last close is given separately
+            try:
+                time.sleep(.3); q = get('https://query2.finance.yahoo.com/v8/finance/chart/%s?range=1d&interval=1d' % urllib.parse.quote(k))['chart']['result'][0]['meta']
+                c1 = float(q.get('previousClose') or q.get('chartPreviousClose') or 0)
+                if c1 > 0 and abs(c1 / p - 1) < .3: v = c1; p = float(q['regularMarketPrice']); last = int(q['regularMarketTime'])
+            except Exception as e: print('close', k, repr(e)[:60])
+            o.append({'g': g, 'k': k, 'n': n, 'p': round(p, 4), 'v': round(v, 4), 'c': clean(m.get('currency'), 5), 't': last * 1000, 'h': [round(v, 4) for v in old[-22:]] + [round(p, 4)]})
         except Exception as e: print('market', k, repr(e)[:80])
         time.sleep(.4)
     if len(o) < 8: raise RuntimeError('too few prices')

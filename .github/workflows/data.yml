@@ -1,7 +1,8 @@
 name: Update prices and events
 on:
   schedule:
-    - cron: '41 * * * *'
+    # Twice an hour, because GitHub sometimes skips or delays a run
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
