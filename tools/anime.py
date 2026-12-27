@@ -230,7 +230,7 @@ def shops():
         # Second way: the map's own place search, one brand at a time
         for q, cc in [(b, 'jp') for b in 'Animate,アニメイト,Mandarake,まんだらけ,Jump Shop,ジャンプショップ,Pokemon Center,ポケモンセンター,らしんばん,駿河屋,メロンブックス,とらのあな,K-BOOKS,コトブキヤ,ボークス,どんぐり共和国,ガンダムベース,アニメガ,あみあみ,ゲーマーズ'.split(',')] + [(b, 'sg') for b in 'anime,Animate,Gundam,hobby shop,Kinokuniya,Pokemon Center,gashapon,figure shop,card game shop,comics'.split(',')] + [(b, 'tw,hk,kr,th,my,cn,us,gb,fr') for b in ('animate', 'Gundam Base', 'Jump Shop', 'Mandarake')]:
             time.sleep(1.3)
-            try: E = json.loads(get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&namedetails=1&addressdetails=1&extratags=1&layer=poi&countrycodes=' + cc + '&q=' + urllib.parse.quote(q)))
+            try: E = json.loads(get('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=en&limit=40&namedetails=1&addressdetails=1&extratags=1&layer=poi&countrycodes=' + cc + '&q=' + urllib.parse.quote(q)))
             except Exception as x: print('shops place search', q, repr(x)[:60]); continue
             for x in E:
                 if x.get('category') != 'shop' or cc == 'sg' and x.get('type') not in ('anime', 'toys', 'books', 'games', 'collector', 'model', 'hobby', 'gift', 'comics', 'video_games', 'trading_cards'): continue
