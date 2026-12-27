@@ -21,4 +21,5 @@ jobs:
       # GitHub switches timers off after 60 quiet days. This keeps the timer on, so nobody has to look after it
       - name: Stay switched on
         if: always()
-        run: curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/dengue.yml/enable"
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/dengue.yml/enable"
