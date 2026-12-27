@@ -108,4 +108,4 @@ for n, f in (('devpost', devpost), ('ctf', ctf), ('code', code), ('luma', luma))
     except Exception as e:
         print(n, 'kept', repr(e)[:120])
         if n in old and ms - old[n].get('at', 0) < 7 * 864e5: S[n] = old[n]
-if S: json.dump({'at': ms, 's': S}, open(os.path.join(OUT, 'events.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+if S: json.dump({'at': min(v['at'] for v in S.values()), 's': S}, open(os.path.join(OUT, 'events.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
