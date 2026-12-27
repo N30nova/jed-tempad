@@ -1,0 +1,32 @@
+name: Update anime
+on:
+  schedule:
+    - cron: '26 1,4,7,10,13,16,19,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: anime
+jobs:
+  anime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the last copy
+        run: |
+          mkdir old
+          git fetch --depth=1 origin anime && { git show FETCH_HEAD:anime.json > old/anime.json; git show FETCH_HEAD:cache.json > old/cache.json; } || true
+      - name: Collect
+        run: python3 tools/anime.py out
+      - name: Save
+        run: |
+          ls -l out
+          cd out && git init -q -b anime && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Anime events, shops, news and videos'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" anime
+      # GitHub switches timers off after 60 quiet days. This keeps the timer on, so nobody has to look after it
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/anime.yml/enable"
