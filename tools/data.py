@@ -177,7 +177,7 @@ def deals():
         except Exception as e: print(n, repr(e)[:80]); continue
         for i in x.iter('item'):
             t = clean(i.findtext('title'), 140); d = parsedate_to_datetime(i.findtext('pubDate')); u = web(i.findtext('link'))
-            if t and u and SALE.search(t) and (NOW - d).days < 14: o.append({'t': t, 'd': iso(d), 'u': u, 'f': n})
+            if t and u and SALE.search(t) and (NOW - d).days < 14: o.append({'t': t, 'd': iso(d), 'u': u, 'f': n, 'i': pic(i)})
     if not o: raise RuntimeError('no deals')
     return sorted(o, key=lambda z: z['d'], reverse=True)[:20]
 def learn():
@@ -191,6 +191,18 @@ def learn():
             except Exception: pass   # a slow site is not a dead one
             time.sleep(1)
     print('dead links', bad); j['bad'] = bad; return j
+
+# The picture that the feed itself offers with a story, for a small preview next to the link
+def pic(i):
+    for t in ('{http://search.yahoo.com/mrss/}thumbnail', '{http://search.yahoo.com/mrss/}content', 'enclosure'):
+        for e in i.iter(t):
+            u = e.get('url') or ''
+            if u.startswith('https://') and not u.lower().split('?')[0].endswith(('.mp3', '.mp4', '.gif')): return u[:600]
+    for h in (i.findtext('description') or '', i.findtext('{http://purl.org/rss/1.0/modules/content/}encoded') or ''):
+        for u in re.findall(r'<img[^>]+src="(https://[^"]+)"', h):
+            u = u.replace('&#038;', '&').replace('&amp;', '&')
+            if not re.search(r's\.w\.org|emoji|pixel|gravatar|\.gif|\.svg|feedburner', u): return u[:600]
+    return ''
 
 # ---- Robotics news: titles, a short first part, and the link to the full story
 BOT = re.compile(r'robot|humanoid|exoskeleton|prosthe|teleoperat|drone|quadruped|cobot|autonomous vehicle|self-driving|actuator|gripper|haptic', re.I)
@@ -207,7 +219,7 @@ def robots():
             except Exception: continue
             if not t or not u or t.lower() in seen or (NOW - d).days > 45 or k >= 14 or not all_ and not BOT.search(t + ' ' + b[:400]): continue
             seen.add(t.lower()); k += 1; b = b if len(b) <= 260 else b[:260].rsplit(' ', 1)[0] + '…'
-            o.append({'t': t, 'd': iso(d), 'u': u, 'f': n, 'x': b})
+            o.append({'t': t, 'd': iso(d), 'u': u, 'f': n, 'x': b, 'i': pic(i)})
         print(n, k)
     if len(o) < 5: raise RuntimeError('too few robot stories')
     return sorted(o, key=lambda z: z['d'], reverse=True)[:45]
