@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 67 (28 December 2026)
+Current version: 68 (28 December 2026)
 
 ## What it does
 
@@ -25,17 +25,17 @@ Current version: 67 (28 December 2026)
 - **Tools:** calculator, live translation, big text and hand signs, packing list, network test, radio and more
 - **Off-grid chat:** text messages from phone to phone by Bluetooth and local Wi-Fi, without the internet (Android app)
 - **AI chat:** a small AI that runs on your own device after one download
-- **Learn:** word of the day, and a survival manual with 12 guides, also as [a PDF](https://n30nova.github.io/jed-tempad/survival.pdf)
+- **Learn:** word of the day, and a survival manual with 30 guides and offline maps, also as [a PDF](https://n30nova.github.io/jed-tempad/survival.pdf)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 67
+## New in version 68
 
-- Haze shows your own NEA region, the PM2.5 of the last hour, all five regions and what to do. Tap the number for more
-- Backup sources for weather, haze, bus stops, bus routes, maps and shared files. The last weather, headlines and bus stops stay after a restart
-- Settings: save what you made to a file, and restore it on this or another device. Access keys, sharing codes and your position are left out
-- One fault can no longer close the app. A page that has a problem says so and can be opened again
+- Survival manual: 30 guides. New: find water, make it safe, make water, food, poison, heat, cold, fire, shelter, signs that cannot wait, basic medicine, wounds, sirens, rescue, finding your way, lightning, power cuts and staying healthy
+- "What do you need now?" buttons, a search, a "Can I eat this?" checker, a water planner and a bleach calculator
+- Maps that work without the internet: hospitals and public shelters in Singapore, emergency numbers by country, earthquakes, storms and climate
+- The PDF has all 30 guides, the maps and the emergency numbers
 
 ## It runs by itself
 
@@ -47,7 +47,7 @@ Nobody has to be online for this app to keep working, and no AI service is part 
 - To build the Android app, open the Android project in Android Studio. Keep the signing key safe: updates install only with the same key
 - If a job shows a red cross under Actions, open it, read the last line and choose Re-run jobs. The app keeps the last good file until then
 
-Version 66 added the NFC and RFID toolkit and the new Control room look. Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+Version 67 added haze by region, backup sources, the backup file and crash protection. Version 66 added the NFC and RFID toolkit and the new Control room look. Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
@@ -76,6 +76,8 @@ Letters, all under the [SIL Open Font License 1.1](https://openfontlicense.org),
 - Jersey 15, Copyright 2023 The Soft Type Project Authors
 
 The Control room theme is drawn for this app in the spirit of [evangelion-ui](https://www.ff.bio/ui/evangelion) by Soham Waychal (MIT).
+
+Plate boundaries come from [PB2002](https://github.com/fraxen/tectonicplates) by Peter Bird, converted by Hugo Ahlenius, Nordpil ([ODC-By](https://opendatacommons.org/licenses/by/)). Emergency numbers come from [Wikipedia](https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 The AI runs with [wllama](https://github.com/ngxson/wllama) (MIT). The models are downloaded from Hugging Face when you ask for them: Qwen3.5 (Apache 2.0) and LFM2.5 (LFM Open License).
 
