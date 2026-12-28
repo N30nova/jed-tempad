@@ -4,7 +4,11 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 **Open it:** https://n30nova.github.io/jed-tempad/
 
-Current version: 63 (28 December 2026)
+**Android app:** [Download the APK](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk) (Android 7 or newer, about 2 MB). Steps and a QR code: https://n30nova.github.io/jed-tempad/#app
+
+iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
+
+Current version: 64 (28 December 2026)
 
 ## What it does
 
@@ -13,27 +17,30 @@ Current version: 63 (28 December 2026)
 - **Daily:** tasks with reminders and pictures, a timer with a sand clock, bubble tea and other pictures, calendar, notes, birthdays, sleep tracker
 - **Wardrobe:** photos of your clothes, outfits that suit the weather, a week planner and laundry
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
-- **Games:** Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (Japanese station signs). All of them work without the internet
+- **Games:** Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
 - **Tools:** calculator, live translation, big text and hand signs, packing list, network test, radio and more
+- **Off-grid chat:** text messages from phone to phone by Bluetooth and local Wi-Fi, without the internet (Android app)
+- **AI chat:** a small AI that runs on your own device after one download
+- **Learn:** word of the day, and a survival manual with 12 guides, also as [a PDF](https://n30nova.github.io/jed-tempad/survival.pdf)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 63
+## New in version 64
 
-- Fixed: the opening animation in Smooth and Fantasy jumped to a corner on sharp phone screens. Both themes have a new, lighter opening
-- Easy Chess: 12 short lessons, three board sizes, five levels, two players
-- Right Train: read real Japanese station signs, pick the platform and the train
-- World alert map: every country has a colour, marks are bigger and join together, pinch to zoom, tap a country
-- News has a Disasters tab, sorted by danger
-- Timer page with five pictures and a choice of sounds, or your own sound
-- New hand-drawn animals, and a dark outline round the clock digits
+- Right Train now has Singapore: 14 MRT stations with their real platform letters, the full Circle Line loop, and trips with a change. In Japan you can choose English or Japanese signs
+- Off-grid chat, with private groups that only people with the code can read
+- AI chat on the device. Injuries and emergencies show the app's own checked guides instead of an AI answer
+- Survival manual: 12 guides with moving pictures, a quiz, a PDF, and a video you can save
+- Word of the day, with a quiz
+- A page to download the Android app
 
-Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
 - `index.html` is the whole app in one file.
+- `Jed-TemPad.apk` is the Android app, and `survival.pdf` the survival manual.
 - `sw.js` keeps the newest page, so the site also opens without the internet.
 - GitHub Actions collect prices, events, translated headlines, dengue clusters and anime events on a timer. GitHub sometimes runs these late.
 - Your tasks, notes, cards and wardrobe photos stay on your own device.
@@ -54,5 +61,7 @@ Letters, all under the [SIL Open Font License 1.1](https://openfontlicense.org),
 - Cinzel, Copyright 2020 The Cinzel Project Authors
 - VT323, Copyright 2011, The VT323 Project Authors
 - Jersey 15, Copyright 2023 The Soft Type Project Authors
+
+The AI runs with [wllama](https://github.com/ngxson/wllama) (MIT). The models are downloaded from Hugging Face when you ask for them: Qwen3.5 (Apache 2.0) and LFM2.5 (LFM Open License).
 
 © 2026 Jed Tan. A personal project.
