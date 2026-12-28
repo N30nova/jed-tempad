@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 66 (28 December 2026)
+Current version: 67 (28 December 2026)
 
 ## What it does
 
@@ -30,12 +30,24 @@ Current version: 66 (28 December 2026)
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 66
+## New in version 67
 
-- NFC and RFID toolkit. It shows what your device can do, and what needs extra hardware
-- New look for the Control room theme: hazard bands, honeycomb, framed panels, segment meters and tall narrow letters
+- Haze shows your own NEA region, the PM2.5 of the last hour, all five regions and what to do. Tap the number for more
+- Backup sources for weather, haze, bus stops, bus routes, maps and shared files. The last weather, headlines and bus stops stay after a restart
+- Settings: save what you made to a file, and restore it on this or another device. Access keys, sharing codes and your position are left out
+- One fault can no longer close the app. A page that has a problem says so and can be opened again
 
-Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+## It runs by itself
+
+Nobody has to be online for this app to keep working, and no AI service is part of it.
+
+- The phone or browser reads weather, buses, trains, haze and news straight from their public sources
+- GitHub Actions refresh the shared files (prices, events, headlines, anime, dengue, TOTO and 4D). They use only GitHub's own token and switch themselves back on
+- `index.html` is the whole website in one file. To change it, edit that file and commit. To move it, copy the files to any web host
+- To build the Android app, open the Android project in Android Studio. Keep the signing key safe: updates install only with the same key
+- If a job shows a red cross under Actions, open it, read the last line and choose Re-run jobs. The app keeps the last good file until then
+
+Version 66 added the NFC and RFID toolkit and the new Control room look. Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
