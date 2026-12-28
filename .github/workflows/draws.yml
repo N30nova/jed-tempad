@@ -1,0 +1,26 @@
+name: TOTO and 4D results
+on:
+  schedule:
+    # Results come out about 6:30 to 7 pm in Singapore on Monday, Wednesday, Thursday, Saturday and Sunday, sometimes 9:30 pm. Tuesday and Friday runs catch what was missed
+    - cron: '9 11,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/draws.py draws.json 25
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add draws.json
+          git diff --cached --quiet || { git commit -m "TOTO and 4D results"; git pull --rebase; git push; }
+      # GitHub switches timers off after 60 quiet days. This keeps the timer on, so nobody has to look after it
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/draws.yml/enable"

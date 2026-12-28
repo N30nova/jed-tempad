@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 64 (28 December 2026)
+Current version: 65 (28 December 2026)
 
 ## What it does
 
@@ -17,7 +17,10 @@ Current version: 64 (28 December 2026)
 - **Daily:** tasks with reminders and pictures, a timer with a sand clock, bubble tea and other pictures, calendar, notes, birthdays, sleep tracker
 - **Wardrobe:** photos of your clothes, outfits that suit the weather, a week planner and laundry
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
-- **Games:** Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
+- **My flight:** when to leave, a warning before the gate closes, the plane on a map, and what to do if you missed it
+- **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
+- **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
+- **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
 - **Tools:** calculator, live translation, big text and hand signs, packing list, network test, radio and more
 - **Off-grid chat:** text messages from phone to phone by Bluetooth and local Wi-Fi, without the internet (Android app)
 - **AI chat:** a small AI that runs on your own device after one download
@@ -26,23 +29,22 @@ Current version: 64 (28 December 2026)
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 64
+## New in version 65
 
-- Right Train now has Singapore: 14 MRT stations with their real platform letters, the full Circle Line loop, and trips with a change. In Japan you can choose English or Japanese signs
-- Off-grid chat, with private groups that only people with the code can read
-- AI chat on the device. Injuries and emergencies show the app's own checked guides instead of an AI answer
-- Survival manual: 12 guides with moving pictures, a quiz, a PDF, and a video you can save
-- Word of the day, with a quiz
-- A page to download the Android app
+- My flight, with a page for when you missed it
+- My devices: look after your own phones and PCs. `pc-helper.ps1` is the small readable helper for Windows. Messages are locked with a code, and every monitored device shows a notice
+- Animal translator: guesses the mood of a cat, dog or bird from its sound
+- TOTO and 4D: results of the last 3 years, patterns, and a notebook
+- Time Loop: 12 puzzles with your past self, and a timeline game
 
-Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
 - `index.html` is the whole app in one file.
 - `Jed-TemPad.apk` is the Android app, and `survival.pdf` the survival manual.
 - `sw.js` keeps the newest page, so the site also opens without the internet.
-- GitHub Actions collect prices, events, translated headlines, dengue clusters and anime events on a timer. GitHub sometimes runs these late.
+- GitHub Actions collect prices, events, translated headlines, dengue clusters, anime events and draw results on a timer. GitHub sometimes runs these late.
 - Your tasks, notes, cards and wardrobe photos stay on your own device.
 
 Some functions, such as the card reader, the infrared remote and rain alerts while the app is closed, need the Android app.
