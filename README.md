@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 65 (28 December 2026)
+Current version: 66 (28 December 2026)
 
 ## What it does
 
@@ -19,6 +19,7 @@ Current version: 65 (28 December 2026)
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
 - **My flight:** when to leave, a warning before the gate closes, the plane on a map, and what to do if you missed it
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
+- **NFC and RFID (Android app):** read, write, erase and lock tags, tasks on a tag, profiles with folders and backup, the phone as an NFC tag, and a plug-in reader page for 125 kHz and UHF. It leaves bank, travel, identity and secured door cards alone
 - **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
 - **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
 - **Tools:** calculator, live translation, big text and hand signs, packing list, network test, radio and more
@@ -29,15 +30,12 @@ Current version: 65 (28 December 2026)
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 65
+## New in version 66
 
-- My flight, with a page for when you missed it
-- My devices: look after your own phones and PCs. `pc-helper.ps1` is the small readable helper for Windows. Messages are locked with a code, and every monitored device shows a notice
-- Animal translator: guesses the mood of a cat, dog or bird from its sound
-- TOTO and 4D: results of the last 3 years, patterns, and a notebook
-- Time Loop: 12 puzzles with your past self, and a timeline game
+- NFC and RFID toolkit. It shows what your device can do, and what needs extra hardware
+- New look for the Control room theme: hazard bands, honeycomb, framed panels, segment meters and tall narrow letters
 
-Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
@@ -59,10 +57,13 @@ It is made for Singapore, and many parts work worldwide. Live information can be
 
 Letters, all under the [SIL Open Font License 1.1](https://openfontlicense.org), cut down to the characters the app needs:
 
+- Barlow Condensed, Copyright 2017 The Barlow Project Authors
 - Almendra, Copyright (c) 2011-2012, Ana Sanfelippo
 - Cinzel, Copyright 2020 The Cinzel Project Authors
 - VT323, Copyright 2011, The VT323 Project Authors
 - Jersey 15, Copyright 2023 The Soft Type Project Authors
+
+The Control room theme is drawn for this app in the spirit of [evangelion-ui](https://www.ff.bio/ui/evangelion) by Soham Waychal (MIT).
 
 The AI runs with [wllama](https://github.com/ngxson/wllama) (MIT). The models are downloaded from Hugging Face when you ask for them: Qwen3.5 (Apache 2.0) and LFM2.5 (LFM Open License).
 
