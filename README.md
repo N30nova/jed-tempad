@@ -4,7 +4,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 **Open it:** https://n30nova.github.io/jed-tempad/
 
-Current version: 61 (28 December 2026)
+Current version: 62 (28 December 2026)
 
 ## What it does
 
@@ -19,15 +19,13 @@ Current version: 61 (28 December 2026)
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Fantasy) and 11 languages.
 
-## New in version 61
+## New in version 62
 
-- Wardrobe
-- Sudoku and Picture Algebra, with hints and a board to draw on
-- Better games, with sound, vibration and controls for PC, phone and tablet
-- Weather search, with places you can pin
-- Fantasy theme, and a new matte Smooth theme
-- Menu in 6 groups, a settings gear, larger text and clearer lists
-- Fixed: the MRT trip planner layout, and maps that covered the menu on phones
+- Fantasy theme redrawn: a treehouse village by a lake, wooden signs, ivy and firs
+- Calculator inside Picture Algebra. Save what each picture is worth, then use the picture in a sum
+- The screen turns with the device by default
+
+Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
