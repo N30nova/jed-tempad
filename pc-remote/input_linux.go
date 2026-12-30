@@ -50,6 +50,16 @@ func newInput() (Input, error) {
 	}
 	x.per = m.KeysymsPerKeycode
 	for i := 0; i < int(n); i++ {
+		// A key with the same letter in every place was left by an earlier run that could not tidy up. It is free too
+		row := m.Keysyms[i*int(x.per) : (i+1)*int(x.per)]
+		left := x.per > 3 && i > 80 && row[0] > 32 && (row[0] < 0xfe00 || row[0] > 0x1000000 && row[0]>>16 != 0x1008 && row[0]>>16 != 0x1005)
+		for _, k := range row[:4] {
+			left = left && k == row[0]
+		}
+		if left {
+			x.free = append(x.free, u.MinKeycode+xproto.Keycode(i))
+			continue
+		}
 		empty := true
 		for j := 0; j < int(x.per); j++ {
 			k := uint32(m.Keysyms[i*int(x.per)+j])
@@ -196,11 +206,11 @@ func (x *xInput) Type(t string) {
 			}
 			xproto.ChangeKeyboardMapping(x.c, 1, k, x.per, m)
 			x.sync()
-			time.Sleep(15 * time.Millisecond)
+			time.Sleep(45 * time.Millisecond)
 		}
 		x.press(k, true)
 		x.press(k, false)
-		time.Sleep(4 * time.Millisecond)
+		time.Sleep(8 * time.Millisecond)
 	}
 }
 func (x *xInput) Release() {

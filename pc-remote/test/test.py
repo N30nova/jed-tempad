@@ -35,7 +35,7 @@ b = [e for e in events() if e['k'] == 'text'][-1]; print('  moved', b['px'] - a[
 n = cnt(); p.put(t='c', b='l', n=1); e = events(n); ok('left click', [x['k'] for x in e if x['k'] in ('down', 'up')] == ['down', 'up'] and e and any(x.get('b') == 1 for x in e), e)
 time.sleep(.6); n = cnt(); p.put(t='c', b='l', n=2); ok('double click', any(x['k'] == 'double' for x in events(n)))
 n = cnt(); p.put(t='c', b='r', n=1); ok('right click', any(x['k'] == 'down' and x['b'] in (2, 3) for x in events(n))); p.put(t='k', k='esc')
-n = cnt(); p.put(t='w', x=0, y=70); p.put(t='w', x=0, y=70); p.put(t='w', x=0, y=-300); e = [x['d'] for x in events(n) if x['k'] == 'wheel']; ok('scrolls both ways', any(d > 0 for d in e) and any(d < 0 for d in e), e)
+n = cnt(); [(p.put(t='w', x=0, y=v), time.sleep(.3)) for v in (120, 60, 60, -120, -120)]; e = [x['d'] for x in events(n) if x['k'] == 'wheel']; ok('scrolls both ways', any(d > 0 for d in e) and any(d < 0 for d in e), e)
 p.put(t='c', b='l', n=1); time.sleep(.3); p.put(t='k', k='a', m=['ctrl']); p.put(t='k', k='del'); time.sleep(.2)
 T = 'Hello Jed! 1+1=2 @#%&* é ñ 你好 தமிழ் “ok”\nLine 2'; p.put(t='x', s=T); time.sleep(2.5); v = [e for e in events() if e['k'] == 'text'][-1]['v']; ok('types text in any language', v == T, v)
 p.put(t='k', k='a' if os.name == 'nt' or 'wine' in exe[0] else '/', m=['ctrl']); p.put(t='x', s='x'); time.sleep(.6); v = [e for e in events() if e['k'] == 'text'][-1]['v']; ok('select all shortcut', v == 'x', v)

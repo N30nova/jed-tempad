@@ -1,1 +1,423 @@
 <!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0e13"><title>PC Remote</title>
+<style>
+:root{color-scheme:dark light}html,body{margin:0;height:100%;background:#0b0e13;overscroll-behavior:none}body{display:flex;flex-direction:column;height:100dvh;font-family:Roboto,"Noto Sans",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;color:#dfe6f0}header b{flex:1;font-size:18px}header button{min-width:48px;min-height:44px;border:1px solid #3a4453;border-radius:12px;background:none;color:inherit;font:inherit}
+#say{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;max-width:88%;padding:11px 17px;border-radius:14px;background:#e8eef6;color:#10141a;font-size:16px;text-align:center;pointer-events:none;transition:opacity .2s}#say.off{opacity:0}
+main{flex:1;min-height:0}
+#pcrbox{--pa:var(--Tamber,var(--amber));--pb:var(--B120a04,#120a04);--pl:var(--Ldust,var(--dust));--pt:#fff;--pd:#d9c7ae;--pk:#17120c;--pg:#4fd08a;height:100%;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:12px}
+html.soft #pcrbox{--pb:var(--s1);--pt:var(--tx);--pd:var(--tx);--pl:transparent;--pk:#14181f}
+.pcr{display:flex;flex-direction:column;gap:11px;color:var(--pt);font:400 17px/1.4 Roboto,"Noto Sans",sans-serif;-webkit-user-select:none;user-select:none}.pcr>*{flex:none}
+.pcr :is(h3,h4,p,ul,ol,li,small,b,span){margin:0;padding:0;text-transform:none;letter-spacing:0;border:0;background:none;font-family:Roboto,"Noto Sans",sans-serif}
+.pcr h3{font-size:22px;line-height:1.25;color:var(--pt);font-weight:700}.pcr h4{font-size:18px;color:var(--pa);font-weight:700}.pcr p,.pcr li{font-size:17px;color:var(--pt)}.pcr :is(ul,ol){padding-left:24px}.pcr li{margin:5px 0}.pcr .fine{font-size:15.5px;color:var(--pd)}
+.pcr button:not(#_):not(#_){display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:52px;margin:0;padding:8px 13px;border:1.5px solid var(--pl);border-radius:14px;background:var(--pb);color:var(--pt);font:600 17px/1.2 Roboto,"Noto Sans",sans-serif;text-align:center;text-transform:none;letter-spacing:0;box-shadow:none;clip-path:none;touch-action:manipulation;overflow-wrap:anywhere;width:auto;height:auto}
+.pcr button:not(#_):not(#_)::before,.pcr button:not(#_):not(#_)::after{display:none}
+.pcr button:not(#_):not(#_):active,.pcr button.on:not(#_):not(#_),.pcr button.main:not(#_):not(#_){background:var(--pa);color:var(--pk);border-color:var(--pa)}.pcr button.lock:not(#_):not(#_){background:var(--pg);color:#06170d;border-color:var(--pg)}.pcr button.red:not(#_):not(#_){background:#c8283a;color:#fff;border-color:#c8283a}.pcr button.big:not(#_):not(#_){min-height:66px;font-size:20px}
+.pcr button:focus-visible{outline:3px solid #7cc7ff!important;outline-offset:2px}
+.pcr svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pcr :is(.pg2,.pg3,.plr){display:grid;grid-template-columns:1fr 1fr;gap:9px}.pcr .pg3{grid-template-columns:repeat(3,1fr)}.pcr .plr:has(.mid){grid-template-columns:1fr 46px 1fr}.pcr .plr button:not(#_):not(#_){min-height:64px}
+.pcard{display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:16px;background:var(--pb);border:1.5px solid var(--pl)}.pcard .pcard,.pcard button:not(#_):not(#_){border-color:var(--pd)}html.soft .pcard button:not(#_):not(#_){background:var(--s2,#0003);border-color:transparent}html.soft .pcr button:is(.main,.on):not(#_):not(#_){background:var(--pa);color:var(--pk)}html.soft .pcr button.red:not(#_):not(#_){background:#c8283a;color:#fff}
+.phero{display:grid;gap:10px}.phero canvas,.pwait canvas,.ptour canvas{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.pwait,.ptour{display:flex;flex-direction:column;gap:14px;text-align:center;max-width:620px;width:100%;margin:0 auto}
+.perr{padding:11px 14px!important;border-radius:12px;background:#4a1620!important;color:#ffdce0!important}.paddr{display:block;margin-top:4px!important;font-size:18px;color:var(--pa);user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+.ppc{display:flex;gap:8px}.ppc .pgo{flex:1}.pcr .pgo:not(#_):not(#_){justify-content:flex-start;text-align:left;min-height:62px}.pgo span{display:flex;flex-direction:column}.pgo b{font-size:19px}.pgo small{font-size:15px;opacity:.85}.pcr .pxx:not(#_):not(#_){width:58px}.pcr .pxx.sure:not(#_):not(#_){width:auto;background:#c8283a;color:#fff}
+.phd{display:flex;align-items:center;gap:12px}.pform{display:flex;flex-direction:column;gap:10px;margin:0}.pform label{display:flex;flex-direction:column;gap:5px;font-size:16px;color:var(--pt)}
+.pcr :is(input:not([type=range]),textarea){box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:11px 13px;border:1.5px solid var(--pd);border-radius:12px;background:#0b0f15;color:#fff;font:500 19px/1.35 Roboto,"Noto Sans",sans-serif;user-select:text;-webkit-user-select:text;resize:vertical}.pcr .pcode{font-size:26px;letter-spacing:.12em;text-transform:uppercase}.pcr details summary{min-height:44px;display:flex;align-items:center;font-size:17px;color:var(--pa);cursor:pointer}
+.ptop{display:flex;gap:8px;align-items:stretch}.pcr .pst:not(#_):not(#_){flex:1;justify-content:flex-start;text-align:left}.pst i{flex:none;width:12px;height:12px;border-radius:50%;background:#e5484d}.pst.ok i{background:var(--pg)}.pst.mid i{background:#f0b429}.pst b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pst small{font-size:14px;opacity:.85;white-space:nowrap}.pcr .pic:not(#_):not(#_){flex:none;width:52px;padding:0}
+.pmodes{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 2px}.pmodes::-webkit-scrollbar{display:none}.pcr .pmodes button:not(#_):not(#_){flex:none;flex-direction:column;gap:3px;min-width:78px;min-height:62px;padding:6px 9px;font-size:14px;white-space:nowrap}
+.pmain{display:flex;flex-direction:column;gap:11px}
+.ppad{position:relative;display:grid;place-items:center;height:clamp(230px,44vh,560px);border-radius:20px;border:2px solid var(--pl);background:radial-gradient(circle at 1px 1px,rgba(160,175,200,.28) 1.4px,transparent 0) 0 0/24px 24px,#0d1219;touch-action:none;cursor:crosshair}.ppad.on{border-color:var(--pa)}.ppad.low{height:clamp(170px,27vh,320px)}.pcr .ptip{max-width:84%;text-align:center;font-size:16px;line-height:1.4;color:#a9b6c9;pointer-events:none}.pcr .pkh:not(#_):not(#_){position:absolute;right:12px;bottom:12px}.pkh[hidden]{display:none!important}
+html.soft .ppad{border-color:#2b3442}
+.pquick{display:flex;flex-wrap:wrap;gap:7px}.pcr .pquick button:not(#_):not(#_){flex:1 1 auto;min-height:46px;padding:6px 13px;font-size:16px}.pcr .pquick .my:not(#_):not(#_){border-color:var(--pa)}
+.pseg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pcr .pclk:not(#_):not(#_){width:100%;min-height:clamp(120px,22vh,260px);border-radius:24px;font-size:26px}.pbig.off{opacity:.5}
+.pdrag{position:sticky;top:-12px;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:4px 11px;padding:10px 13px;border-radius:14px;background:#c8283a;color:#fff;animation:pdr 1.1s infinite alternate}.pdrag b{font-size:19px}.pdrag span{flex:1;font-size:15px}.pcr .pdrag button:not(#_):not(#_){min-height:54px;min-width:120px;background:#fff;color:#8d1120;border-color:#fff;font-size:19px}@keyframes pdr{to{background:#8f1626}}@media(prefers-reduced-motion:reduce){.pdrag{animation:none}}
+.ptype{display:flex;flex-direction:column;gap:9px}.pkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pkeys.six{grid-template-columns:repeat(6,1fr)}.pcr .pkeys.six button:not(#_):not(#_){padding:4px 2px;font-size:16px}.prow{display:flex;gap:4px;margin-bottom:5px}.pcr .prow button:not(#_):not(#_){flex:1 1 0;min-height:44px;padding:2px;font-size:15px;border-radius:9px}
+.pslides{display:grid;grid-template-columns:1fr 2fr;gap:10px}.pcr .pslides button:not(#_):not(#_){min-height:clamp(120px,24vh,280px);flex-direction:column;font-size:24px;border-radius:22px}.pslides svg{width:44px;height:44px}.pcr .ptime{font-size:34px;font-weight:700;text-align:center}
+.pmedia{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:9px}.pcr .pmedia button:not(#_):not(#_){min-height:112px;flex-direction:column;border-radius:20px}.pmedia svg{width:34px;height:34px}
+.pgame{display:grid;grid-template-columns:minmax(150px,1fr) 1fr;gap:12px;align-items:center}.pdp{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);aspect-ratio:1;gap:5px;max-width:260px;width:100%}.pcr .pdp button:not(#_):not(#_){min-height:0;padding:0;font-size:22px;touch-action:none}.pdp .du{grid-area:1/2}.pdp .dl{grid-area:2/1}.pdp .dr{grid-area:2/3}.pdp .dd{grid-area:3/2}.ppad.look{height:100%;min-height:170px}.pcr .pgb button:not(#_):not(#_){min-height:72px;font-size:19px;touch-action:none}
+.pcr .plr button,.pcr .pclk{touch-action:none!important}
+.psl{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center;min-height:46px;font-size:16.5px}.psl input{width:100%;height:36px;margin:0;accent-color:var(--pa)}
+.pcr .psw:not(#_):not(#_){justify-content:space-between;text-align:left;font-weight:500}.pcr .psw:not(#_):not(#_):active{background:var(--pb);color:var(--pt)}.psw span{flex:1}.psw b{display:block;font-size:17px;font-weight:600}.psw small{display:block;margin-top:2px!important;font-size:15px;color:var(--pd);line-height:1.3}.psw i{flex:none;position:relative;width:54px;height:30px;border-radius:15px;background:#4a5362}.psw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.psw[aria-checked=true] i{background:#2f9e63}.psw[aria-checked=true] i::after{left:27px}
+.pcr .phist:not(#_):not(#_){justify-content:flex-start;text-align:left;font-weight:500}.phist small{flex:none;font-size:14px;color:var(--pa)}.phist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv p{font-size:19px}.pdots{display:flex;gap:8px;justify-content:center}.pdots i{width:10px;height:10px;border-radius:50%;background:#5a6576}.pdots i.on{background:var(--pa)}
+.pcam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:60vh}.pcam video{width:100%;height:100%;object-fit:cover;display:block}.pcam p{position:absolute;left:0;right:0;bottom:0;padding:9px 12px!important;background:#000a!important;text-align:center;color:#fff!important}
+html.pcrfull #pcrbox{position:fixed;inset:0;z-index:60;height:auto;background:#07090d;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}html.pcrfull .m-pad .ppad{height:calc(100dvh - 330px);min-height:220px}
+@media(min-width:700px){.pwait,.ptour{padding-top:3vh}.phero{grid-template-columns:240px 1fr;align-items:center}}
+@media(orientation:landscape) and (max-height:520px){html.pcrfull .m-pad{display:grid;grid-template-columns:1fr 190px}html.pcrfull .m-pad .ppad{height:calc(100dvh - 175px);min-height:150px;grid-row:1/3}html.pcrfull .m-pad .plr:has(.mid){grid-template-columns:1fr;align-content:start}}
+
+#pcrbox{--pa:#ff9a3c;--pb:#171d27;--pl:#2c3645;--pt:#eef3fa;--pd:#aab6c7;--pk:#1a1006}
+html.light,html.light body{background:#eef1f5}html.light header{color:#18202b}html.light #pcrbox{--pa:#c85a00;--pb:#fff;--pl:#c3ccd8;--pt:#18202b;--pd:#4d5a6b;--pk:#fff}html.light .pcr :is(input:not([type=range]),textarea){background:#fff;color:#18202b}html.pcrfull header{display:none}html.light.pcrfull #pcrbox{background:#eef1f5}
+</style></head><body><header><b>PC Remote</b><button id="lt" type="button" aria-label="Light or dark">◐</button></header><main id="pcrbox"></main><div id="say" class="off" role="status"></div>
+<script>
+'use strict';
+var get=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+// ---- PC remote. One module for two places: Jed TemPad, and the page that the PC program gives to iPhones and other browsers.
+// H is the place it lives in: H.app(order) talks to Android, H.get and H.set keep choices, H.say shows a short line.
+function PCRemote(H){
+  var R=null,L=null,S={v:'pcs',mode:'pad',st:'off',drag:false,hold:false,air:false,pause:false,ping:0,pings:[],hist:[],found:null,cap:false,full:false,big:false},A=!!H.app,CF={sens:1,acc:1,air:1,smooth:.5,scroll:1,nat:true,tap:true,vib:true,kb:true,vol:true,shake:false,mode:'pad',seen:false},PCS=[],MY=[],GB=['space','shift','ctrl','e','r','f'];
+  try{var o0=JSON.parse(H.get('pcrcfg','{}'));Object.keys(CF).forEach(function(k){if(typeof o0[k]===typeof CF[k])CF[k]=o0[k]})}catch(e){}
+  try{PCS=JSON.parse(H.get('pcrpcs','[]')).filter(function(p){return p&&p.id&&p.k&&p.f})}catch(e){}
+  try{MY=JSON.parse(H.get('pcrmy','null'))||[]}catch(e){}
+  try{var g0=JSON.parse(H.get('pcrgame','null'));if(Array.isArray(g0)&&g0.length===6)GB=g0.map(String)}catch(e){}
+  if(!Array.isArray(MY))MY=[];MY=MY.filter(function(m){return m&&typeof m.n==='string'&&typeof m.s==='string'}).slice(0,60);
+  function keep(){H.set('pcrcfg',JSON.stringify(CF));H.set('pcrpcs',JSON.stringify(PCS));H.set('pcrmy',JSON.stringify(MY));H.set('pcrgame',JSON.stringify(GB))}
+  function E(p,t,x,c){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;p.appendChild(e);return e}
+  var IC={pad:'M4 4h16v16H4zM4 14h16M12 14v6',air:'M9 3h6v18H9zM5 8a8 8 0 0 0 0 8M19 8a8 8 0 0 1 0 8M12 7v3',drag:'M5 9l-3 3 3 3M19 9l3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3M2 12h20M12 2v20',keys:'M2 6h20v12H2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10',slides:'M3 4h18v12H3zM12 16v4M8 20h8M10 8l4 2-4 2z',media:'M4 5l9 7-9 7zM15 5h2v14h-2zM19 5h2v14h-2z',game:'M7 7h10a5 5 0 0 1 0 10l-3-3h-4l-3 3A5 5 0 0 1 7 7zM7 10v4M5 12h4M16 11h.01M18 13h.01',more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',mic:'M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3',set:'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4',pc:'M3 4h18v12H3zM8 20h8M12 16v4',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',left:'M19 12H5M11 6l-6 6 6 6',right:'M5 12h14M13 6l6 6-6 6',x:'M5 5l14 14M19 5L5 19',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',hand:'M7 12V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v8 1a6 6 0 0 1-6 7c-3 0-4-2-6-6l-1-2a1.5 1.5 0 0 1 3-1z',scan:'M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M7 9h10M7 12h10M7 15h6',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 19h1M19 14h1'};
+  function ico(p,k){var n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),d=document.createElementNS(n,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.setAttribute('d',IC[k]||IC.more);s.appendChild(d);p.appendChild(s);return s}
+  function B(p,t,f,c,i){var b=E(p,'button',null,c||'');b.type='button';if(i)ico(b,i);if(t)E(b,'span',t);b.onclick=f;return b}
+  function vib(n){if(CF.vib&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate&&navigator.vibrate(n||12)}catch(e){}}
+  function clampN(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  // ---- the secret handshake. The code or the key never travels: only a proof that belongs to this PC's certificate
+  var TE=new TextEncoder();
+  function hx(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  function rnd(n){return hx(crypto.getRandomValues(new Uint8Array(n)))}
+  function mac(k,t){return crypto.subtle.importKey('raw',k,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(q){return crypto.subtle.sign('HMAC',q,TE.encode(t))}).then(hx)}
+  function stretch(code,salt){return crypto.subtle.importKey('raw',TE.encode(code),'PBKDF2',false,['deriveBits']).then(function(q){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode(salt),iterations:60000},q,256)}).then(function(b){return new Uint8Array(b)})}
+
+  // ---- the line to the PC: Android's own socket in the app, a WebSocket in a browser
+  function put(o){if(L&&L.up)L.put(JSON.stringify(o))}
+  function shut(why){var l=L;L=null;motion(false);S.drag=S.hold=false;S.st='off';clearInterval(S.pt);if(l){try{l.up&&l.put('{"t":"bye"}')}catch(e){}l.end()}if(A){H.app({o:'keys',on:0})}H.wake&&H.wake(false);if(why)H.say(why)}
+  // pc: {h:[addresses],p:port,f:certificate,n:name,id,k}. code: only for a new pairing
+  function dial(pc,code){
+    shut();S.st='wait';S.pc=pc;S.err='';S.v='remote';draw();
+    if(!crypto.subtle)return bad('This browser cannot make a safe connection. Open the page with https');
+    var me=L={up:false,fp:''},done=false;
+    me.fail=function(m){if(L!==me)return;shut();bad(m)};
+    me.line=function(t){if(L!==me)return;var m;try{m=JSON.parse(t)}catch(e){return}if(!m||typeof m!=='object')return;done?got(m):hello(m)};
+    function hello(m){
+      if(m.t==='hi'){me.up=true;var fp=me.fp||m.f,cn=rnd(12);me.cn=cn;me.c=m.c;me.use=fp;pc.n=String(m.n||pc.n||'PC').slice(0,40);S.os=m.os;
+        if(pc.f&&fp!==pc.f)return me.fail('This is not the PC that you paired. Connection stopped');
+        if(!code&&!pc.k){me.fail('Pair this PC first');return}
+        (code?stretch(code,m.c).then(function(k){me.k=k;return mac(k,'pair|'+m.c+'|'+cn+'|'+fp)}):(me.k=TE.encode(pc.k),mac(me.k,'in|'+m.c+'|'+cn+'|'+fp))).then(function(p){if(L!==me)return;put(code?{t:'pair',n:myName(),c:cn,p:p}:{t:'in',id:pc.id,c:cn,p:p})},function(){me.fail('This device cannot make the key')})}
+      else if(m.t==='ask'){S.err='Now tap Allow on the control page of the PC';draw()}
+      else if(m.t==='no'){var e=m.e;me.fail(e==='code'?'The code is wrong or too old. Use the one that the PC shows now':e==='unknown'?'The PC does not know this device any more. Pair again':e==='refused'?'The PC said no':'The PC closed the connection');if(e==='unknown'){PCS=PCS.filter(function(x){return x!==pc});keep()}}
+      else if(m.t==='ok'){mac(me.k,'srv|'+me.cn+'|'+me.c+'|'+me.use).then(function(p){if(L!==me)return;if(p!==m.s)return me.fail('This PC could not prove who it is. Connection stopped');
+        done=true;if(m.id){pc.id=m.id;pc.k=m.k;pc.f=me.use;PCS=PCS.filter(function(x){return x.f!==pc.f});PCS.unshift(pc)}else{PCS=PCS.filter(function(x){return x!==pc});PCS.unshift(pc)}
+        if(me.host)pc.h=[me.host].concat((pc.h||[]).filter(function(x){return x!==me.host})).slice(0,4);keep();live(m)})}}
+    if(A){me.put=function(t){H.app({o:'tx',s:t})};me.end=function(){H.app({o:'close'})};H.app({o:'open',h:pc.h,p:pc.p||47815,f:pc.f||''})}
+    else{var w;try{w=new WebSocket('wss://'+location.host+'/ws')}catch(e){return me.fail('Could not connect')}
+      w.onmessage=function(e){me.line(e.data)};w.onclose=function(){if(done)lost();else me.fail('Could not connect to the PC')};me.put=function(t){if(w.readyState===1)w.send(t)};me.end=function(){w.onclose=null;w.close()}}
+    clearTimeout(S.dt);S.dt=setTimeout(function(){if(L===me&&!done&&!S.err)me.fail('The PC did not answer')},15000)}
+  function myName(){return H.name?H.name():/iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document?'iPad':/iPhone/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android phone':'Browser'}
+  function bad(m){S.st='off';S.err=m;draw()}
+  function live(m){S.st='on';S.err='';S.r=m.r||{};S.warn=m.w||'';S.try=0;S.auto=false;H.wake&&H.wake(true);if(A)H.app({o:'keys',on:CF.vol?1:0});vib(30);
+    clearInterval(S.pt);var n=0;S.pings=[];S.sent={};S.pt=setInterval(function(){if(!L)return;n++;S.sent[n]=performance.now();put({t:'p',i:n});var w=Object.keys(S.sent);if(w.length>6)delete S.sent[w[0]];stat()},700);
+    if(!CF.seen){CF.seen=true;keep();S.tour=0}draw()}
+  // A short gap in the Wi-Fi: the PC lets go of everything by itself, and the phone tries again
+  function lost(){var pc=S.pc,n=(S.try||0)+1;shut();S.try=n;if(n>4||!R){S.err='The connection to the PC was lost';S.v='pcs';return draw()}S.st='wait';S.err='Connecting again…';draw();setTimeout(function(){if(S.st==='wait'&&!L&&R){var t=S.try;dial(pc);S.try=t}},600*n)}
+  function got(m){
+    if(m.t==='q'){var a=S.sent[m.i];if(a){delete S.sent[m.i];S.pings.push(performance.now()-a);if(S.pings.length>7)S.pings.shift();S.ping=S.pings.slice().sort(function(x,y){return x-y})[S.pings.length>>1]}stat()}
+    else if(m.t==='rel'){S.drag=S.hold=false;H.say('The PC let go, because this device went quiet');draw()}
+    else if(m.t==='rt'){S.r=m.r||{};draw()}
+    else if(m.t==='tx'){if(m.on&&CF.kb&&S.mode!=='keys'){S.typ=Date.now();hint()}}
+    else if(m.t==='cl'){clipIn(String(m.s||''),m.a)}
+    else if(m.t==='cd')H.say('Copied to the PC');
+    else if(m.t==='fg'){S.fnext&&S.fnext()}
+    else if(m.t==='fk'){S.fnext=null;S.fp='Saved on the PC: Downloads, Jed TemPad, '+m.n;fileSay();vib(40)}
+    else if(m.t==='pd')H.say({lock:'The PC is locked',sleep:'The PC goes to sleep',restart:'The PC restarts in 30 seconds',off:'The PC shuts down in 30 seconds',cancel:'Cancelled'}[m.a]||'Done');
+    else if(m.t==='no'){var t={input:'Mouse and keyboard are switched off on the PC',clip:'Clipboard sharing is switched off on the PC',files:'Receiving files is switched off on the PC',power:'Allow this on the PC first: open the control page and switch on Power',clipempty:'There is no text on the PC clipboard',clipset:'The PC clipboard is busy. Try again',filefail:'The file could not be saved',filebig:'The file is too big. 2 GB is the most',key:'This PC does not have that key',powerfail:'Windows refused that',removed:'The PC removed this device'}[m.e]||'The PC refused that';
+      if(/^file/.test(m.e)){S.fnext=null;S.fp=t;fileSay()}H.say(t);if(m.e==='removed'){shut();S.v='pcs';S.err=t;draw()}}}
+
+  // ---- mouse. Moves are gathered and sent once for each picture of the screen, so the Wi-Fi is never flooded
+  var mx=0,my=0,wx=0,wy=0,mf=0;
+  function flush(){mf=0;if(mx||my){put({t:'m',x:+mx.toFixed(2),y:+my.toFixed(2)});mx=my=0}if(wx||wy){put({t:'w',x:+wx.toFixed(1),y:+wy.toFixed(1)});wx=wy=0}}
+  function move(x,y){mx+=x;my+=y;if(!mf)mf=requestAnimationFrame(flush)}
+  function wheel(x,y){wx+=x;wy+=y;if(!mf)mf=requestAnimationFrame(flush)}
+  function click(b,n){flush();put({t:'c',b:b,n:n||1});vib()}
+  function button(b,d){flush();put({t:'b',b:b,d:d?1:0});vib(d?18:8)}
+  function key(k,m){flush();var o={t:'k',k:k};if(m&&m.length)o.m=m;put(o);vib(8)}
+  function dragSet(on){on=!!on;if(S.st!=='on'||S.drag===on)return;S.drag=on;button('l',on);vib(on?[20,40,20]:30);if(S.mode==='air')air();say2();draw()}
+  function letGo(){S.drag=S.hold=false;put({t:'r'});vib([30,30,30]);draw()}
+  function say2(){H.say(S.drag?'Dragging. The mouse button is held down':'Let go')}
+
+  function pad(P,o){
+    o=o||{};var T={},n=0,mode='',t0=0,moved=0,maxn=0,px=0,py=0,d0=0,lastTap=0,cool=0;
+    P.style.touchAction='none';
+    function mid(){var x=0,y=0,k=Object.keys(T);k.forEach(function(i){x+=T[i].x;y+=T[i].y});return{x:x/k.length,y:y/k.length}}
+    function dist(){var k=Object.keys(T);return k.length<2?0:Math.hypot(T[k[0]].x-T[k[1]].x,T[k[0]].y-T[k[1]].y)}
+    P.onpointerdown=function(e){if(e.target.closest('button'))return;e.preventDefault();try{P.setPointerCapture(e.pointerId)}catch(x){}T[e.pointerId]={x:e.clientX,y:e.clientY};n=Object.keys(T).length;var m=mid();px=m.x;py=m.y;
+      if(n===1){t0=e.timeStamp;moved=0;maxn=1;mode='';if(CF.tap&&!o.look&&e.timeStamp-lastTap<240)mode='td'}
+      else{maxn=Math.max(maxn,n);if(mode==='hold'){}else mode='';d0=dist()}P.classList.add('on')};
+    P.onpointermove=function(e){var t=T[e.pointerId];if(!t)return;var L0=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!L0.length)L0=[e];var q=L0[L0.length-1];t.x=q.clientX;t.y=q.clientY;var m=mid(),dx=m.x-px,dy=m.y-py;moved+=Math.hypot(dx,dy);px=m.x;py=m.y;
+      if(n>=2&&mode!=='hold'){
+        var d=dist();if(!mode&&Math.abs(d-d0)>26&&Math.abs(d-d0)>moved*1.3&&n===2)mode='pinch';else if(!mode&&moved>7)mode='scroll';
+        if(mode==='scroll'){var k=(CF.nat?1:-1)*3.4*CF.scroll;wheel(-dx*k,dy*k)}
+        else if(mode==='pinch'&&Math.abs(d-d0)>22){put({t:'k',k:'ctrl',d:1});put({t:'w',x:0,y:d>d0?120:-120});put({t:'k',k:'ctrl',d:0});d0=d}
+        return}
+      if(e.timeStamp<cool)return;
+      if(mode==='td'&&moved>6){mode='hold';button('l',true)}
+      if(moved>4||mode==='hold'){var dt=Math.max(4,e.timeStamp-(t.t||e.timeStamp-16)),v=Math.hypot(dx,dy)/dt,g=1.35*CF.sens*(1+CF.acc*Math.min(2.6,v*1.15));move(dx*g,dy*g)}t.t=e.timeStamp};
+    function up(e){if(!T[e.pointerId])return;delete T[e.pointerId];n=Object.keys(T).length;var quick=e.timeStamp-t0<260;
+      if(n){var m=mid();px=m.x;py=m.y;cool=e.timeStamp+120;return}P.classList.remove('on');
+      if(mode==='hold')button('l',false);
+      else if(e.type==='pointerup'&&moved<9&&quick&&CF.tap&&!mode||mode==='td'&&moved<9&&quick){if(maxn>=3)click('m');else if(maxn===2)click('r');else{click('l');lastTap=e.timeStamp}}
+      mode=''}
+    P.onpointerup=up;P.onpointercancel=up;P.oncontextmenu=function(e){e.preventDefault()}}
+  // A button that stays down as long as the finger does
+  function holdB(p,t,b,c){var x=E(p,'button',t,c||'');x.type='button';var d=false;function off(){if(!d)return;d=false;x.classList.remove('on');b.length===1&&/[lrm]/.test(b)?button(b,false):put({t:'k',k:b,d:0})}
+    x.onpointerdown=function(e){e.preventDefault();if(d)return;try{x.setPointerCapture(e.pointerId)}catch(y){}d=true;x.classList.add('on');b.length===1&&/[lrm]/.test(b)?button(b,true):(vib(8),put({t:'k',k:b,d:1}))};x.onpointerup=x.onpointercancel=off;x.oncontextmenu=function(e){e.preventDefault()};
+    x.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();b.length===1&&/[lrm]/.test(b)?click(b):key(b)}};return x}
+
+  // Turns the readings of the sensors into pointer moves. It works however the phone is held: turning is measured around
+  // "straight up", and tilting around the level line to the right. neg: iPhones give gravity with the other sign.
+  function PCAir(neg,sure){
+    var u=null,pa=null,last=0,sx=0,sy=0,e1=0,e2=0,rot=0,upright=false,ref=null,rn=0,cool=0,pk=[],ps=0,D=180/Math.PI;
+    function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}function len(a){return Math.sqrt(dot(a,a))}
+    function f(ac,ro,t,c){
+      var o={x:0,y:0,flick:''},a=[ac.x,ac.y,ac.z],dt=last?Math.max(.002,Math.min(.05,(t-last)/1000)):0,g=null,i;last=t;if(!u){u=a.slice();pa=a.slice();return o}if(!dt)return o;
+      if(ro){var A=ro.alpha||0,Be=ro.beta||0,G=ro.gamma||0,h1=[A,Be,G],h2=[Be,G,A];
+        // Browsers do not agree on the order of the three turns. Gravity must turn against the phone, and that tells which order is true
+        if(!sure){var k1=cr(h1,pa),k2=cr(h2,pa),q1=0,q2=0;for(i=0;i<3;i++){var d=a[i]-pa[i];q1+=Math.pow(d+k1[i]*dt/D,2);q2+=Math.pow(d+k2[i]*dt/D,2)}e1=e1*.998+q1;e2=e2*.998+q2;rot+=len(h1)*dt}
+        g=!sure&&rot>25&&e2<e1*.7?h2:h1}
+      pa=a.slice();
+      if(g){var w=cr(g,u);for(i=0;i<3;i++)u[i]-=w[i]*dt/D}
+      var k=dt/((g?.6:.12)+dt);for(i=0;i<3;i++)u[i]+=(a[i]-u[i])*k;
+      var n=len(u)||1,s=(neg?-1:1)/n,U=[u[0]*s,u[1]*s,u[2]*s];
+      // a firm shake: three strong jolts in less than a second
+      var jolt=Math.abs(len(a)-n);if(c.shake&&t>cool){if(jolt>11&&t-ps>90){ps=t;pk.push(t);pk=pk.filter(function(x){return t-x<900});if(pk.length>=3){pk=[];cool=t+1500;o.flick='shake';return o}}}
+      if(!c.on){sx=sy=0;ref=null;rn=0;return o}
+      var x,y,m;
+      if(g){
+        var up=Math.abs(U[1]);upright=upright?up>.68:up>.8;var F=upright?[0,0,-1]:[0,1,0],v=dot(F,U);F=[F[0]-v*U[0],F[1]-v*U[1],F[2]-v*U[2]];n=len(F)||1;F=[F[0]/n,F[1]/n,F[2]/n];var T=cr(F,U);
+        x=-dot(g,U);y=-dot(g,T);m=Math.sqrt(x*x+y*y);
+        if(c.m==='point'&&t>cool&&Math.abs(x)>240&&Math.abs(x)>Math.abs(y)*1.8){cool=t+900;o.flick=x>0?'right':'left';sx=sy=0;return o}
+        if(m<1.4){var z=m/1.4;x*=z*z;y*=z*z}
+        var tau=c.s*.1/(1+m/30),al=dt/(tau+dt);sx+=(x-sx)*al;sy+=(y-sy)*al;
+        var gain=17*c.g*(1+Math.min(1.2,m/220))*dt;o.x=sx*gain;o.y=sy*gain}
+      else{ // no gyroscope: lean the device, and the pointer runs that way
+        var ax=Math.asin(Math.max(-1,Math.min(1,U[0])))*D,ay=Math.asin(Math.max(-1,Math.min(1,U[1])))*D;if(!ref)ref=[0,0];if(rn<12){ref[0]=(ref[0]*rn+ax)/(rn+1);ref[1]=(ref[1]*rn+ay)/(rn+1);rn++;return o}
+        x=-(ax-ref[0]);y=-(ay-ref[1]);var L=function(q){var b=Math.abs(q)-3;return b<=0?0:(q<0?-1:1)*Math.pow(Math.min(b,30),1.4)*13*c.g*dt};o.x=L(x);o.y=L(y)}
+      if(c.m==='scroll')o.x=Math.abs(o.x)>Math.abs(o.y)*2?o.x:0;
+      return o}
+    f.zero=function(){ref=null;rn=0;sx=sy=0};return f}
+  // ---- air mouse: turn the phone and the pointer follows. In the app Android's own gyroscope does this without passing through the page
+  var AM=null,JM=null;
+  function airCfg(){var m=S.am||'move';return{o:'air',on:S.air&&!S.pause?1:0,m:S.drag&&m==='move'?'drag':m,g:CF.air*(S.fine?.3:1),s:CF.smooth,shake:CF.shake?1:0}}
+  function air(){if(!S.air&&!JM)return;if(A)H.app(airCfg());else if(JM){JM.cfg=airCfg()}}
+  function motion(on){
+    on=!!on;if(on===S.air&&(on===!!JM||A))return;S.air=on;S.pause=false;
+    if(A){H.app(airCfg());return}
+    if(JM){window.removeEventListener('devicemotion',JM.f);JM=null}
+    if(!on)return;
+    var ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent),M=PCAir(ios);
+    JM={cfg:airCfg(),n:0,f:function(e){var a=e.accelerationIncludingGravity,g=e.rotationRate;if(!JM)return;JM.n++;if(!a||a.x===null)return;var r=M(a,g&&g.alpha!==null?g:null,e.timeStamp,JM.cfg);if(!JM.cfg.on)return;
+      if(r.flick)flick(r.flick);if(r.x||r.y){if(JM.cfg.m==='scroll')wheel(r.x*2.2,-r.y*2.2);else move(r.x,r.y)}}};
+    function go(){window.addEventListener('devicemotion',JM.f);var me=JM;setTimeout(function(){if(JM===me&&!me.n){motion(false);H.say('This device gives no motion. It may have no sensor, or the browser blocks it');draw()}},1500)}
+    var q=window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission;if(q)DeviceMotionEvent.requestPermission().then(function(x){if(x==='granted')go();else{motion(false);H.say('Allow motion to use the air mouse');draw()}},function(){motion(false);H.say('Allow motion to use the air mouse');draw()});else go()}
+  function flick(k){if(k==='shake'){dragSet(!S.drag);return}if(S.mode==='slides'){if(k==='left'||k==='right'){key(k==='right'?'right':'left');H.say(k==='right'?'Next slide':'Slide before')}}}
+//AIREND
+
+  // ---- typing. The phone's own keyboard is used, so its swipe typing, suggestions, languages and voice all work
+  var KB={t:'',busy:false};
+  function typed(v){var a=KB.t,i=0;while(i<a.length&&i<v.length&&a[i]===v[i])i++;if(i&&/[\ud800-\udbff]/.test(a[i-1]))i--;var del=Array.from(a.slice(i)).length,add=v.slice(i);for(var j=0;j<del;j++)put({t:'k',k:'back'});if(add)put({t:'x',s:add});KB.t=v}
+  function mods(){var m=['ctrl','alt','shift','win'].filter(function(k){return S.mod&&S.mod[k]});return m}
+  function press(k){key(k,mods());if(S.mod){var c=false;Object.keys(S.mod).forEach(function(q){if(S.mod[q]===1){S.mod[q]=0;c=true}});if(c)draw()}}
+
+  // ---- speech: typing by voice, or commands
+  var SR=null;
+  function hush(){var s=SR;SR=null;if(s){s.onend=s.onerror=s.onresult=null;try{s.abort()}catch(e){}}}
+  var PUN=[[/ ?\b(full stop|period)\b/gi,'.'],[/ ?\bcomma\b/gi,','],[/ ?\bquestion mark\b/gi,'?'],[/ ?\bexclamation mark\b/gi,'!'],[/ ?\bcolon\b/gi,':'],[/ ?\bnew line\b ?/gi,'\n'],[/ ?\bnew paragraph\b ?/gi,'\n\n']];
+  function listen(kind){
+    if(SR){hush();return draw()}var C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C)return H.say('Speech does not work in this browser');
+    H.mic(function(){hush();var s=SR=new C();S.vk=kind;S.heard='';s.lang=H.lang?H.lang():navigator.language;s.interimResults=true;s.continuous=false;
+      s.onresult=function(e){var r=e.results[e.results.length-1],t=r[0].transcript;S.heard=t;var h=R&&R.querySelector('.pvh');if(h)h.textContent=t;if(!r.isFinal)return;
+        if(kind==='type'){if(/^en/i.test(s.lang))PUN.forEach(function(p){t=t.replace(p[0],p[1])});if(t){put({t:'x',s:t.replace(/^\s+/,'')+' '});vib(20)}}else{var d=order(t);H.say(d||'I do not know that one: '+t);S.heard=d||t}};
+      s.onerror=function(e){if(SR===s&&e.error!=='no-speech'){SR=null;if(e.error!=='aborted')H.say('The microphone did not work');draw()}};
+      s.onend=function(){if(SR!==s)return;if(R&&S.st==='on')setTimeout(function(){if(SR===s)try{s.start()}catch(e){SR=null;draw()}},250);else SR=null};
+      try{s.start()}catch(e){SR=null}draw()},function(){H.say('Allow the microphone')})}
+  // What the voice can do. A name of one of your own buttons works too
+  function order(t){
+    var q=' '+t.toLowerCase().replace(/[^\p{L}\p{N} +]/gu,' ').replace(/\s+/g,' ').trim()+' ',m;
+    if(S.st!=='on')return'';
+    for(var i=0;i<MY.length;i++)if(q.trim()===MY[i].n.toLowerCase()){run(MY[i].s);return MY[i].n}
+    if(/ (stop|release|drop|let go|end)( the)?( drag(ging)?| it| button)? $/.test(q)&&(S.drag||/ (release|let go|drop) /.test(q))){if(S.drag)dragSet(false);else letGo();return'Let go'}
+    if(/ (start |begin )?drag(ging)? /.test(q)){dragSet(true);return'Dragging'}
+    if(/ double click /.test(q)){click('l',2);return'Double click'}if(/ right click /.test(q)){click('r');return'Right click'}if(/ (click|select this) /.test(q)){click('l');return'Click'}
+    if(m=q.match(/ (?:move|cursor|pointer|mouse)(?: the)?(?: cursor| pointer| mouse)?(?: a (?:bit|little))? (left|right|up|down) /)){var n=/ (bit|little) /.test(q)?40:160;move(m[1]==='left'?-n:m[1]==='right'?n:0,m[1]==='up'?-n:m[1]==='down'?n:0);return'Pointer '+m[1]}
+    if(m=q.match(/ scroll (up|down|left|right) /)){wheel(m[1]==='left'?-360:m[1]==='right'?360:0,m[1]==='up'?360:m[1]==='down'?-360:0);return'Scroll '+m[1]}
+    if(/ (pause|stop) motion /.test(q)){S.pause=true;air();draw();return'Motion paused'}if(/ (resume|start) motion /.test(q)){if(!S.air)motion(true);S.pause=false;air();draw();return'Motion on'}
+    if(/ (centre|center|recentre|recenter) /.test(q)){put({t:'a',x:.5,y:.5});return'Pointer in the middle'}
+    if(/ next slide | next page /.test(q)){key('right');return'Next slide'}if(/ (previous|last) slide | slide before | previous page /.test(q)){key('left');return'Slide before'}if(/ start (the )?(slide ?show|presentation) /.test(q)){key('f5');return'Slide show started'}if(/ (end|stop) (the )?(slide ?show|presentation) /.test(q)){key('esc');return'Slide show ended'}
+    var Q=[[/ select all /,'a'],[/ copy /,'c'],[/ paste /,'v'],[/ cut /,'x'],[/ undo /,'z'],[/ redo /,'y'],[/ save /,'s'],[/ find /,'f'],[/ print /,'p'],[/ new tab /,'t'],[/ close tab /,'w']];for(i=0;i<Q.length;i++)if(Q[i][0].test(q)){key(Q[i][1],['ctrl']);return t}
+    if(/ (switch|next) (window|app) /.test(q)){key('tab',['alt']);return'Next window'}if(/ (show )?desktop /.test(q)){key('d',['win']);return'Desktop'}
+    if(/ (enter|press enter) /.test(q)){key('enter');return'Enter'}if(/ (escape|go back) /.test(q)){key('esc');return'Escape'}if(/ (backspace|delete) /.test(q)){key('back');return'Delete'}
+    if(/ (play|pause|stop) (the )?(music|video|song|media) | (play|pause) $/.test(q)){key('play');return'Play or pause'}if(/ next (song|track|video) /.test(q)){key('next');return'Next'}if(/ (previous|last) (song|track) /.test(q)){key('prev');return'Previous'}
+    if(/ (volume up|louder) /.test(q)){run('volup*4');return'Louder'}if(/ (volume down|softer|quieter) /.test(q)){run('voldown*4');return'Softer'}if(/ (un)?mute /.test(q)){key('mute');return'Mute'}
+    if(m=t.match(/^\s*(?:open|start|launch)\s+(.{2,40})$/i)){app(m[1]);return'Opening '+m[1]}if(m=t.match(/^\s*type\s+(.+)$/i)){put({t:'x',s:m[1]});return'Typed'}
+    if(/ (disconnect|hang up) /.test(q)){shut();S.v='pcs';draw();return'Disconnected'}
+    if(m=q.match(/ (?:switch|change|connect) to (.+) $/)){var p=PCS.filter(function(x){return x.n.toLowerCase().indexOf(m[1])>=0})[0];if(p){dial(p);return'Connecting to '+p.n}}
+    return''}
+  function app(n){n=n.replace(/[.!?]+$/,'').trim();run(S.os==='windows'?'win\nwait 500\ntext: '+n+'\nwait 900\nenter':'alt+f2\nwait 500\ntext: '+n+'\nenter')}
+  // Your own buttons: one step on each line. ctrl+c   enter   down*3   wait 500   text: hello   click   right click
+  function steps(s){return String(s).split('\n').slice(0,60).map(function(l){var m;l=l.trim();if(!l)return null;if(m=l.match(/^text: ?(.*)$/i))return{x:m[1].slice(0,2000)};if(m=l.match(/^wait (\d{1,5})$/i))return{w:Math.min(+m[1],20000)};if(/^(left )?click$/i.test(l))return{c:'l',n:1};if(/^double click$/i.test(l))return{c:'l',n:2};if(/^right click$/i.test(l))return{c:'r',n:1};
+    m=l.toLowerCase().match(/^((?:(?:ctrl|alt|shift|win)\+)*)([a-z0-9]{1,8}|.)(?:\*(\d{1,2}))?$/u);if(!m)return{bad:l};return{k:m[2],m:m[1].split('+').filter(Boolean),n:Math.min(+(m[3]||1),50)}}).filter(Boolean)}
+  function run(s){var q=steps(s),run0=S.run=(S.run||0)+1;(function go(){if(!q.length||S.run!==run0||S.st!=='on')return;var a=q.shift(),t=25;if(a.w)t=a.w;else if(a.x!==undefined)put({t:'x',s:a.x});else if(a.c)click(a.c,a.n);else if(a.k)for(var i=0;i<a.n;i++)key(a.k,a.m);setTimeout(go,t)})()}
+
+  // ---- clipboard. The list stays in this page only and is never saved, because people copy passwords
+  function histAdd(t,w){if(!t)return;S.hist=S.hist.filter(function(x){return x.t!==t});S.hist.unshift({t:t,w:w});S.hist=S.hist.slice(0,12)}
+  function toPhone(t){if(A){H.app({o:'clipset',s:t});return Promise.resolve()}return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()}
+  function clipIn(t,a){histAdd(t,'pc');toPhone(t).then(function(){H.say(a==='auto'?'New text from the PC is on this clipboard':'Copied from the PC')},function(){H.say('The text from the PC is in the list. Tap it to copy')});if(S.mode==='more')draw()}
+  function clipOut(){function no(){H.say('Paste your text in the box, then tap Send')}if(A){var t=H.app({o:'clipget'});return t?(histAdd(t,'me'),put({t:'cs',s:t}),draw()):no()}if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){if(!t)return no();histAdd(t,'me');put({t:'cs',s:t});draw()},no);else no()}
+
+  // ---- files, in pieces. The next piece goes when the PC has written the one before
+  function fileSay(){var e=R&&R.querySelector('.pfs');if(e)e.textContent=S.fp||''}
+  function send(l){l=[].slice.call(l);var f=l.shift();if(!f)return;if(S.fnext)return H.say('One file at a time');var at=0,SZ=60000;S.fnext=function(){if(at>=f.size){S.fnext=function(){};put({t:'fe'});if(l.length)setTimeout(function(){S.fnext=null;send(l)},700);return}var r=new FileReader();r.onload=function(){var b=String(r.result);put({t:'fd',s:b.slice(b.indexOf(',')+1)});at+=SZ;S.fp='Sending '+f.name+', '+Math.min(100,Math.round(at/f.size*100))+'%';fileSay()};r.onerror=function(){S.fnext=null;S.fp='This file cannot be read';fileSay()};r.readAsDataURL(f.slice(at,at+SZ))};S.fp='Sending '+f.name;fileSay();put({t:'fs',n:f.name,z:f.size})}
+
+  // ---- the screens
+  var MODES={pad:'Touchpad',air:'Air mouse',keys:'Keyboard',slides:'Slides',media:'Media',game:'Game',cam:'Camera',more:'More'};
+  function stat(){var e=R&&R.querySelector('.pst');if(!e)return;var on=S.st==='on';e.className='pst raw '+(on?S.ping>90?'mid':'ok':S.st==='wait'?'mid':'no');e.querySelector('b').textContent=S.pc?S.pc.n:'';e.querySelector('small').textContent=on?(S.pings.length?Math.max(1,Math.round(S.ping))+' ms':'…'):S.st==='wait'?'…':''}
+  function hint(){var P=R&&R.querySelector('.pkh');if(!P)return;P.hidden=false;clearTimeout(S.ht);S.ht=setTimeout(function(){P.hidden=true},6000)}
+  function sw(p,t,s,v,f){var b=E(p,'button',null,'psw');b.type='button';b.setAttribute('role','switch');b.setAttribute('aria-checked',!!v);var d=E(b,'span');E(d,'b',t);if(s)E(d,'small',s);E(b,'i');b.onclick=function(){f(!v);keep();draw()};return b}
+  function slide(p,t,a,b,v,f){var l=E(p,'label',null,'psl');E(l,'span',t);var i=E(l,'input');i.type='range';i.min=a;i.max=b;i.step=(b-a)/40;i.value=v;i.setAttribute('aria-label',t);i.oninput=function(){f(+i.value);keep();air()}}
+  function draw(){
+    if(!R)return;var y=R.scrollTop,old=R.getAttribute('data-k'),k=S.v+S.mode+S.st+(S.tour===undefined);R.textContent='';R.setAttribute('data-k',k);R.className='pcr '+S.v+(S.drag?' drag':'');document.documentElement.classList.toggle('pcrfull',S.v==='remote'&&S.full&&S.st==='on');
+    if(S.tour!==undefined)return tour(R);if(S.edit)return edit(R);
+    if(S.v==='remote')remote(R);else if(S.v==='add')add(R);else if(S.v==='help')help(R);else home(R);
+    R.scrollTop=old===k?y:0}
+
+  function home(P){
+    H.title('PC remote');var T=E(P,'div',null,'phero');demo(E(T,'canvas'),3);var d=E(T,'div');E(d,'h3','Your phone as the mouse and keyboard of a PC');E(d,'p','Over your own Wi-Fi, locked, and without the internet.');
+    if(S.err)E(P,'p',S.err,'perr').setAttribute('role','alert');
+    if(!A&&!H.auto){E(P,'h4','This needs the Android app, or the page of your PC');var o=E(P,'ol');['Get PC Remote on your Windows PC and open it.','On an iPhone or another browser: scan the QR code that the PC shows. The remote opens in the browser.','On Android: use the Jed TemPad app. It also has the volume buttons, finds the PC by itself, and has the quickest air mouse.'].forEach(function(t){E(o,'li',t)});getpc(P);return}
+    if(PCS.length){E(P,'h4','Your PCs');PCS.forEach(function(p){var r=E(P,'div',null,'ppc'),b=E(r,'button',null,'pgo');b.type='button';ico(b,'pc');var s=E(b,'span');E(s,'b',p.n,'raw');E(s,'small','Tap to connect');b.onclick=function(){S.err='';if(!A)p.h=[location.hostname];dial(p)};var x=B(r,'',function(){if(S.del===p.id){PCS=PCS.filter(function(q){return q!==p});keep();S.del='';draw()}else{S.del=p.id;draw()}},'pxx'+(S.del===p.id?' sure':''),'x');x.setAttribute('aria-label','Forget this PC');if(S.del===p.id)E(x,'span','Forget?')})}
+    var g=E(P,'div',null,'pg2');B(g,PCS.length?'Add a PC':'Connect a PC',function(){S.v='add';S.err='';S.found=null;draw();if(A){S.look=true;H.app({o:'find'});draw()}},'main','pc');B(g,'How it works',function(){S.tour=0;draw()},'','pad');
+    getpc(P);E(P,'p','Do not use it in online games that check for cheating programs. They may see a remote as one.','fine')}
+  function getpc(P){var c=E(P,'div',null,'pcard');E(c,'h4','On the PC');var o=E(c,'ol');['Open this address on the PC and download PC Remote:'].concat(['Open the file. Windows may warn, because the program has no paid signature. Choose More info, then Run anyway.','When Windows asks about the network, allow private networks.','Keep its window open. The control page shows a QR code.']).forEach(function(t,i){var l=E(o,'li',t);if(!i)E(l,'b','n30nova.github.io/jed-tempad/pc.html','paddr raw')});
+    E(c,'p','For Windows 10 and 11, and Linux with X11. Not for Mac yet.','fine')}
+
+  function add(P){
+    H.title('Add a PC');var h=E(P,'div',null,'phd');B(h,'Back',function(){S.v='pcs';camOff();S.err='';draw()},'','left');E(h,'h3','Add a PC');if(S.err)E(P,'p',S.err,'perr');
+    if(S.cam==='qr'){camBox(P);return}
+    if(H.canScan&&H.canScan())B(P,'Scan the QR code on the PC',function(){camOn('qr')},'main big','qr');
+    var F=S.found||[];E(P,'h4','PCs on this Wi-Fi');if(!F.length)E(P,'p',S.look?'Looking…':'None found. Check that PC Remote is open on the PC, and that both use the same Wi-Fi.');
+    F.forEach(function(f){var known=PCS.filter(function(p){return p.f===f.f})[0],b=E(P,'button',null,'pgo');b.type='button';ico(b,'pc');var s=E(b,'span');E(s,'b',f.n,'raw');E(s,'small',known?'Tap to connect':'Tap, then type its code');b.onclick=function(){if(known){known.h=f.h.concat(known.h||[]).slice(0,4);dial(known)}else{S.pick=f;draw();var i=R.querySelector('.pcode');if(i)i.focus()}}});
+    if(A)B(P,'Look again',function(){S.found=null;S.look=true;H.app({o:'find'});draw()});
+    var f=E(P,'form',null,'pform');E(f,'h4',S.pick?'Code for '+S.pick.n:'Or type it');var i1;if(!S.pick){var l=E(f,'label','Address of the PC');i1=E(l,'input');i1.placeholder='192.168.1.20';i1.inputMode='decimal';i1.autocomplete='off'}
+    var l2=E(f,'label','Code on the PC'),i2=E(l2,'input',null,'pcode raw');i2.placeholder='ABCD-2345';i2.maxLength=9;i2.autocapitalize='characters';i2.autocomplete='off';i2.spellcheck=false;var g=E(f,'button','Pair','main');g.type='submit';
+    f.onsubmit=function(e){e.preventDefault();var c=i2.value.toUpperCase().replace(/[^A-Z0-9]/g,''),a=S.pick?S.pick.h[0]:i1.value.trim();if(c.length!==8)return H.say('The code has 8 letters and numbers');if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(a))return H.say('The address looks like 192.168.1.20');var p=S.pick||{h:[a],p:47815};S.pick=null;dial({h:p.h,p:p.p,f:p.f||'',n:p.n||'PC'},c)};
+    if(S.pick)B(P,'Another PC',function(){S.pick=null;draw()});
+    var q=E(P,'details');E(q,'summary','It does not connect');var u=E(q,'ul');['Both must use the same Wi-Fi. Guest Wi-Fi and school or office Wi-Fi often keep devices apart. A hotspot of the phone works too.','Windows Security, Firewall, Allow an app: PC Remote needs a tick under Private.','In Windows Settings, Network, your Wi-Fi should be set to Private.','Close a VPN on the phone or the PC.','The code changes every 3 minutes. Use the one that is on the screen now.'].forEach(function(t){E(u,'li',t)})}
+  // The QR code of the control page: address, one-time code, and the fingerprint of the PC
+  function pairLink(t){var m=String(t).match(/^https:\/\/(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})\/#(.+)$/);if(!m)return false;var q={},a=[m[1]];m[3].split('&').forEach(function(x){var i=x.indexOf('='),k=x.slice(0,i),v=x.slice(i+1);try{v=decodeURIComponent(v.replace(/\+/g,' '))}catch(e){}if(k==='a')a.push(v);else q[k]=v});if(!/^[A-Z0-9]{8}$/.test(q.c||'')||!/^[0-9a-f]{64}$/.test(q.f||''))return false;var old=PCS.filter(function(p){return p.f===q.f})[0];camOff();dial({h:a,p:+m[2],f:q.f,n:String(q.n||'PC').slice(0,40)},q.c);return true}
+
+  function bar(P){
+    var h=E(P,'div',null,'ptop'),b=E(h,'button',null,'pst');b.type='button';E(b,'i');E(b,'b','');E(b,'small','');b.setAttribute('aria-label','Connection');b.onclick=function(){S.menu=!S.menu;draw()};stat();
+    B(h,'',function(){listen('order')},'pic'+(SR&&S.vk==='order'?' on':''),'mic').setAttribute('aria-label','Voice commands');B(h,'',function(){S.full=!S.full;draw()},'pic','full').setAttribute('aria-label','Full screen');B(h,'',function(){S.set=!S.set;draw()},'pic'+(S.set?' on':''),'set').setAttribute('aria-label','Settings');
+    if(S.menu){var m=E(P,'div',null,'pcard');E(m,'p',S.st==='on'?'Connected and locked with a key that only this device and the PC have.':'Not connected');var g=E(m,'div',null,'pg2');B(g,'Disconnect',function(){S.menu=false;shut();S.v='pcs';draw()},'red','x');PCS.filter(function(p){return p!==S.pc}).slice(0,3).forEach(function(p){B(g,p.n,function(){S.menu=false;dial(p)},'raw','pc')})}
+    if(SR){var v=E(P,'div',null,'pcard pv');ico(v,'mic');E(v,'p',S.heard||(S.vk==='type'?'Speak. Your words are typed on the PC':'Say: click, start drag, release, scroll down, next slide, open Notepad'),'pvh');B(v,'Stop',function(){hush();draw()},'red')}}
+  function remote(P){
+    H.title(S.st==='on'?MODES[S.mode]:'Connecting');
+    if(S.st!=='on'){var c=E(P,'div',null,'pwait');demo(E(c,'canvas'),3);E(c,'h3',S.st==='wait'?S.err||'Connecting to '+(S.pc?S.pc.n:'the PC')+'…':'Not connected');if(S.st!=='wait'&&S.err)E(c,'p',S.err,'perr').setAttribute('role','alert');var g=E(c,'div',null,'pg2');if(S.st!=='wait'&&S.pc&&S.pc.k)B(g,'Try again',function(){dial(S.pc)},'main');B(g,'Back',function(){shut();S.err='';S.v=S.pc&&S.pc.k||!A?'pcs':'add';draw()},'','left');return}
+    bar(P);if(S.warn)E(P,'p','The PC says: '+S.warn,'perr');if(!S.r.input)E(P,'p','Mouse and keyboard are switched off on the PC. Switch them on at its control page.','perr');
+    if(S.drag){var d=E(P,'div',null,'pdrag');d.setAttribute('role','alert');ico(d,'drag');E(d,'b','Dragging');E(d,'span','The mouse button is held down');B(d,'Let go',function(){dragSet(false);put({t:'r'})},'',null)}
+    if(S.set)sets(P);
+    var n=E(P,'div',null,'pmodes');Object.keys(MODES).forEach(function(k){if(k==='cam'&&!H.cam)return;var b=B(n,MODES[k],function(){if(S.mode==='cam')camOff();if(S.mode==='air'||S.mode==='slides')motion(false);if(S.mode==='keys')KB.t='';S.mode=CF.mode=k;keep();if(k==='air'){S.am='move';motion(true)}draw();var a=R.querySelector('.pmodes .on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})},S.mode===k?'on':'',{pad:'pad',air:'air',keys:'keys',slides:'slides',media:'media',game:'game',cam:'hand',more:'more'}[k]);b.setAttribute('aria-pressed',S.mode===k)});
+    var W=E(P,'div',null,'pmain m-'+S.mode);({pad:mPad,air:mAir,keys:mKeys,slides:mSlides,media:mMedia,game:mGame,more:mMore})[S.mode](W)}
+  function quick(P){var q=E(P,'div',null,'pquick');[['Copy','c'],['Paste','v'],['Cut','x'],['Undo','z'],['Redo','y'],['Select all','a'],['Save','s']].forEach(function(x){B(q,x[0],function(){key(x[1],['ctrl'])})});B(q,'Enter',function(){key('enter')});B(q,'Esc',function(){key('esc')},'raw');B(q,'Delete',function(){key('del')});B(q,'Next window',function(){key('tab',['alt'])});B(q,'Desktop',function(){key('d',['win'])});MY.forEach(function(m){B(q,m.n,function(){vib();run(m.s)},'raw my')})}
+  function lr(P){var g=E(P,'div',null,'plr');holdB(g,'Left','l');holdB(g,'','m','mid').setAttribute('aria-label','Middle button');holdB(g,'Right','r')}
+  function mPad(P){var t=E(P,'div',null,'ppad');E(t,'span','One finger moves. Tap clicks. Two fingers scroll, two-finger tap is right click. Tap, then hold and move, drags.','ptip');var k=B(t,'Keyboard',function(){S.mode='keys';draw();var i=R.querySelector('textarea');if(i)i.focus()},'pkh main','keys');k.hidden=!(Date.now()-S.typ<6000);pad(t);lr(P);quick(P)}
+  var AMS=[['move','Point','Move the pointer'],['drag','Drag','The button stays down'],['scroll','Scroll','Tilt to scroll']];
+  function mAir(P){
+    if(!S.air){B(P,'Turn on the air mouse',function(){S.am=S.am||'move';motion(true);draw()},'main big','air');E(P,'p','Hold the phone like a TV remote and turn your wrist. The pointer follows.')}
+    else{
+      var g=E(P,'div',null,'pseg');AMS.forEach(function(m){var on=m[0]==='drag'?S.drag:!S.drag&&S.am===m[0],b=B(g,m[1],function(){if(m[0]==='drag'){S.am='move';dragSet(!S.drag);return}if(S.drag)dragSet(false);S.am=m[0];air();draw()},on?'on':'');b.setAttribute('aria-pressed',on)});
+      var c=E(P,'div',null,'pbig'+(S.pause?' off':''));holdB(c,'Click','l','pclk');
+      var r=E(P,'div',null,'pg3');B(r,S.pause?'Resume':'Pause',function(){S.pause=!S.pause;air();draw()},S.pause?'on':'');B(r,'To the middle',function(){put({t:'a',x:.5,y:.5});if(A)H.app({o:'zero'})});B(r,'Exact',function(){S.fine=!S.fine;air();draw()},S.fine?'on':'').setAttribute('aria-pressed',!!S.fine);
+      var q=E(P,'div',null,'plr');holdB(q,'Left','l');holdB(q,'Right','r');
+      var u=E(P,'div',null,'pcard');E(u,'h4','Drag without touching the screen');var o=E(u,'ul');if(A&&CF.vol){E(o,'li','Volume up: pick up. Volume up again: let go.');E(o,'li','Volume down: click.')}if(CF.shake)E(o,'li','Shake the phone: pick up, or let go.');E(o,'li','Say start drag, and release. Tap the microphone first.');if(!CF.shake||A&&!CF.vol)E(o,'li','Settings has more ways to do it.')}
+    quick(P)}
+  function mKeys(P){
+    var f=E(P,'div',null,'ptype'),t=E(f,'textarea');t.placeholder='Type here. It appears on the PC at once';t.value=KB.t;t.rows=2;t.setAttribute('aria-label','Typing on the PC');t.autocapitalize='sentences';
+    t.oninput=function(e){var v=t.value;if(v.indexOf('\n')>=0&&v.slice(-1)==='\n'){typed(v.slice(0,-1));key('enter');KB.t='';t.value='';return}typed(v)};
+    t.onkeydown=function(e){if(e.key==='Backspace'&&!t.value){e.preventDefault();key('back')}};
+    var g=E(f,'div',null,'pg3');B(g,SR&&S.vk==='type'?'Stop':'Speak',function(){listen('type')},SR&&S.vk==='type'?'on':'','mic');B(g,'Enter',function(){key('enter');KB.t='';t.value=''});B(g,'Clear',function(){KB.t='';t.value='';t.focus()});
+    S.mod=S.mod||{};var m=E(P,'div',null,'pkeys mods');[['ctrl','Ctrl'],['alt','Alt'],['shift','Shift'],['win','Win']].forEach(function(k){var b=B(m,k[1],function(){S.mod[k[0]]=((S.mod[k[0]]||0)+1)%3;draw()},'raw '+['','on','lock'][S.mod[k[0]]||0]);b.setAttribute('aria-pressed',!!S.mod[k[0]])});
+    var L=[[['esc','Esc'],['tab','Tab'],['back','⌫'],['enter','⏎'],['del','Del'],['ins','Ins']],[['home','Home'],['up','↑'],['end','End'],['pgup','PgUp'],['space','Space'],['print','PrtSc']],[['left','←'],['down','↓'],['right','→'],['pgdn','PgDn'],['menu','Menu'],['caps','Caps']]];L.forEach(function(r){var d=E(P,'div',null,'pkeys six raw');r.forEach(function(k){rep(B(d,k[1],function(){press(k[0])}),k[0])})});
+    var q=E(P,'details',null,'pfull');q.open=!!S.kopen;q.ontoggle=function(){S.kopen=q.open};E(q,'summary','Full PC keyboard');var K=E(q,'div',null,'raw');['f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12','` 1 2 3 4 5 6 7 8 9 0 - =','q w e r t y u i o p [ ]','a s d f g h j k l ; \'','z x c v b n m , . / \\'].forEach(function(r){var d=E(K,'div',null,'prow');r.split(' ').forEach(function(k){B(d,k.toUpperCase(),function(){press(k)})})});E(q,'p','Tap Ctrl, Alt, Shift or Win once for the next key, twice to keep it down.','fine');
+    snips(P);quick(P)}
+  // Arrow keys and Delete repeat while the finger stays
+  function rep(b,k){if(!/^(left|right|up|down|back|del|pgup|pgdn)$/.test(k))return;var t=0,i=0,c=b.onclick;b.onpointerdown=function(){t=setTimeout(function(){i=setInterval(c,60)},420)};b.onpointerup=b.onpointercancel=b.onpointerleave=function(){clearTimeout(t);clearInterval(i)};b.oncontextmenu=function(e){e.preventDefault()}}
+  function snips(P){var s=MY.filter(function(m){return/^text:/i.test(m.s)&&m.s.indexOf('\n')<0});if(!s.length)return;var g=E(P,'div',null,'pquick');s.forEach(function(m){B(g,m.n,function(){run(m.s)},'raw my')})}
+  function mSlides(P){
+    var g=E(P,'div',null,'pslides');B(g,'Back',function(){key('left')},'','left');B(g,'Next',function(){key('right')},'main','right');
+    var r=E(P,'div',null,'pg3');B(r,'Start',function(){key('f5')});B(r,'From this slide',function(){key('f5',['shift'])});B(r,'End',function(){key('esc')});B(r,'Black screen',function(){key('b')});B(r,'Laser dot',function(){key('l',['ctrl'])});B(r,S.sl0?'Reset time':'Start time',function(){S.sl0=Date.now();draw()});
+    if(S.sl0){var t=E(P,'p','','ptime raw');(function f(){if(!t.isConnected)return;var s=Math.floor((Date.now()-S.sl0)/1000);t.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);setTimeout(f,500)})()}
+    B(P,S.air?'Pointing is on':'Point with the phone',function(){S.am='point';motion(!S.air);draw()},'big'+(S.air?' on':''),'air');E(P,'p',S.air?'Turn the phone to move the pointer. A quick flick to the right goes to the next slide.':'Laser dot works in PowerPoint. The other buttons work in PowerPoint, Google Slides and most PDF viewers.','fine');
+    var d=E(P,'div',null,'ppad low');E(d,'span','Touchpad','ptip');pad(d);lr(P)}
+  function mMedia(P){
+    var g=E(P,'div',null,'pmedia');[['prev','Previous','left'],['play','Play or pause','media'],['next','Next','right']].forEach(function(k){B(g,k[1],function(){key(k[0])},k[0]==='play'?'main':'',k[2])});
+    var v=E(P,'div',null,'pg3');rep2(B(v,'Softer',function(){key('voldown')}));B(v,'Mute',function(){key('mute')});rep2(B(v,'Louder',function(){key('volup')}));
+    var w=E(P,'div',null,'pg3');B(w,'Back 5 s',function(){key('left')});B(w,'Space',function(){key('space')});B(w,'Skip 5 s',function(){key('right')});B(w,'Full screen',function(){key('f')});B(w,'Captions',function(){key('c')});B(w,'Leave',function(){key('esc')});E(P,'p','Full screen, captions and skipping work on YouTube and many players when the video is in front.','fine');
+    var d=E(P,'div',null,'ppad low');E(d,'span','Touchpad','ptip');pad(d);lr(P)}
+  function rep2(b){rep(b,'up')}
+  var GK={space:'Jump',shift:'Shift',ctrl:'Ctrl'};
+  function mGame(P){
+    var g=E(P,'div',null,'pgame'),a=E(g,'div',null,'pdp raw');[['w','↑','u'],['a','←','l'],['s','↓','d'],['d','→','r']].forEach(function(k){holdB(a,S.arrows?k[1]:k[0].toUpperCase(),S.arrows?{w:'up',a:'left',s:'down',d:'right'}[k[0]]:k[0],'d'+k[2])});
+    var l=E(g,'div',null,'ppad look');E(l,'span','Look around','ptip');pad(l,{look:true});
+    var b=E(P,'div',null,'pg3 pgb raw');GB.forEach(function(k){holdB(b,GK[k]||k.toUpperCase(),k)});lr(P);
+    var r=E(P,'div',null,'pg3');B(r,'Aim by moving',function(){S.am='move';motion(!S.air);draw()},S.air?'on':'');B(r,S.arrows?'Use WASD':'Use arrows',function(){S.arrows=!S.arrows;draw()});B(r,'Change keys',function(){S.gk=!S.gk;draw()},S.gk?'on':'');
+    if(S.gk){var f=E(P,'div',null,'pcard');E(f,'p','Six buttons. Write a letter, a number, or space, shift, ctrl, alt, tab, esc, enter, f1.');var e=E(f,'div',null,'pg3 raw');GB.forEach(function(k,i){var n=E(e,'input');n.value=k;n.maxLength=6;n.setAttribute('aria-label','Key '+(i+1));n.onchange=function(){var v=n.value.trim().toLowerCase();if(/^([a-z0-9]|space|shift|ctrl|alt|tab|esc|enter|back|f\d{1,2}|up|down|left|right)$/.test(v)){GB[i]=v;keep();draw()}else n.value=GB[i]}})}
+    E(P,'p','For games on your own PC. Online games with an anti-cheat system may block a remote, or even ban the account.','fine')}
+  function mMore(P){
+    var c=E(P,'div',null,'pcard');E(c,'h4','Clipboard');var g=E(c,'div',null,'pg2');B(g,'Phone to PC',clipOut,'','up');B(g,'PC to phone',function(){put({t:'cg'})},'','down');
+    var f=E(c,'form',null,'pform'),t=E(f,'textarea');t.rows=2;t.placeholder='Or write or paste text here';t.setAttribute('aria-label','Text for the PC');var q=E(f,'div',null,'pg2'),b=E(q,'button','To the clipboard of the PC');b.type='submit';B(q,'Type it on the PC',function(){if(t.value){put({t:'x',s:t.value});t.value=''}});f.onsubmit=function(e){e.preventDefault();if(t.value){histAdd(t.value,'me');put({t:'cs',s:t.value});draw()}};
+    sw(c,'Follow the clipboard of the PC','Text that you copy on the PC comes here by itself while you are connected. That includes passwords.',S.auto,function(v){S.auto=v;put({t:'ca',on:v})});
+    if(S.hist.length){E(c,'h4','Recent');S.hist.forEach(function(h){var x=E(c,'button',null,'phist raw');x.type='button';E(x,'small',h.w==='pc'?'PC':'Phone');E(x,'span',h.t.slice(0,140));x.onclick=function(){put({t:'cs',s:h.t});toPhone(h.t).catch(function(){})}});B(c,'Clear the list',function(){S.hist=[];draw()},'','x');E(c,'p','Tap one to copy it on both. The list is never saved.','fine')}
+    var d=E(P,'div',null,'pcard');E(d,'h4','Send files to the PC');var i=E(d,'input');i.type='file';i.multiple=true;i.hidden=true;i.onchange=function(){send(i.files)};B(d,'Choose files',function(){i.click()},'','up');E(d,'p',S.fp||'They go to Downloads, Jed TemPad on the PC.','pfs fine');
+    var e=E(P,'div',null,'pcard');E(e,'h4','Your own buttons');MY.forEach(function(m){var r=E(e,'div',null,'ppc');B(r,m.n,function(){run(m.s)},'pgo raw');B(r,'Change',function(){S.edit=m;draw()})});var y=E(e,'div',null,'pg2');B(y,'New button',function(){S.edit={n:'',s:''};draw()},'main');B(y,'Share or bring in',function(){S.imp=!S.imp;draw()});
+    if(S.imp){var z=E(e,'textarea');z.rows=4;z.className='raw';z.value=JSON.stringify(MY);z.setAttribute('aria-label','Your buttons as text');var w=E(e,'div',null,'pg2');B(w,'Copy',function(){toPhone(z.value).then(function(){H.say('Copied')},function(){z.select()})});B(w,'Bring in',function(){try{var l=JSON.parse(z.value);if(!Array.isArray(l))throw 0;l=l.filter(function(m){return m&&typeof m.n==='string'&&typeof m.s==='string'&&m.n.trim()}).slice(0,60).map(function(m){return{n:m.n.slice(0,24),s:m.s.slice(0,4000)}});MY=l;keep();S.imp=false;H.say('Done');draw()}catch(x){H.say('This is not a list of buttons')}});E(e,'p','Only bring in buttons from people you trust. Look at the steps first: a button can type anything on your PC.','fine')}
+    var p=E(P,'div',null,'pcard');E(p,'h4','Power');if(!S.r.power)E(p,'p','Switched off. To use it, open the control page on the PC and allow Power.');else{var o=E(p,'div',null,'pg2');[['lock','Lock'],['sleep','Sleep'],['restart','Restart'],['off','Shut down']].forEach(function(k){var a=S.pw===k[0];B(o,a?'Tap again':k[1],function(){if(k[0]==='lock'||a){S.pw='';put({t:'pw',a:k[0]});draw()}else{S.pw=k[0];draw();setTimeout(function(){if(S.pw===k[0]){S.pw='';draw()}},4000)}},a?'red':'')});B(p,'Cancel a shutdown',function(){put({t:'pw',a:'cancel'})});E(p,'p','Restart and shut down wait 30 seconds. Programs may ask to save first.','fine')}}
+  function edit(P){var m=S.edit,h=E(P,'div',null,'phd');B(h,'Back',function(){S.edit=null;draw()},'','left');E(h,'h3',m.n?'Change a button':'New button');var f=E(P,'form',null,'pform'),l=E(f,'label','Name. You can also say it'),i=E(l,'input');i.value=m.n;i.maxLength=24;var l2=E(f,'label','Steps, one on each line'),t=E(l2,'textarea',null,'raw');t.rows=7;t.value=m.s;t.spellcheck=false;t.autocapitalize='off';t.placeholder='ctrl+c\nwait 300\nalt+tab\nctrl+v';
+    var x=E(f,'p','','fine');function chk(){var b=steps(t.value).filter(function(s){return s.bad})[0];x.textContent=b?'This step is not known: '+b.bad:'Examples: ctrl+shift+s · enter · down*3 · wait 500 · text: hello · click · right click'}t.oninput=chk;chk();
+    var g=E(f,'div',null,'pg2'),b=E(g,'button','Save','main');b.type='submit';B(g,'Try it',function(){run(t.value)});if(m.n)B(g,'Delete',function(){MY=MY.filter(function(q){return q!==m});keep();S.edit=null;draw()},'red');
+    f.onsubmit=function(e){e.preventDefault();var n=i.value.trim();if(!n||!steps(t.value).length||steps(t.value).some(function(s){return s.bad}))return H.say('Give it a name and steps');var k=MY.indexOf(m),o={n:n,s:t.value};if(k<0)MY.push(o);else MY[k]=o;keep();S.edit=null;draw()}}
+  function sets(P){var c=E(P,'div',null,'pcard');E(c,'h4','Settings');slide(c,'Pointer speed',.3,3,CF.sens,function(v){CF.sens=v});slide(c,'Faster when you move faster',0,2.5,CF.acc,function(v){CF.acc=v});slide(c,'Scroll speed',.2,3,CF.scroll,function(v){CF.scroll=v});slide(c,'Air mouse speed',.2,3,CF.air,function(v){CF.air=v});slide(c,'Air mouse calm',0,1,CF.smooth,function(v){CF.smooth=v});
+    sw(c,'Tap to click','',CF.tap,function(v){CF.tap=v});sw(c,'Scroll like a phone','The page follows your fingers',CF.nat,function(v){CF.nat=v});sw(c,'Offer the keyboard','When you click a place for typing. Windows only',CF.kb,function(v){CF.kb=v});sw(c,'Shake to pick up and let go','',CF.shake,function(v){CF.shake=v;setTimeout(air,0)});if(A)sw(c,'Volume buttons for dragging and clicking','',CF.vol,function(v){CF.vol=v;H.app({o:'keys',on:v?1:0})});sw(c,'Vibrate','',CF.vib,function(v){CF.vib=v});B(c,'Let go of everything',letGo,'red');B(c,'Close settings',function(){S.set=false;draw()})}
+
+  // ---- a short moving example instead of long text
+  var TOUR=[['Touchpad','Slide one finger to move. Tap to click. Use two fingers to scroll.',0],['Air mouse','Hold the phone like a TV remote. Turn your wrist, and the pointer follows.',1],['Drag without touching','Volume up picks a thing up. Move the phone. Volume up again lets it go.',2],['Type and speak','Use the keyboard of your phone, or say the words. They appear on the PC.',4]];
+  function tour(P){var t=TOUR[S.tour];H.title('How it works');var c=E(P,'div',null,'ptour');demo(E(c,'canvas'),t[2]);E(c,'h3',t[0]);E(c,'p',t[1]);var d=E(c,'div',null,'pdots');TOUR.forEach(function(x,i){E(d,'i',null,i===S.tour?'on':'')});var g=E(c,'div',null,'pg2');B(g,'Skip',function(){delete S.tour;draw()});B(g,S.tour<TOUR.length-1?'Next':'Start',function(){if(++S.tour>=TOUR.length)delete S.tour;draw()},'main')}
+  function demo(c,k){c.width=640;c.height=300;c.setAttribute('aria-hidden','true');var x=c.getContext('2d'),t0=performance.now(),col=getComputedStyle(R).getPropertyValue('--pa').trim()||'#ff9a3c',last=0;
+    function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+    function cur(a,b,g){x.save();x.translate(a,b);x.scale(g?1.1:1,g?1.1:1);x.beginPath();x.moveTo(0,0);x.lineTo(0,30);x.lineTo(8,23);x.lineTo(14,36);x.lineTo(20,33);x.lineTo(14,21);x.lineTo(24,21);x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=2;x.strokeStyle='#111';x.stroke();x.restore()}
+    function f(n){if(!c.isConnected)return;requestAnimationFrame(f);if(n-last<40)return;last=n;var t=(n-t0)/1000,s=Math.sin(t*1.5),q=Math.cos(t*1.5);x.clearRect(0,0,640,300);
+      x.lineWidth=5;x.strokeStyle='#9aa6b8';x.fillStyle='#10161f';rr(270,24,346,208,14);x.fill();x.stroke();x.fillStyle='#9aa6b8';x.fillRect(420,232,46,26);x.fillRect(384,256,118,8);
+      x.save();x.translate(128,150);if(k===1||k===2)x.rotate(s*.32);x.fillStyle='#1b2431';x.strokeStyle='#dfe6f0';rr(-56,-104,112,208,18);x.fill();x.stroke();
+      if(k===0||k===3){x.fillStyle=col;x.globalAlpha=.9;x.beginPath();x.arc(s*30,q*44,15,0,7);x.fill();x.globalAlpha=.25;x.beginPath();x.arc(s*30,q*44,27,0,7);x.fill();x.globalAlpha=1}
+      if(k===1||k===2){x.strokeStyle=col;x.lineWidth=4;[0,1,2].forEach(function(i){x.globalAlpha=1-i*.3;x.beginPath();x.arc(0,-104,16+i*13,-2.2,-.94);x.stroke()});x.globalAlpha=1;if(k===2){x.fillStyle=t%5.6<2.8?col:'#4c586a';rr(56,-60,9,40,4);x.fill()}}
+      if(k===4){x.fillStyle='#3a4658';for(var r=0;r<4;r++)for(var i=0;i<5;i++){x.fillStyle=(Math.floor(t*5)%20)===r*5+i?col:'#3a4658';rr(-47+i*19.5,8+r*22,15,17,3);x.fill()}}
+      x.restore();var a=430+s*(k===3?90:110),b=118+(k===0||k===3?q*58:q*30);
+      if(k===2){var h=t%5.6<2.8,fx=h?a-6:340,fy=h?b-4:150;x.globalAlpha=.35;x.strokeStyle='#9aa6b8';x.lineWidth=3;x.setLineDash([8,7]);rr(520,60,76,90,10);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.fillStyle=col;rr(fx,fy,52,40,7);x.fill()}
+      if(k===4){x.fillStyle='#e8eef6';x.font='600 27px Roboto,sans-serif';var w='Hello from my phone';x.fillText(w.slice(0,Math.floor(t*6)%(w.length+8)),300,120)}else cur(a,b,k===2)}
+    requestAnimationFrame(f)}
+  // ---- the camera, only while its picture is on the screen
+  function camOff(){var c=S.cam;S.cam='';S.camNo=(S.camNo||0)+1;if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}return!!c}
+  function camOn(k){camOff();S.cam=k;draw()}
+  function camBox(P){
+    var W=E(P,'div',null,'pcam'),v=E(W,'video'),t=E(W,'p','Starting the camera…'),me=S.camNo;v.muted=true;v.setAttribute('playsinline','');B(P,'Stop the camera',function(){camOff();draw()},'','x');
+    function no(m){if(me===S.camNo)t.textContent=m}
+    H.camera(function(){if(me!==S.camNo)return;navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}},audio:false}).then(function(st){if(me!==S.camNo||!v.isConnected){st.getTracks().forEach(function(x){x.stop()});return}S.stream=st;v.srcObject=st;var q=v.play();if(q&&q.catch)q.catch(function(){});no('Point at the QR code on the PC');qrLoop(v,me,no)},function(){no('Camera access is off. Allow it, then try again.')})},no)}
+  function qrLoop(v,me,no){var c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});(function f(){if(me!==S.camNo||!v.isConnected)return;if(v.videoWidth){var k=Math.min(1,900/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height),q=null;try{q=jsQR(d.data,c.width,c.height)}catch(e){}if(q&&q.data){if(pairLink(q.data)){vib(60);return}no('This is not the code of PC Remote')}}setTimeout(f,160)})()}
+  return{mount:function(r){R=r;S.v=S.st==='on'?'remote':PCS.length||!A?'pcs':'pcs';S.mode=CF.mode;if(!A&&H.auto){var h=H.auto();if(h){dial(h.pc,h.code);return}}draw()},
+    leave:function(){R=null;hush();camOff();motion(false);if(S.drag||S.hold)letGo();if(L)shut();document.documentElement.classList.remove('pcrfull')},
+    rest:function(){hush();if(S.air){S.air=true;motion(false)}if(L&&(S.drag||S.hold))letGo()},
+    back:function(){if(S.cam){camOff();draw();return true}if(S.tour!==undefined){delete S.tour;draw();return true}if(S.full){S.full=false;draw();return true}if(S.edit){S.edit=null;draw();return true}if(S.v==='remote'||S.v==='add'||S.v==='help'){if(L)shut();S.v='pcs';S.err='';draw();return true}return false},
+    order:order,connected:function(){return S.st==='on'},open:function(m){if(m&&MODES[m])S.mode=m;draw()},link:function(t){return pairLink(t)},
+    event:function(e){
+      if(e.s==='rx'&&L)L.line(e.m);
+      else if(e.s==='open'&&L){L.fp=e.f;L.host=e.h}
+      else if(e.s==='fail'&&L)L.fail(e.e==='cert'?'This is not the PC that you paired. Connection stopped':'The PC did not answer. Check that PC Remote is open on the PC and that both use the same Wi-Fi');
+      else if(e.s==='end'&&L){if(S.st==='on')lost();else L.fail('The PC closed the connection')}
+      else if(e.s==='found'){S.found=(S.found||[]).filter(function(x){return x.f!==e.f});if(e.f)S.found.push({n:String(e.n||'PC').slice(0,40),h:[e.h],p:e.p,f:e.f});if(S.v!=='remote')draw()}
+      else if(e.s==='looked'){S.look=false;S.found=S.found||[];if(S.v!=='remote')draw()}
+      else if(e.s==='flick')flick(e.k);
+      else if(e.s==='key'&&S.st==='on'){if(e.k==='up'&&e.d)dragSet(!S.drag);else if(e.k==='down'){if(S.drag){if(e.d)dragSet(false);S.vd=false}else if(e.d||S.vd){S.vd=!!e.d;button('l',!!e.d)}}}
+      else if(e.s==='air'&&e.no){S.air=false;H.say('This device has no motion sensor');draw()}}}
+}
+
+var st=0,lock=null;function say(t){var e=document.getElementById('say');e.textContent=t;e.className='';clearTimeout(st);st=setTimeout(function(){e.className='off'},2600)}
+var P=PCRemote({get:get,set:set,say:say,title:function(){},wake:function(on){if(!navigator.wakeLock)return;if(on)navigator.wakeLock.request('screen').then(function(l){lock=l},function(){});else if(lock){lock.release().catch(function(){});lock=null}},mic:function(ok){ok()},lang:function(){return navigator.language||'en-US'},
+  auto:function(){var q={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');try{q[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))}catch(e){}});if(!q.c)return null;history.replaceState(null,'',location.pathname);return{pc:{h:[location.hostname],p:+location.port,f:q.f||'',n:(q.n||'PC').slice(0,40)},code:q.c}}});
+function lt(){document.documentElement.classList.toggle('light',get('light','')?get('light','')==='1':matchMedia('(prefers-color-scheme: light)').matches)}
+document.getElementById('lt').onclick=function(){set('light',document.documentElement.classList.contains('light')?'0':'1');lt()};lt();
+P.mount(document.getElementById('pcrbox'));document.addEventListener('visibilitychange',function(){if(document.hidden)P.rest()});window.P=P;
+</script></body></html>
