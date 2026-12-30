@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 72 (31 December 2026)
+Current version: 73 (31 December 2026)
 
 ## What it does
 
@@ -20,6 +20,7 @@ Current version: 72 (31 December 2026)
 - **My flight:** when to leave, a warning before the gate closes, the plane on a map, and what to do if you missed it
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
 - **PC remote:** the phone as touchpad, air mouse, keyboard, slide clicker and game pad of your own PC, over your own Wi-Fi. Get the PC program at https://n30nova.github.io/jed-tempad/pc.html
+- **Remote camera:** one phone is the camera, others see its live picture and take photos and films. Straight from phone to phone inside your Wi-Fi, encrypted, and only after the owner of the camera phone taps Allow
 - **NFC and RFID (Android app):** read, write, erase and lock tags, tasks on a tag, profiles with folders and backup, the phone as an NFC tag, and a plug-in reader page for 125 kHz and UHF. It leaves bank, travel, identity and secured door cards alone
 - **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
 - **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
@@ -30,6 +31,11 @@ Current version: 72 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Night Nova) and 11 languages.
+
+## New in version 73
+
+- **Remote camera:** live picture on another phone, photos, five fast ones, a series, films, timer, front and back camera, zoom, light and brightness where the phone allows it, picture size, voice, a volume button or a shake as the shutter, up to four cameras, and swapping the two phones. The camera phone shows all the time that it is on and who is watching. It stops when its page is closed or its screen goes off
+- The first hello needs the internet (ntfy.sh, locked with the code). The picture never leaves your network
 
 ## New in version 72
 
