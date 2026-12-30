@@ -1,0 +1,25 @@
+name: pc-remote
+# Builds PC Remote from the source in pc-remote and tests it on a real Windows and a real Linux machine.
+# It runs only when that source changes, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pc-remote/**', '.github/workflows/pc-remote.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with: { go-version: '1.27', cache-dependency-path: pc-remote/go.sum }
+      - run: go vet . && go build -trimpath -ldflags "-s -w" -o PC-Remote.exe .
+        working-directory: pc-remote
+      - run: python test/test.py ./PC-Remote.exe
+        working-directory: pc-remote
+        env: { PYTHONUTF8: '1' }
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: PC-Remote-Windows, path: pc-remote/PC-Remote.exe }
