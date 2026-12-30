@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir old
           git fetch --depth=1 origin news && git show FETCH_HEAD:news.json > old/news.json || true
-          git fetch --depth=1 origin data && { git show FETCH_HEAD:deals.json > old/deals.json; git show FETCH_HEAD:robots.json > old/robots.json; } || true
+          git fetch --depth=1 origin data && { git show FETCH_HEAD:deals.json > old/deals.json; git show FETCH_HEAD:robots.json > old/robots.json; git show FETCH_HEAD:sg.json > old/sg.json; } || true
           git fetch --depth=1 origin anime && git show FETCH_HEAD:anime.json > old/anime.json || true
       # The open translation model NLLB-200 (Meta, CC BY-NC 4.0). It is kept between runs
       - uses: actions/cache@v4
