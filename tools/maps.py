@@ -12,9 +12,9 @@ LTA = 'https://www.lta.gov.sg'
 def get(u, d=None, t=90):
     with urllib.request.urlopen(urllib.request.Request(u, data=d, headers=UA), timeout=t) as r: return r.read(30_000_000)
 def osm(q):
-    for n, h in enumerate(('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter') * 2):
+    for n, h in enumerate(('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter') * 3):
         try: return json.loads(get(h, urllib.parse.urlencode({'data': q}).encode(), 120))['elements']
-        except Exception as e: print('osm', h, repr(e)[:90]); time.sleep(8 + 8 * n)
+        except Exception as e: print('osm', h, repr(e)[:90]); time.sleep(10 + 5 * n)
     raise RuntimeError('no map server')
 def old(n):
     try: return json.load(open(os.path.join(OLD, n)))
