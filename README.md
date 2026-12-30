@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 71 (31 December 2026)
+Current version: 72 (31 December 2026)
 
 ## What it does
 
@@ -19,6 +19,7 @@ Current version: 71 (31 December 2026)
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
 - **My flight:** when to leave, a warning before the gate closes, the plane on a map, and what to do if you missed it
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
+- **PC remote:** the phone as touchpad, air mouse, keyboard, slide clicker and game pad of your own PC, over your own Wi-Fi. Get the PC program at https://n30nova.github.io/jed-tempad/pc.html
 - **NFC and RFID (Android app):** read, write, erase and lock tags, tasks on a tag, profiles with folders and backup, the phone as an NFC tag, and a plug-in reader page for 125 kHz and UHF. It leaves bank, travel, identity and secured door cards alone
 - **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
 - **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
@@ -28,7 +29,13 @@ Current version: 71 (31 December 2026)
 - **Learn:** word of the day, and a survival manual with 30 guides and offline maps, also as [a PDF](https://n30nova.github.io/jed-tempad/survival.pdf)
 - **Safety:** Singapore emergency numbers and world alerts
 
-It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Star observatory) and 11 languages.
+It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Night Nova) and 11 languages.
+
+## New in version 72
+
+- **PC remote:** touchpad, air mouse with the motion sensor, drag without touching the screen (volume button, shake or voice), keyboard and voice typing, slides, media, games, clipboard, files and your own buttons. Pairing with a one-time code, encrypted, works without the internet. The Android app connects by itself; iPhones use the page that the PC shows
+- **PC Remote program** for Windows 10 and 11 and Linux with X11. The source is in `pc-remote`, and every change is tested on a real Windows machine
+- The theme Star observatory is now **Night Nova**: navy, bronze and silver, glass panels, a ringed planet that turns, moons, star maps that draw themselves, shooting stars and the true phase of the Moon
 
 ## New in version 71
 
@@ -37,6 +44,7 @@ It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth 
 
 ## For the owner
 
+- **PC remote:** `PC-Remote.exe` and `PC-Remote-linux` are built from `pc-remote` with Go: `go build -trimpath -ldflags "-s -w"`. The page inside it is made from the same parts as the app.
 - **Missing animals:** each post opens an issue here. Open its link to look at the post. Add the label `show` to show it in the app, or close the issue to refuse it or take it down.
 - **Film posters and Singapore dates (optional):** get a free API key at themoviedb.org. In this repository open Settings, Secrets and variables, Actions, and add a secret with the name `TMDB_KEY`.
 

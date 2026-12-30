@@ -42,6 +42,7 @@ html.soft .ppad{border-color:#2b3442}
 html.pcrfull #pcrbox{position:fixed;inset:0;z-index:60;height:auto;background:#07090d;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}html.pcrfull .m-pad .ppad{height:calc(100dvh - 330px);min-height:220px}
 @media(min-width:700px){.pwait,.ptour{padding-top:3vh}.phero{grid-template-columns:240px 1fr;align-items:center}}
 @media(orientation:landscape) and (max-height:520px){html.pcrfull .m-pad{display:grid;grid-template-columns:1fr 190px}html.pcrfull .m-pad .ppad{height:calc(100dvh - 175px);min-height:150px;grid-row:1/3}html.pcrfull .m-pad .plr:has(.mid){grid-template-columns:1fr;align-content:start}}
+.pcr :is(h3,h4)::before,.pcr :is(h3,h4)::after{display:none!important}
 
 #pcrbox{--pa:#ff9a3c;--pb:#171d27;--pl:#2c3645;--pt:#eef3fa;--pd:#aab6c7;--pk:#1a1006}
 html.light,html.light body{background:#eef1f5}html.light header{color:#18202b}html.light #pcrbox{--pa:#c85a00;--pb:#fff;--pl:#c3ccd8;--pt:#18202b;--pd:#4d5a6b;--pk:#fff}html.light .pcr :is(input:not([type=range]),textarea){background:#fff;color:#18202b}html.pcrfull header{display:none}html.light.pcrfull #pcrbox{background:#eef1f5}
@@ -81,7 +82,7 @@ function PCRemote(H){
     shut();S.st='wait';S.pc=pc;S.err='';S.v='remote';draw();
     if(!crypto.subtle)return bad('This browser cannot make a safe connection. Open the page with https');
     var me=L={up:false,fp:''},done=false;
-    me.fail=function(m){if(L!==me)return;shut();bad(m)};
+    me.fail=function(m,gap){if(L!==me)return;if(gap&&S.try)return lost();S.try=0;shut();bad(m)};
     me.line=function(t){if(L!==me)return;var m;try{m=JSON.parse(t)}catch(e){return}if(!m||typeof m!=='object')return;done?got(m):hello(m)};
     function hello(m){
       if(m.t==='hi'){me.up=true;var fp=me.fp||m.f,cn=rnd(12);me.cn=cn;me.c=m.c;me.use=fp;pc.n=String(m.n||pc.n||'PC').slice(0,40);S.os=m.os;
@@ -95,7 +96,7 @@ function PCRemote(H){
         if(me.host)pc.h=[me.host].concat((pc.h||[]).filter(function(x){return x!==me.host})).slice(0,4);keep();live(m)})}}
     if(A){me.put=function(t){H.app({o:'tx',s:t})};me.end=function(){H.app({o:'close'})};H.app({o:'open',h:pc.h,p:pc.p||47815,f:pc.f||''})}
     else{var w;try{w=new WebSocket('wss://'+location.host+'/ws')}catch(e){return me.fail('Could not connect')}
-      w.onmessage=function(e){me.line(e.data)};w.onclose=function(){if(done)lost();else me.fail('Could not connect to the PC')};me.put=function(t){if(w.readyState===1)w.send(t)};me.end=function(){w.onclose=null;w.close()}}
+      w.onmessage=function(e){me.line(e.data)};w.onclose=function(){if(done)lost();else me.fail('Could not connect to the PC',true)};me.put=function(t){if(w.readyState===1)w.send(t)};me.end=function(){w.onclose=null;w.close()}}
     clearTimeout(S.dt);S.dt=setTimeout(function(){if(L===me&&!done&&!S.err)me.fail('The PC did not answer')},15000)}
   function myName(){return H.name?H.name():/iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document?'iPad':/iPhone/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android phone':'Browser'}
   function bad(m){S.st='off';S.err=m;draw()}
@@ -103,7 +104,7 @@ function PCRemote(H){
     clearInterval(S.pt);var n=0;S.pings=[];S.sent={};S.pt=setInterval(function(){if(!L)return;n++;S.sent[n]=performance.now();put({t:'p',i:n});var w=Object.keys(S.sent);if(w.length>6)delete S.sent[w[0]];stat()},700);
     if(!CF.seen){CF.seen=true;keep();S.tour=0}draw()}
   // A short gap in the Wi-Fi: the PC lets go of everything by itself, and the phone tries again
-  function lost(){var pc=S.pc,n=(S.try||0)+1;shut();S.try=n;if(n>4||!R){S.err='The connection to the PC was lost';S.v='pcs';return draw()}S.st='wait';S.err='Connecting again…';draw();setTimeout(function(){if(S.st==='wait'&&!L&&R){var t=S.try;dial(pc);S.try=t}},600*n)}
+  function lost(){var pc=S.pc,n=(S.try||0)+1;shut();S.try=n;if(n>6||!R){S.try=0;S.err='The connection to the PC was lost';S.v='pcs';return draw()}S.st='wait';S.err='Connecting again…';draw();setTimeout(function(){if(S.st==='wait'&&!L&&R){var t=S.try;dial(pc);S.try=t}},Math.min(2500,600*n))}
   function got(m){
     if(m.t==='q'){var a=S.sent[m.i];if(a){delete S.sent[m.i];S.pings.push(performance.now()-a);if(S.pings.length>7)S.pings.shift();S.ping=S.pings.slice().sort(function(x,y){return x-y})[S.pings.length>>1]}stat()}
     else if(m.t==='rel'){S.drag=S.hold=false;H.say('The PC let go, because this device went quiet');draw()}
@@ -405,7 +406,7 @@ function PCRemote(H){
     event:function(e){
       if(e.s==='rx'&&L)L.line(e.m);
       else if(e.s==='open'&&L){L.fp=e.f;L.host=e.h}
-      else if(e.s==='fail'&&L)L.fail(e.e==='cert'?'This is not the PC that you paired. Connection stopped':'The PC did not answer. Check that PC Remote is open on the PC and that both use the same Wi-Fi');
+      else if(e.s==='fail'&&L)L.fail(e.e==='cert'?'This is not the PC that you paired. Connection stopped':'The PC did not answer. Check that PC Remote is open on the PC and that both use the same Wi-Fi',e.e!=='cert');
       else if(e.s==='end'&&L){if(S.st==='on')lost();else L.fail('The PC closed the connection')}
       else if(e.s==='found'){S.found=(S.found||[]).filter(function(x){return x.f!==e.f});if(e.f)S.found.push({n:String(e.n||'PC').slice(0,40),h:[e.h],p:e.p,f:e.f});if(S.v!=='remote')draw()}
       else if(e.s==='looked'){S.look=false;S.found=S.found||[];if(S.v!=='remote')draw()}
