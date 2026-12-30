@@ -4,11 +4,11 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 **Open it:** https://n30nova.github.io/jed-tempad/
 
-**Android app:** [Download the APK](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk) (Android 7 or newer, about 2 MB). Steps and a QR code: https://n30nova.github.io/jed-tempad/#app
+**Android app:** [Download the APK](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk) (Android 7 or newer, about 3 MB). Steps and a QR code: https://n30nova.github.io/jed-tempad/#app
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 73 (31 December 2026)
+Current version: 74 (31 December 2026)
 
 ## What it does
 
@@ -21,6 +21,11 @@ Current version: 73 (31 December 2026)
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
 - **PC remote:** the phone as touchpad, air mouse, keyboard, slide clicker and game pad of your own PC, over your own Wi-Fi. Get the PC program at https://n30nova.github.io/jed-tempad/pc.html
 - **Remote camera:** one phone is the camera, others see its live picture and take photos and films. Straight from phone to phone inside your Wi-Fi, encrypted, and only after the owner of the camera phone taps Allow
+- **Deleted messages (Android app):** keeps the text of WhatsApp notifications on the phone, locked, so a message can be read after its sender deleted it. Only for messages that come in after it is switched on
+- **Fonts:** 19 Unicode letter styles to copy or share, and a fonts keyboard in the Android app. The keyboard keeps and sends nothing
+- **Spare e-mail:** addresses that really receive mail, by [DuckMail](https://duckmail.sbs) and [Guerrilla Mail](https://www.guerrillamail.com)
+- **Airport maps:** Changi, Jewel and Seletar with gates, levels, food, shops and toilets (© OpenStreetMap contributors)
+- **Radio globe:** about 2,500 stations on a turning Earth (radio-browser.info, NASA Blue Marble)
 - **NFC and RFID (Android app):** read, write, erase and lock tags, tasks on a tag, profiles with folders and backup, the phone as an NFC tag, and a plug-in reader page for 125 kHz and UHF. It leaves bank, travel, identity and secured door cards alone
 - **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
 - **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
@@ -31,6 +36,14 @@ Current version: 73 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Night Nova) and 11 languages.
+
+## New in version 74
+
+- Deleted messages, Fonts, Spare e-mail, Airport maps and Radio globe (see above)
+- **Train map:** compared with LTA's newest system map every day. New stations go in by themselves only when LTA's map and OpenStreetMap agree. The official map opens inside the app, and you can bring in your own PNG, JPG or PDF
+- **You on the map:** a small figure with a direction beam in place of the red dot, with your own choice of figure and colour
+- **Translate:** text both ways, explain, replies, rewrite, tone and summaries (AI parts need your own free Groq key)
+- **Off-grid messages:** share chosen messages as text, picture, file, QR code or summary with other apps
 
 ## New in version 73
 
@@ -59,7 +72,7 @@ It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth 
 Nobody has to be online for this app to keep working, and no AI service is part of it.
 
 - The phone or browser reads weather, buses, trains, haze and news straight from their public sources
-- GitHub Actions refresh the shared files (prices, events, headlines, anime, films, space news, missing animals, dengue, TOTO and 4D). They use only GitHub's own token and switch themselves back on
+- GitHub Actions refresh the shared files (train map check, airport places, radio positions, prices, events, headlines, anime, films, space news, missing animals, dengue, TOTO and 4D). They use only GitHub's own token and switch themselves back on
 - `index.html` is the whole website in one file. To change it, edit that file and commit. To move it, copy the files to any web host
 - To build the Android app, open the Android project in Android Studio. Keep the signing key safe: updates install only with the same key
 - If a job shows a red cross under Actions, open it, read the last line and choose Re-run jobs. The app keeps the last good file until then
