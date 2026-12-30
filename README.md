@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 70 (30 December 2026)
+Current version: 71 (31 December 2026)
 
 ## What it does
 
@@ -30,11 +30,10 @@ Current version: 70 (30 December 2026)
 
 It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Star observatory) and 11 languages.
 
-## New in version 70
+## New in version 71
 
-- Survival guides with 60 real photos instead of cartoons, also in the PDF. Drawings stay only where a photo cannot explain a step
-- Save a guide as a video: the photo with every step written on it
-- New Star observatory theme, an original design, in place of the Fantasy theme
+- Singapore news from The Straits Times, Mothership, CNA, Stomp and Business Times in one list, with a button for each paper. World news from CNA has its own button
+- Only headlines, the short summaries that the papers give, and links are shown. The full story opens on the paper's own page
 
 ## For the owner
 
@@ -51,7 +50,7 @@ Nobody has to be online for this app to keep working, and no AI service is part 
 - To build the Android app, open the Android project in Android Studio. Keep the signing key safe: updates install only with the same key
 - If a job shows a red cross under Actions, open it, read the last line and choose Re-run jobs. The app keeps the last good file until then
 
-Version 69 added films, missing animals in Singapore, space events, train maps in Right Train, shared tags, labels for what works offline, and a notice when the Android app has a new version. Version 68 added 18 survival guides, offline maps and emergency numbers. Version 67 added haze by region, backup sources, the backup file and crash protection. Version 66 added the NFC and RFID toolkit and the new Control room look. Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
+Version 70 added real photos to the survival guides and the Star observatory theme. Version 69 added films, missing animals in Singapore, space events, train maps in Right Train, shared tags, labels for what works offline, and a notice when the Android app has a new version. Version 68 added 18 survival guides, offline maps and emergency numbers. Version 67 added haze by region, backup sources, the backup file and crash protection. Version 66 added the NFC and RFID toolkit and the new Control room look. Version 65 added My flight, My devices, the animal translator, TOTO and 4D, and Time Loop. Version 64 added Right Train in Singapore, off-grid chat, AI on the device, the survival manual, the word of the day and the Android app page. Version 63 added Easy Chess, Right Train, the coloured World alert map, the Disasters tab, the timer pictures and new animals. Version 62 redrew the Fantasy theme and added the calculator to Picture Algebra. Version 61 added the wardrobe, Sudoku, Picture Algebra, better games, weather places you can pin, the matte Smooth theme and the menu in 6 groups.
 
 ## How it works
 
