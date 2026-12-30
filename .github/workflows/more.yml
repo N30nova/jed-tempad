@@ -1,0 +1,37 @@
+name: Films and space news
+on:
+  schedule:
+    - cron: '18 0,4,8,12,16,20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: more
+jobs:
+  more:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the last copy
+        run: |
+          mkdir old
+          git fetch --depth=1 origin more && { git show FETCH_HEAD:movies.json > old/movies.json; git show FETCH_HEAD:space.json > old/space.json; } || true
+      # The secret TMDB_KEY is optional: a free key from themoviedb.org adds posters and Singapore dates
+      - name: Collect
+        env: { TMDB_KEY: '${{ secrets.TMDB_KEY }}' }
+        run: python3 -u tools/more.py out
+      - name: Save
+        run: |
+          ls -l out
+          cd out && git init -q -b more && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Films and space news'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" more
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/more.yml/enable"
+      - name: Start other updates that are late
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/wake.sh

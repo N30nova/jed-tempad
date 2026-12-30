@@ -1,0 +1,40 @@
+name: Missing animals
+on:
+  schedule:
+    - cron: '3,33 * * * *'
+  issues:
+    types: [labeled, closed, reopened]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: pets
+jobs:
+  pets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the last copy
+        run: |
+          mkdir -p old
+          git fetch --depth=1 origin pets && git archive FETCH_HEAD | tar x -C old || true
+      # Text that people write is only ever read as data by this script. It never becomes part of a command
+      - name: Collect
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 -u tools/pets.py old out
+      # One commit only, so a post that is taken down does not stay in the history of the project
+      - name: Save
+        run: |
+          cd out && git init -q -b pets && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Missing animals'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pets
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pets.yml/enable"
+      - name: Start other updates that are late
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/wake.sh
