@@ -107,23 +107,27 @@ clean = lambda s, n: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]*>', '', ht
 web = lambda u: u if re.fullmatch(r'https://[A-Za-z0-9.-]+/[^\s"<>]*', str(u)) and len(u) < 400 else ''
 at = B.get('na', 0)
 if T - at > 3 * 36e5:
-    N = {x['u']: x for x in news}; ok = 0
-    for q in ('missing+cat', 'missing+dog', 'missing+pet', 'lost+dog', 'missing+parrot'):
-        try:
-            for i in ET.fromstring(get('https://mustsharenews.com/feed/?s=' + q)).iter('item'):
-                t, u, c = clean(i.findtext('title'), 200), web((i.findtext('link') or '').strip()), {clean(k.text, 40).lower() for k in i.findall('category')}
-                if u and HEAD.search(t) and 'singapore' in c: N[u] = {'t': t, 'u': u, 'd': int(parsedate_to_datetime(i.findtext('pubDate')).timestamp() * 1000), 's': 'MS News'}
-            ok = 1
-        except Exception as e: print('news', q, repr(e)[:80])
-        time.sleep(1.5)
+    N = {x['u']: x for x in news if 'google.com' not in x['u']}; ok = 0
+    if not N:
+        # The first stories, found by hand on 30 December 2026. Later ones come from the sources below
+        for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pets-first.json'))): N[x['u']] = x
+    try:
+        for u, d in re.findall(r'<loc>(https://mothership\.sg/20\d\d/\d\d/[a-z0-9-]+)/?</loc>\s*<lastmod>([^<]*)', get('https://mothership.sg/feed/').decode('utf-8', 'replace')):
+            if u in N or not HEAD.search(u.split('/')[-1].replace('-', ' ')): continue
+            time.sleep(1); m = re.search(r'<meta[^>]+og:title"[^>]+content="([^"]+)', get(u, n=400_000).decode('utf-8', 'replace'))
+            if m: N[u] = {'t': clean(m[1], 200), 'u': u, 'd': int(datetime.fromisoformat(d.replace('Z', '+00:00')).timestamp() * 1000), 's': 'Mothership'}
+        ok = 1
+    except Exception as e: print('news Mothership', repr(e)[:80])
     for u, s in (('https://www.stomp.sg/googlenews.xml', 'Stomp'), ('https://www.channelnewsasia.com/api/v1/sitemap-news-feed', 'CNA')):
         try:
             for m in re.findall(r'<url>(.*?)</url>', get(u).decode('utf-8', 'replace'), re.S):
                 a, t, d = re.search(r'<loc>([^<]+)', m), re.search(r'<news:title>(.*?)</news:title>', m, re.S), re.search(r'<news:publication_date>([^<]+)', m)
                 t = clean(re.sub(r'^<!\[CDATA\[|\]\]>$', '', t[1].strip()), 200) if t else ''
                 if a and d and HEAD.search(t) and web(a[1].strip()): N[a[1].strip()] = {'t': t, 'u': a[1].strip(), 'd': int(datetime.fromisoformat(d[1].strip().replace('Z', '+00:00')).timestamp() * 1000), 's': s}
+            ok = 1
         except Exception as e: print('news', s, repr(e)[:80])
-    news = sorted((x for x in N.values() if T - x['d'] < 300 * DAY), key=lambda x: -x['d'])[:40]
+    news = sorted((x for x in N.values() if T - x['d'] < 300 * DAY), key=lambda x: -x['d'])[:9]
+    news.append({'t': 'Search for more news about missing pets in Singapore', 'u': 'https://www.google.com/search?tbm=nws&q=missing+cat+OR+dog+OR+pet+Singapore', 's': 'Google News'})
     if ok: at = T
 
 for x in show + wait:
