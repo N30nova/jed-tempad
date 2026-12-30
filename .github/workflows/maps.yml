@@ -1,0 +1,34 @@
+name: Check the maps
+on:
+  schedule:
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/maps.py', '.github/workflows/maps.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: maps
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the last copy
+        run: |
+          mkdir old; sudo apt-get -qq update; sudo apt-get -qq install -y poppler-utils
+          git fetch --depth=1 origin maps && for f in rail airport radio; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
+      - name: Collect
+        run: python3 tools/maps.py out old
+      - name: Save
+        run: |
+          ls -l out
+          cd out && git init -q -b maps && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Maps'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" maps
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/maps.yml/enable"
