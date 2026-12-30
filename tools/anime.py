@@ -261,6 +261,6 @@ for n in R['ev']:
         if any(b == x['b'] and c == x['c'] and len(w & v) >= max(1, .6 * min(len(w), len(v))) for b, c, v in seen): continue
         seen.append((x['b'], x['c'], w)); keep.append(x)
     R['ev'][n]['l'] = keep
-for k in [k for k, v in PG.items() if not v.get('no') and v.get('e', '') < TODAY and k.startswith('https://collabo')]: PG[k] = {'at': v and PG[k]['at'], 'no': 1}
+for k in [k for k, v in PG.items() if not v.get('no') and v.get('e', '') < TODAY and k.startswith('https://collabo')]: PG[k] = {'at': PG[k]['at'], 'no': 1}
 json.dump(R, open(OUT + '/anime.json', 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(CACHE, open(OUT + '/cache.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('total events', sum(len(v['l']) for v in R['ev'].values()), 'bytes', os.path.getsize(OUT + '/anime.json'))
