@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 74 (31 December 2026)
+Current version: 75 (31 December 2026)
 
 ## What it does
 
@@ -18,6 +18,9 @@ Current version: 74 (31 December 2026)
 - **Wardrobe:** photos of your clothes, outfits that suit the weather, a week planner and laundry
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
 - **My flight:** when to leave, a warning before the gate closes, the plane on a map, and what to do if you missed it
+- **Earth:** a 3D globe with planes, military planes, satellites, launches, ships, ports, sea cables, earthquakes, fires, storms, rain radar, aurora, weather stations, road cameras, airports, power stations, railways and more. Follow a plane or satellite, look from its place, measure, compare two days, and look back in time
+- **Aircraft:** more than 3,000 aircraft from Wikipedia with figures, drawings and countries that fly them, comparisons, what is best for what, military inventories by country with the year of the source, code names, and news of orders
+- **Battery Intelligence:** time left and time to full worked out from real readings and your own habits, with a confidence and a range, health, history and unusual drain. What a device does not tell is shown as "not given"
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
 - **PC remote:** the phone as touchpad, air mouse, keyboard, slide clicker and game pad of your own PC, over your own Wi-Fi. Get the PC program at https://n30nova.github.io/jed-tempad/pc.html
 - **Remote camera:** one phone is the camera, others see its live picture and take photos and films. Straight from phone to phone inside your Wi-Fi, encrypted, and only after the owner of the camera phone taps Allow
@@ -35,7 +38,19 @@ Current version: 74 (31 December 2026)
 - **Learn:** word of the day, and a survival manual with 30 guides and offline maps, also as [a PDF](https://n30nova.github.io/jed-tempad/survival.pdf)
 - **Safety:** Singapore emergency numbers and world alerts
 
-It has 6 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth and Night Nova) and 11 languages.
+It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 75
+
+- **Earth** and **Aircraft** in a new menu group, World (see above). Data that websites may not read directly is collected by this repository on a timer
+- **My flight** became a journey companion: scan a boarding pass, a globe or flat map of the trip, airport maps, changes, history and reminders. A place is always marked as live, estimated, your own GPS or simulated. Gate, belt and delays need your own free AeroDataBox key
+- **You on the map:** your own photo as the marker, seven colours, presets, colour wheel, HEX, RGB and HSL
+- **Safer website:** it takes no files at all, except a photo for the marker, which is checked and redrawn on your own device. A backup is brought back by pasting its text. The Android app can still open files
+- **Battery Intelligence**, and more battery readings from the Windows PC helper. Download the helper again to get them
+- Themes: **Smooth** is now glass, and **Treehouse HQ** is new, with a light and a dark mode: cardboard, plywood and old tube screens
+- Fixed: the question about the survival PDF could stay open without its text
+
+Built with CesiumJS (Apache 2.0) and ZXing (MIT). Fonts of Treehouse HQ: Orbitron and Space Mono (SIL OFL 1.1), Luckiest Guy (Apache 2.0). Aircraft texts and pictures: Wikipedia (CC BY-SA 4.0) and Wikimedia Commons. Map sources are named on the globe.
 
 ## New in version 74
 

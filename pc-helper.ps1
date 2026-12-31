@@ -38,6 +38,23 @@ function Send-Object($Object) {
     $w = New-Object Net.WebClient
     try { [void]$w.UploadData($Relay + $script:Topic, 'POST', $Utf8.GetBytes((Protect-Text ($Object | ConvertTo-Json -Compress)))); $true } catch { $false } finally { $w.Dispose() }
 }
+# What Windows and the battery itself tell: power in and out, charge, capacity and cycles. A value that is missing is left out, never guessed
+function Get-Power {
+    $o = [ordered]@{}
+    $sum = { param($c, $p) try { $q = @(Get-CimInstance -Namespace root/wmi -ClassName $c -ErrorAction Stop | ForEach-Object { [double]$_.$p } | Where-Object { $_ -gt 0 -and $_ -lt 1e6 }); if ($q.Count) { [int]($q | Measure-Object -Sum).Sum } } catch { } }
+    foreach ($x in @(@('dr', 'BatteryStatus', 'DischargeRate'), @('cr', 'BatteryStatus', 'ChargeRate'), @('rc', 'BatteryStatus', 'RemainingCapacity'), @('fc', 'BatteryFullChargedCapacity', 'FullChargedCapacity'), @('dc', 'BatteryStaticData', 'DesignedCapacity'))) { $v = & $sum $x[1] $x[2]; if ($v) { $o[$x[0]] = $v } }
+    try { $v = (Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).Voltage; if ($v -gt 1000 -and $v -lt 60000) { $o.v = [int]$v } } catch { }
+    try { $v = (Get-CimInstance -Namespace root/wmi -ClassName BatteryCycleCount -ErrorAction Stop | Select-Object -First 1).CycleCount; if ($v -gt 0 -and $v -lt 20000) { $o.cy = [int]$v } } catch { }
+    try { $v = (Get-CimInstance Win32_Battery | Select-Object -First 1).EstimatedRunTime; if ($v -gt 0 -and $v -lt 6000) { $o.et = [int]$v } } catch { }
+    if ($script:PowerN -ge 3 -and $o.Contains('dr')) { $o.da = [int]($script:PowerSum / $script:PowerN) }
+    $o
+}
+# One light reading a minute, so that the time left comes from an average and not from one moment. Newer readings count more
+$PowerSum = 0.0; $PowerN = 0.0; $PowerAt = [DateTime]::MinValue
+function Add-Power {
+    $script:PowerAt = Get-Date
+    try { $d = [double](Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Measure-Object DischargeRate -Sum).Sum; if ($d -gt 0 -and $d -lt 1e6) { $script:PowerSum = $script:PowerSum * 0.97 + $d; $script:PowerN = $script:PowerN * 0.97 + 1 } else { $script:PowerSum = 0.0; $script:PowerN = 0.0 } } catch { $script:PowerAt = [DateTime]::MaxValue.AddDays(-2) }
+}
 function Get-Status {
     $s = [ordered]@{ v = 1; k = 'st'; t = (Get-Now); n = $script:Cfg.name; d = 'pc'; os = 'Windows'; lk = 1; pw = [int][bool]$script:Cfg.power }
     try { $o = Get-CimInstance Win32_OperatingSystem; $s.os = $o.Caption -replace '^Microsoft ', ''; $s.rt = [int]($o.TotalVisibleMemorySize / 1024); $s.ru = [int](($o.TotalVisibleMemorySize - $o.FreePhysicalMemory) / 1024); $s.up = [int]((Get-Date) - $o.LastBootUpTime).TotalMinutes } catch { }
@@ -45,6 +62,7 @@ function Get-Status {
     try { $s.cpu = [int](Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average } catch { }
     try { $d = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='$($env:SystemDrive)'"; $s.dt = [int]($d.Size / 1MB); $s.df = [int]($d.FreeSpace / 1MB) } catch { }
     try { $b = Get-CimInstance Win32_Battery | Select-Object -First 1; if ($b) { $s.b = [Math]::Min(100, [int]$b.EstimatedChargeRemaining); $s.c = [int]($b.BatteryStatus -ne 1) } } catch { }
+    if ($s.Contains('b')) { $w = Get-Power; if ($w.Count) { $s.bw = $w } }
     try { $a = Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct; if ($a) { $s.av = [int][bool]($a | Where-Object { ($_.productState -band 0x1000) -ne 0 }) } } catch { }
     try { $s.rb = [int](Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') } catch { }
     $s
@@ -94,6 +112,7 @@ while ($true) {
         Write-Line 'Connected'; $Wait = 3; $job = $in.ReadLineAsync()
         while ($true) {
             if (((Get-Date) - $Last).TotalMinutes -ge 30) { if (Send-Object (Get-Status)) { $Last = Get-Date } else { $Last = (Get-Date).AddMinutes(-28) } }
+            if (((Get-Date) - $script:PowerAt).TotalSeconds -ge 60) { Add-Power }
             if (-not $job.Wait(1000)) { continue }
             $line = $job.Result; if ($null -eq $line) { throw 'The connection ended' }; $job = $in.ReadLineAsync()
             try { $j = $line | ConvertFrom-Json } catch { continue }
