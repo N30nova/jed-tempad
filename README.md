@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 86 (1 January 2027)
+Current version: 87 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,14 @@ Current version: 86 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 87
+
+- **Planes are closer to where they really are.** The website now opens on a live map (adsb.lol). Before, it opened on a shared copy that could be 25 minutes to a few hours old. That copy is still there for airport plans, and says how old it is.
+- **Android app:** asks every 3 seconds (6 on a slow device), joins the two open networks adsb.fi and adsb.lol and keeps the newest report of each plane, corrects for the time an answer was under way, and follows turns.
+- **Pictures instead of dots** on every map: control towers, airports, gates, stands, fire stations, bus stops, stations, taxis, cameras, road works, shops, and everything on the Earth (power stations by kind, earthquakes, fires, seaports, satellites and more).
+- About 460 more texts in 10 languages.
+- My flight: the box for the AeroDataBox key also shows before a flight is added.
 
 ## New in version 86
 
