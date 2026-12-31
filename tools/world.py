@@ -29,7 +29,13 @@ def plane(a, t):
     la, lo = a.get('lat'), a.get('lon')
     if la is None: return None
     al = a.get('alt_baro', a.get('alt_geom')); al = 0 if al == 'ground' else al
-    return [a['hex'].lstrip('~'), (a.get('flight') or '').strip(), a.get('r', ''), a.get('t', ''), R(la, 3), R(lo, 3), al if isinstance(al, (int, float)) else None, round(a['gs']) if a.get('gs') is not None else None, round(a['track']) if a.get('track') is not None else None, 1 if a.get('dbFlags', 0) & 1 else 0, int(t - a.get('seen_pos', 0))]
+    return [a['hex'].lstrip('~'), (a.get('flight') or '').strip(), a.get('r', ''), a.get('t', ''), R(la, 3), R(lo, 3), al if isinstance(al, (int, float)) else None, round(a['gs']) if a.get('gs') is not None else None, round(a['track']) if a.get('track') is not None else None, 1 if a.get('dbFlags', 0) & 1 else 0, int(t - a.get('seen_pos', 0)), a.get('baro_rate', a.get('geom_rate')), a.get('category', ''), a.get('squawk', '')]
+G = {}
+def ground(a, t):
+    # Planes and vehicles that stand or drive at an airport, with their exact place
+    if a.get('alt_baro') != 'ground' and not str(a.get('category', '')).startswith('C'): return
+    if a.get('lat') is None or a.get('seen_pos', 0) > 900: return
+    h = a.get('true_heading', a.get('track', a.get('mag_heading'))); G[a['hex']] = [a['hex'].lstrip('~'), (a.get('flight') or '').strip(), a.get('r', ''), a.get('t', ''), R(a['lat'], 5), R(a['lon'], 5), round(a.get('gs') or 0), round(h) if h is not None else None, a.get('category', ''), int(t - a.get('seen_pos', 0)), 1 if a.get('dbFlags', 0) & 1 else 0]
 def planes():
     P = {}; bad = 0
     for u in ['https://api.adsb.lol/v2/mil'] + [f'https://api.adsb.lol/v2/point/{a}/{o}/250' for a, o in HUBS]:
@@ -37,7 +43,7 @@ def planes():
             try:
                 j = json.loads(get(u, 40)); t = j.get('now', T * 1000) / 1000; n = 0
                 for a in j.get('ac', []):
-                    p = plane(a, t)
+                    p = plane(a, t); ground(a, t)
                     if p: P[p[0]] = p; n += 1
                 break
             except Exception as e:
@@ -145,5 +151,6 @@ def rail(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_railroads.geojs
 def roads(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_roads.geojson', 240))['features'] if f['geometry'] and f['properties'].get('scalerank', 9) <= 5 and f['properties'].get('type') != 'Ferry Route' for s in lines(f['geometry'], .03)], 'src': 'Natural Earth (public domain)'}
 if WHAT == 'live':
     do('planes', planes, 300); do('fires', fires, 50); do('metar', metar, 1000); do('ships', ships, 20)
+    if G: put('ground', {'at': int(time.time()), 'src': 'adsb.lol (ODbL)', 'l': sorted(G.values())[:9000]}); print('ground', len(G))
 else:
     for n, f, k in (('cams', cams, 500), ('airports', airports, 900), ('ports', ports, 500), ('power', power, 500), ('cables', cables, 200), ('rail', rail, 500), ('roads', roads, 500)): do(n, f, k)

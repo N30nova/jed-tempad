@@ -1,0 +1,34 @@
+name: Airport layouts
+on:
+  schedule:
+    - cron: '27 19 * * 3'
+  workflow_dispatch:
+  push:
+    paths: ['tools/apt.py', '.github/workflows/apt.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: apt
+jobs:
+  apt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the last copies
+        run: |
+          mkdir -p old
+          git fetch --depth=1 origin apt && git archive FETCH_HEAD | tar -x -C old || true
+      - name: Collect
+        run: python3 tools/apt.py out old
+      - name: Save
+        run: |
+          cd out && ls | wc -l && du -sh . && git init -q -b apt && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm "Airport layouts" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apt
+      - name: Stay switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/apt.yml/enable"
+          bash tools/wake.sh
