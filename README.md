@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 76 (31 December 2026)
+Current version: 77 (31 December 2026)
 
 ## What it does
 
@@ -41,9 +41,14 @@ Current version: 76 (31 December 2026)
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
 
+## New in version 77
+
+- **New menu:** Daily, Travel, News, Fun and Tools, the same on the website and in the app
+- **Pages that belong together share one button** and have a row of tabs: Calculator + BMI, Traffic + Jams, My flight + Airport maps, Radio + Radio globe, Network + Battery Intelligence, Family + My devices, Translate + Big text, Remote camera + Remote + PC remote, Off-grid chat + SSTV, Deleted messages + Fonts
+
 ## New in version 76
 
-- **Eldercare** (see above), at the end of Tools. The fall detector was checked against 630 public recordings (MobiFall 2.0): the normal setting found 249 of 288 falls, with 11 false alarms in 342 daily activities. It has not been tested with older people, so never rely on it alone
+- **Eldercare** (see above). The fall detector was checked against 630 public recordings (MobiFall 2.0): the normal setting found 249 of 288 falls, with 11 false alarms in 342 daily activities. It has not been tested with older people, so never rely on it alone
 - **You on the map** is now a dot. Other choices: target, arrow, pin, star, heart, sprout, robot, ghost, owl, or your own photo
 
 ## New in version 75
