@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 87 (1 January 2027)
+Current version: 88 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,10 @@ Current version: 87 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 88
+
+- The dark map of the planes, and the street and dark maps of the Earth, showed "API KEY REQUIRED" because CARTO now asks for a key. They come from Esri now, without a key, and show place names.
 
 ## New in version 87
 
