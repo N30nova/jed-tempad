@@ -1,0 +1,36 @@
+name: Orbits, launches and conflicts
+on:
+  schedule:
+    - cron: '11 */3 * * *'
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/orbit.py', '.github/workflows/orbit.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: orbit
+jobs:
+  orbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the last copies
+        run: |
+          mkdir -p old
+          git fetch --depth=1 origin orbit && for f in sats launch war; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
+      - name: Collect
+        run: python3 tools/orbit.py out old
+      - name: Save
+        run: |
+          [ -f out/.new ] || exit 0
+          rm out/.new; cd out && git init -q -b orbit && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm orbit && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" orbit
+      - name: Stay switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/orbit.yml/enable"
+          bash tools/wake.sh
