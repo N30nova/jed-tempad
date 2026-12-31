@@ -1,0 +1,38 @@
+name: Aircraft library
+on:
+  schedule:
+    # Headlines every three hours. The whole library once a day
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/air.py', 'tools/fleets.json', '.github/workflows/air.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: air
+jobs:
+  air:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the last copy
+        run: |
+          mkdir old
+          git fetch --depth=1 origin air && git archive FETCH_HEAD | tar -x -C old || true
+      - name: Collect
+        run: |
+          pip install -q mwparserfromhell lxml
+          mode=news
+          if [ ! -f old/types.json ] || [ "$GITHUB_EVENT_NAME" = push ] || python3 -c 'import json,sys,datetime as d; sys.exit(0 if d.datetime.fromisoformat(json.load(open("old/types.json"))["at"])<d.datetime.utcnow()-d.timedelta(hours=22) else 1)'; then mode=all; fi
+          echo $mode; python3 tools/air.py out old $mode
+      - name: Save
+        run: |
+          ls -l out; test -f out/types.json; test -f out/fleet.json
+          cd out && git init -q -b air && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Aircraft' && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" air
+      - name: Stay switched on
+        if: always()
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/air.yml/enable"
