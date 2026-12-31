@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 88 (1 January 2027)
+Current version: 89 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,12 @@ Current version: 88 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 89
+
+- Satellites on the Earth and in Sky no longer say "Not available". CelesTrak refuses an internet address that asks more than once in 2 hours, so GitHub now collects the list (branch `orbit`, `tools/orbit.py`) and every device reads that copy. The same for rocket launches.
+- The list is kept in a bigger storage on the device, so it also works without the internet.
+- A layer of the Earth that failed tries again by itself. World alerts show all conflicts from the start.
 
 ## New in version 88
 

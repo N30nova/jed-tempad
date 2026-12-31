@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Shared copies of three lists whose servers allow only a few downloads for each internet address. python3 orbit.py OUT OLD
+"""Shared copies of two lists whose servers allow only a few downloads for each internet address. python3 orbit.py OUT OLD
 sats.json   : orbits of all active satellites (CelesTrak). Asked at most every 5 hours
 launch.json : coming rocket launches (The Space Devs). At most every 2 hours
-war.json    : Wikipedia's list of ongoing armed conflicts, as its interface sends it (CC BY-SA 4.0). At most every 5 hours
 Runs on GitHub without anybody. When a source refuses, the last good copy stays, with its own time."""
 import json, os, re, sys, time, urllib.request as U
 OUT, OLD = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
@@ -21,12 +20,8 @@ def launch():
     L = [x for x in L if x[5] == x[5] and x[6] == x[6]]
     if len(L) < 5: raise ValueError(len(L))
     return {'src': 'The Space Devs', 'l': L}
-def war():
-    j = json.loads(get('https://en.wikipedia.org/w/api.php?action=parse&page=List_of_ongoing_armed_conflicts&prop=text&format=json&formatversion=2'))
-    if len(j['parse']['text']) < 50000: raise ValueError('short')
-    return {'src': 'Wikipedia, CC BY-SA 4.0', 'parse': {'text': j['parse']['text']}}
 new = 0
-for f, fn, h in (('sats', sats, 5), ('launch', launch, 2), ('war', war, 5)):
+for f, fn, h in (('sats', sats, 5), ('launch', launch, 2)):
     try: o = json.load(open(f'{OLD}/{f}.json', encoding='utf-8'))
     except Exception: o = None
     if not o or time.time() - o['at'] > h * 3600:
