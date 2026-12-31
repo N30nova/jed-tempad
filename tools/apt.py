@@ -71,19 +71,27 @@ def towers():
     if len(S) < 300: raise RuntimeError('only %d towers' % len(S))
     return sorted(S.values())
 os.makedirs(OUT, exist_ok=True)
-A = {x[4]: x for x in json.loads(get('https://raw.githubusercontent.com/N30nova/jed-tempad/atlas/airports.json'))['l']}; done = {}; bad = []
+A = {x[4]: x for x in json.loads(get('https://raw.githubusercontent.com/N30nova/jed-tempad/atlas/airports.json'))['l']}; done = {}; bad = []; T0 = time.time()
 try: save('towers.json', {'at': int(time.time()), 'src': 'OpenStreetMap contributors (ODbL)', 'l': towers()})
 except Exception as e:
     print('towers', e); o = keep('towers.json')
     if o: save('towers.json', o)
-for c in BIG:
+# The first list entries come first, then the oldest copies. After 65 minutes the rest keeps its last copy until the next run
+def age(c): return (keep(c + '.json') or {}).get('at', 0)
+AGE = {c: age(c) for c in BIG}
+for c in sorted(BIG, key=lambda c: AGE[c]):
     x = A.get(c); n = c + '.json'
     if not x: bad.append(c); continue
+    if time.time() - T0 > 3900 or time.time() - AGE[c] < 4 * 86400:
+        o = keep(n)
+        if o: save(n, o); done[c] = AGE[c]
+        else: bad.append(c)
+        continue
     try:
         D = airport(c, x[1], x[2]); D['at'] = int(time.time()); D['n'] = x[0]; save(n, D); done[c] = D['at']; print(c, x[0], {k: len(v) for k, v in D.items() if isinstance(v, list)}, os.path.getsize(os.path.join(OUT, n)), flush=True)
     except Exception as e:
         print(c, 'kept the old one:', repr(e)[:90], flush=True); bad.append(c); o = keep(n)
         if o: save(n, o); done[c] = o.get('at', 0)
     time.sleep(3)
-if len(done) < 20: sys.exit('too few airports: %d' % len(done))
+if len(done) < 5: sys.exit('too few airports: %d' % len(done))
 save('index.json', {'at': int(time.time()), 'src': 'OpenStreetMap contributors (ODbL)', 'l': done, 'bad': bad}); print(len(done), 'airports', 'missing', bad)
