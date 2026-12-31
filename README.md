@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 80 (31 December 2026)
+Current version: 82 (31 December 2026)
 
 ## What it does
 
@@ -32,6 +32,8 @@ Current version: 80 (31 December 2026)
 - **Radio globe:** about 2,500 stations on a turning Earth (radio-browser.info, NASA Blue Marble)
 - **NFC and RFID (Android app):** read, write, erase and lock tags, tasks on a tag, profiles with folders and backup, the phone as an NFC tag, and a plug-in reader page for 125 kHz and UHF. It leaves bank, travel, identity and secured door cards alone
 - **TOTO and 4D:** official results, patterns with an honest test, and a notebook with a spending limit. Draws are random: it cannot predict them
+- **Air Writer:** write a message or draw on a grid of dots, then wave the phone in the dark and it hangs in the air. Works out each sweep with the motion sensor
+- **Screenshots (Android app):** a floating button over other apps, full screen or an area, a crop and draw editor, and an album that stays on the phone. Screens that block screenshots stay blocked
 - **Games:** Time Loop (a time travel puzzle), Night Racer, Power Grid, Bug Squash, Bomb timer, Sudoku, Picture Algebra, Easy Chess and Right Train (real stations in Singapore and Japan). All of them work without the internet
 - **Tools:** calculator, live translation, big text and hand signs, packing list, network test, radio and more
 - **Off-grid chat:** text messages from phone to phone by Bluetooth and local Wi-Fi, without the internet (Android app)
@@ -40,6 +42,14 @@ Current version: 80 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 82
+
+- **Air Writer**, in Fun: text, a drawing grid with stamps and photos, a preview, 20 saved pictures, and settings for colour, brightness, speed, mirror and the flashlight. How much fits in one wave depends on the refresh rate of the screen, so wide pictures take turns in parts
+
+## New in version 81
+
+- **Screenshots**, in Tools (Android app): a floating button that you can move, full screen or an area, crop, draw, cover, date, groups, gallery and sharing. It uses Android's own screen capture, asks each time it is switched on, reads the screen only on a tap, and sends nothing. If an app blocks screenshots, it says so and does not go around it
 
 ## New in version 80
 
