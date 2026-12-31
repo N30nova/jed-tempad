@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency: road
 jobs:
   road:
@@ -32,3 +33,10 @@ jobs:
           cd out && git init -q -b road && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add . && git commit -qm 'Road speed and incidents'
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" road
+      - name: Stay switched on
+        if: always()
+        env:
+          LTA_KEY: ''
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/road.yml/enable"
