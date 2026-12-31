@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 79 (31 December 2026)
+Current version: 80 (31 December 2026)
 
 ## What it does
 
@@ -40,6 +40,16 @@ Current version: 79 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 80
+
+- **One travel map** with layers you can switch on and off: live buses, stops, interchanges, MRT stations, free taxis, taxi stands, road speed, accidents, road works, road cameras, traffic lights and ERP points. The Waze jam map is one tap away
+- **Better location:** smoother, with an accuracy circle and the age of the reading. An old place is never shown as live. It rests when you stand still or leave the map
+- **Buses:** tap a bus for its place, distance, seats, wheelchair access and the times at its next stops. Buses that send no live place get no icon
+- **Routes** by car, with other ways, or on foot. Places are rounded to about 100 m
+- **Taxi page:** meter estimate, what each app adds, taxi stands and free taxis near you, and a page for each company. Fees read on 31 December 2026
+- **For the owner:** road speed and accidents come from LTA. Get a free key from LTA DataMall and save it as the repository secret `LTA_KEY` (Settings, Secrets and variables, Actions). The timer `road.yml` then updates them about every 10 minutes
+- Sources: LTA DataMall, data.gov.sg, OneMap, [BusRouter SG](https://github.com/cheeaun/sgbusdata), and OpenStreetMap (taxi stands, ERP points, routes, place search)
 
 ## New in version 79
 
