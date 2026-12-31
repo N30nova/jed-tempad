@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 89 (1 January 2027)
+Current version: 90 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,12 @@ Current version: 89 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 90
+
+- **What each satellite is for**, on the Earth and in Sky: a list of purposes with numbers (a tap shows only those), and for each satellite its purpose, what it does, who runs it and its programme. Data from GCAT, J. McDowell, planet4589.org/space/gcat (CC BY 4.0), joined once a day by `tools/orbit.py`.
+- **More about it**: a tap on a satellite shows the Wikipedia article that fits, photos of Wikimedia Commons and NASA, and a search box to look for something else.
+- Sky can find a satellite by its name.
 
 ## New in version 89
 
