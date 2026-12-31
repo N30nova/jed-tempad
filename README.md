@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 75 (31 December 2026)
+Current version: 76 (31 December 2026)
 
 ## What it does
 
@@ -21,6 +21,7 @@ Current version: 75 (31 December 2026)
 - **Earth:** a 3D globe with planes, military planes, satellites, launches, ships, ports, sea cables, earthquakes, fires, storms, rain radar, aurora, weather stations, road cameras, airports, power stations, railways and more. Follow a plane or satellite, look from its place, measure, compare two days, and look back in time
 - **Aircraft:** more than 3,000 aircraft from Wikipedia with figures, drawings and countries that fly them, comparisons, what is best for what, military inventories by country with the year of the source, code names, and news of orders
 - **Battery Intelligence:** time left and time to full worked out from real readings and your own habits, with a confidence and a range, health, history and unusual drain. What a device does not tell is shown as "not given"
+- **Eldercare:** a big button for help, contacts, daily check-ins, fall detection (Android app), food in simple steps, first aid, ten memory games and progress. The Android app tells the contacts by SMS; a caregiver's Jed TemPad gets the same through a locked code. It is a helper, not a medical device, and never calls 995 by itself
 - **My devices:** battery, storage and memory of your own phones and PCs, with a message, a sound to find them, and lock for a PC
 - **PC remote:** the phone as touchpad, air mouse, keyboard, slide clicker and game pad of your own PC, over your own Wi-Fi. Get the PC program at https://n30nova.github.io/jed-tempad/pc.html
 - **Remote camera:** one phone is the camera, others see its live picture and take photos and films. Straight from phone to phone inside your Wi-Fi, encrypted, and only after the owner of the camera phone taps Allow
@@ -39,6 +40,11 @@ Current version: 75 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 76
+
+- **Eldercare** (see above), at the end of Tools. The fall detector was checked against 630 public recordings (MobiFall 2.0): the normal setting found 249 of 288 falls, with 11 false alarms in 342 daily activities. It has not been tested with older people, so never rely on it alone
+- **You on the map** is now a dot. Other choices: target, arrow, pin, star, heart, sprout, robot, ghost, owl, or your own photo
 
 ## New in version 75
 
