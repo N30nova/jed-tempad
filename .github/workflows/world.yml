@@ -1,8 +1,8 @@
 name: Look at the world
 on:
   schedule:
-    # Planes, heat spots, weather stations and ships, three times an hour
-    - cron: '4,24,44 * * * *'
+    # Planes, heat spots and weather stations. GitHub often skips or delays timers, so there are more of them than needed
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths: ['tools/world.py', '.github/workflows/world.yml']
@@ -14,25 +14,27 @@ concurrency: world
 jobs:
   world:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - name: Fetch the last copies
         run: |
           mkdir -p old atlas
-          git fetch --depth=1 origin world && for f in planes fires metar ships; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
+          git fetch --depth=1 origin world && for f in planes fires metar; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
           git fetch --depth=1 origin atlas && for f in cams airports ports power cables rail roads; do git show FETCH_HEAD:$f.json > atlas/$f.json || rm -f atlas/$f.json; done || true
       - name: Collect
-        env:
-          # Free key from aisstream.io for ships outside the Baltic Sea. Without it the ships of Finland's open service still show
-          AISSTREAM_KEY: ${{ secrets.AISSTREAM_KEY }}
         run: |
-          pip install -q websocket-client
           python3 tools/world.py out old live
       - name: Save
         run: |
           put() { ls -l $1; (cd $1 && git init -q -b $2 && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm "$2" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $2); }
           [ -f out/planes.json ] && put out world
+      - name: Look at the sky once more
+        # GitHub can leave hours between two runs. A second look after ten minutes keeps the planes of the website fresh for longer
+        run: |
+          sleep 600
+          rm -rf old2 && cp -r out old2 && rm -rf old2/.git
+          python3 tools/world.py out3 old2 live && [ -f out3/planes.json ] && cd out3 && git init -q -b world && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm world && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world
       - name: Slow lists
         run: |
           # The slow lists once a day

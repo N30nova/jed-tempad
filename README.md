@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 85 (1 January 2027)
+Current version: 86 (1 January 2027)
 
 ## What it does
 
@@ -43,10 +43,18 @@ Current version: 85 (1 January 2027)
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
 
+## New in version 86
+
+- **Planes in the Android app** now come from adsb.fi first, with adsb.lol in reserve. adsb.lol allows 500 requests a day for each address, which the app would have used up in under an hour
+- **Planes on the website:** when the shared copy is more than an hour old, the live map of adsb.lol opens by itself, so the page is never empty. The collector looks twice in each run
+- **Ships around the world** on the Earth page, from Open Waters AIS, without a key. AISStream closed on 31 December 2026 and is no longer used
+- About 220 more texts in ten languages, mostly My flight, Eldercare, Earth, Aircraft and Battery
+- Maps of other sites say so when they cannot load. Selected tabs use the colour of the theme
+
 ## New in version 85
 
 - **Sky, planes:** a new live map. Planes in the air and on the ground, airport vehicles, control towers with their height, and plans of about 125 big airports (runways, taxiways, terminals, stands, gates). A card for every plane: route with progress, what it is doing, height, vertical speed, speeds, wind, temperature, squawk code, owner, and a drawing or photo. A card for every airport with who just took off, who is coming in, and what stands on the ground. Search by flight, registration, type or airport
-- What it cannot show: only planes and vehicles that send their place and are heard by a volunteer's receiver appear. The Android app asks every few seconds; a website may not, so it shows a shared copy renewed about every 20 minutes
+- What it cannot show: only planes and vehicles that send their place and are heard by a volunteer's receiver appear. The Android app asks every few seconds; a website may not, so it shows a shared copy that GitHub renews from every 20 minutes to every few hours
 - **Drawings and photos** of satellites, planes and asteroids (beside a person, a bus, an HDB block or the Singapore Flyer, to scale). Photos: NASA (public domain) and airport-data.com. They can be switched off
 - **Earth** answers faster: buttons react first, thousands of marks are drawn in small parts, and flights are shorter
 - The alert line no longer slides behind the menu on pages with tabs
@@ -162,7 +170,7 @@ Version 70 added real photos to the survival guides and the Star observatory the
 
 Some functions, such as the card reader, the infrared remote and rain alerts while the app is closed, need the Android app.
 
-Country outlines: Natural Earth (public domain). Airport plans and control towers: © OpenStreetMap contributors (ODbL). Planes: adsb.lol (ODbL). Plane facts and routes: adsbdb.com.
+Country outlines: Natural Earth (public domain). Airport plans and control towers: © OpenStreetMap contributors (ODbL). Planes: [adsb.fi](https://adsb.fi/) (private use, in the Android app) and [adsb.lol](https://www.adsb.lol/) (ODbL). Ships: [Open Waters AIS](https://openwaters.io/ais/), [AISHub](https://www.aishub.net) contributors, Fintraffic (CC BY 4.0). Plane facts and routes: adsbdb.com.
 
 ## Please note
 

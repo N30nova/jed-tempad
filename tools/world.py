@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Snapshots for the Earth page of Jed TemPad. Runs on GitHub without anybody. python3 world.py OUT OLD live|atlas
-live  : planes that broadcast their place (adsb.lol, ODbL), heat spots (NASA FIRMS), weather stations (NOAA), ships (AISStream, only with the owner's free key)
+live  : planes that broadcast their place (adsb.lol, ODbL), heat spots (NASA FIRMS), weather stations (NOAA)
 atlas : cameras of road authorities, airports, ports, power stations, sea cables, railways, main roads
 Nothing is made up. When a source fails, its last good copy stays with its own time."""
 import csv, datetime as D, gzip, io, json, math, os, re, sys, time, urllib.request as U, xml.etree.ElementTree as ET
@@ -71,23 +71,6 @@ def metar():
         if f(r.get('latitude')) is None or f(r.get('longitude')) is None: continue
         L.append([r['station_id'], R(r['latitude'], 3), R(r['longitude'], 3), f(r.get('temp_c')), f(r.get('dewpoint_c')), f(r.get('wind_dir_degrees')), f(r.get('wind_speed_kt')), f((r.get('visibility_statute_mi') or '').strip('+')), r.get('flight_category', ''), r.get('wx_string', ''), (r.get('observation_time') or '')[:16]])
     return {'l': L[:6500], 'src': 'NOAA Aviation Weather Center'}
-def ships():
-    key = os.environ.get('AISSTREAM_KEY', '').strip()
-    if not key: raise ValueError('no key: the owner can add AISSTREAM_KEY as a secret on GitHub')
-    import websocket
-    S = {x[0]: x for x in (old('ships') or {}).get('l', []) if x[8] > T - 7200}; w = websocket.create_connection('wss://stream.aisstream.io/v0/stream', timeout=20)
-    w.send(json.dumps({'APIKey': key, 'BoundingBoxes': [[[-90, -180], [90, 180]]], 'FilterMessageTypes': ['PositionReport', 'ShipStaticData']})); end = time.time() + 150
-    while time.time() < end:
-        try: m = json.loads(w.recv())
-        except Exception: break
-        a = m.get('MetaData') or {}; i = a.get('MMSI')
-        if not i: raise ValueError(str(m)[:80])
-        s = S.setdefault(i, [i, (a.get('ShipName') or '').strip(), 0, None, None, None, None, '', 0, 0])
-        if m['MessageType'] == 'PositionReport':
-            p = m['Message']['PositionReport']; s[3], s[4], s[5], s[6], s[8] = R(p['Latitude'], 4), R(p['Longitude'], 4), R(p['Sog'], 1), p['TrueHeading'] if p['TrueHeading'] < 360 else round(p['Cog']), int(time.time())
-        else:
-            p = m['Message']['ShipStaticData']; s[2], s[7], s[9] = p.get('Type', 0), (p.get('Destination') or '').strip(), p.get('ImoNumber', 0); s[1] = (p.get('Name') or s[1]).strip()
-    w.close(); return {'l': [s for s in S.values() if s[3] is not None][:12000], 'src': 'AISStream.io'}
 def cams():
     L = []; bad = []
     def add(n, f):
@@ -150,7 +133,7 @@ def cables():
 def rail(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_railroads.geojson', 240))['features'] if f['geometry'] and f['properties'].get('scalerank', 9) <= 8 for s in lines(f['geometry'], .03)], 'src': 'Natural Earth (public domain)'}
 def roads(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_roads.geojson', 240))['features'] if f['geometry'] and f['properties'].get('scalerank', 9) <= 5 and f['properties'].get('type') != 'Ferry Route' for s in lines(f['geometry'], .03)], 'src': 'Natural Earth (public domain)'}
 if WHAT == 'live':
-    do('planes', planes, 300); do('fires', fires, 50); do('metar', metar, 1000); do('ships', ships, 20)
+    do('planes', planes, 300); do('fires', fires, 50); do('metar', metar, 1000)
     if G: put('ground', {'at': int(time.time()), 'src': 'adsb.lol (ODbL)', 'l': sorted(G.values())[:9000]}); print('ground', len(G))
 else:
     for n, f, k in (('cams', cams, 500), ('airports', airports, 900), ('ports', ports, 500), ('power', power, 500), ('cables', cables, 200), ('rail', rail, 500), ('roads', roads, 500)): do(n, f, k)
