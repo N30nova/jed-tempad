@@ -8,12 +8,12 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 83 (1 January 2027)
+Current version: 85 (1 January 2027)
 
 ## What it does
 
 - **At a glance:** clock, weather for any place you pin, rain alerts, haze and news
-- **Travel:** bus times, MRT trip planner with a get-off alarm, live traffic, road cameras, planes and satellites, and a finder for toilets and shelters
+- **Travel:** bus times, MRT trip planner with a get-off alarm, live traffic, road cameras, a detailed live map of planes and airports, satellites, and a finder for toilets and shelters
 - **Daily:** tasks with reminders and pictures, a timer with a sand clock, bubble tea and other pictures, calendar, notes, birthdays, sleep tracker
 - **Wardrobe:** photos of your clothes, outfits that suit the weather, a week planner and laundry
 - **News:** headlines you can listen to, disasters in a tab of their own, markets, events, courses, deals, robotics and anime
@@ -42,6 +42,18 @@ Current version: 83 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 85
+
+- **Sky, planes:** a new live map. Planes in the air and on the ground, airport vehicles, control towers with their height, and plans of about 125 big airports (runways, taxiways, terminals, stands, gates). A card for every plane: route with progress, what it is doing, height, vertical speed, speeds, wind, temperature, squawk code, owner, and a drawing or photo. A card for every airport with who just took off, who is coming in, and what stands on the ground. Search by flight, registration, type or airport
+- What it cannot show: only planes and vehicles that send their place and are heard by a volunteer's receiver appear. The Android app asks every few seconds; a website may not, so it shows a shared copy renewed about every 20 minutes
+- **Drawings and photos** of satellites, planes and asteroids (beside a person, a bus, an HDB block or the Singapore Flyer, to scale). Photos: NASA (public domain) and airport-data.com. They can be switched off
+- **Earth** answers faster: buttons react first, thousands of marks are drawn in small parts, and flights are shorter
+- The alert line no longer slides behind the menu on pages with tabs
+
+## New in version 84
+
+- **Earth:** a new look with icons, search on the globe, layers in groups, and clearer cards
 
 ## New in version 83
 
@@ -150,7 +162,7 @@ Version 70 added real photos to the survival guides and the Star observatory the
 
 Some functions, such as the card reader, the infrared remote and rain alerts while the app is closed, need the Android app.
 
-Country outlines: Natural Earth (public domain).
+Country outlines: Natural Earth (public domain). Airport plans and control towers: © OpenStreetMap contributors (ODbL). Planes: adsb.lol (ODbL). Plane facts and routes: adsbdb.com.
 
 ## Please note
 

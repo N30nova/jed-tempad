@@ -1,7 +1,7 @@
 // Lets the website open without the internet: the newest page is kept after every visit. Live things such as buses still need the internet.
 var KEEP = 'tempad-1', LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/(leaflet@1\.9\.4|satellite\.js@5\.0\.0|world-atlas@2\.0\.2)\//;
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(KEEP).then(function (c) { return c.add(new Request('./', { cache: 'reload' })); }).then(function () { return self.skipWaiting(); })); });
-self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== KEEP && x !== 'jt-kept'; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
+self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== KEEP && x !== 'jt-kept' && x.indexOf('hub-') !== 0; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
   var q = e.request;
   if (q.method !== 'GET') return;

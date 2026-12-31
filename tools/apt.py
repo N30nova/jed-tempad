@@ -7,14 +7,16 @@ UA = {'User-Agent': 'JedTemPad hobby project (github.com/N30nova/jed-tempad)'}
 BIG = '''WSSS WSSL WSAP WMKK WMKJ WMKP WMSA WBGG WBKK WIII WADD WIDD WIMM WARR VTBS VTBD VTSP VVTS VVNB RPLL RPVM VDPP VYYY VLVT VHHH VMMC ZGGG ZGSZ ZBAA ZBAD ZSPD ZSSS ZUUU RCTP RCSS RKSI RKSS RKPC RJTT RJAA RJBB RJOO ROAH RJCC VIDP VABB VOBL VOMM VCBI VGHS VRMM OPKC OMDB OMAA OTHH OEJN OERK LTFM LLBG HECA FACT FAOR HKJK HAAB EGLL EGKK EGSS EGCC EIDW EHAM EBBR LFPG LFPO EDDF EDDM EDDB LSZH LOWW LEMD LEBL LPPT LIRF LIMC LGAV EKCH ENGM ESSA EFHK EPWA UUEE KATL KJFK KEWR KLGA KBOS KIAD KDFW KORD KDEN KLAX KSFO KSEA KLAS KMIA KMCO KPHX KIAH CYYZ CYVR MMMX SBGR SAEZ SCEL YSSY YMML YBBN YPPH YPDN NZAA NZCH PHNL PGUM'''.split()
 def get(u, d=None, t=120):
     with urllib.request.urlopen(urllib.request.Request(u, data=d, headers=UA), timeout=t) as r: return r.read(60_000_000)
-def osm(q, n=8):
-    H = ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter')
+H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+def osm(q, n=6):
+    # The server that answered last is asked first, so that a sleeping one costs time only once
     for i in range(n):
+        h = H[0]
         try:
-            j = json.loads(get(H[i % 4], urllib.parse.urlencode({'data': q}).encode()))
+            j = json.loads(get(h, urllib.parse.urlencode({'data': q}).encode(), 70))
             if j.get('remark') and not j['elements']: raise RuntimeError(j['remark'][:80])
             return j['elements']
-        except Exception as e: print('  ', H[i % 4][8:30], repr(e)[:80], flush=True); time.sleep(6 + 5 * i)
+        except Exception as e: print('  ', h[8:30], repr(e)[:80], flush=True); H.append(H.pop(0)); time.sleep(3 + 2 * i)
     raise RuntimeError('no map server')
 def keep(n):
     try: return json.load(open(os.path.join(OLD, n)))
