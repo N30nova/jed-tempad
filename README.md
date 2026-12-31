@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 77 (31 December 2026)
+Current version: 78 (31 December 2026)
 
 ## What it does
 
@@ -40,6 +40,12 @@ Current version: 77 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 78
+
+- **MRT line map:** a clear diagram drawn for this app, with straight lines, 45 degree bends and a roomy city centre. "Real map" shows the true places
+- **Bus stop map:** all stops around you. Tap one to see its buses
+- **Bus route map:** tap a bus number to see its whole way, its stops and where the next buses are. Tap a stop to see its buses or to be told when to get off. Routes and stops: [BusRouter SG](https://github.com/cheeaun/sgbusdata), from LTA DataMall
 
 ## New in version 77
 
