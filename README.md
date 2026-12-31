@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 82 (31 December 2026)
+Current version: 83 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,11 @@ Current version: 82 (31 December 2026)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 83
+
+- **Earth:** a tap now names the right country. Detailed borders replace the rough outline, Singapore has its own exact line, small countries can be chosen from far away, and taps land where the finger is on every screen size. The card shows the place, capital, people, coordinates and height, and the border is drawn. Borders: Natural Earth (public domain); Singapore © OpenStreetMap contributors
+- **Buses:** the map shows live buses that move, with a card for each, and layers for road speed, accidents, road works, cameras and MRT stations. The route map shows every live bus of that service
 
 ## New in version 82
 
