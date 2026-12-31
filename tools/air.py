@@ -107,7 +107,10 @@ def tables(src, page=''):
             if n < 0:
                 act, est = said(nt), True
                 if act is None and not re.search(r'current|active|inventory|in service|present', cap + ' ' + page + ' ' + ' '.join(hd[1]), re.I) and not gone: continue
-            if not od:
+            if n >= 0 and row[n] is not None and row[n][2]:
+                # One number for several rows: it counts once, in the first of them
+                act, od, nt = None, 0, 'Included in the number above. ' + nt
+            elif not od:
                 m = re.search(r'(\d+)(?: more| additional| further)?(?: [A-Z][\w-]+){0,2} (?:are |were |is )?(?:on order|ordered)\b', nt); od = int(m.group(1)) if m and int(m.group(1)) < 900 and re.search('on order', m.group()) else 0
             if re.match(r'(all )?on order\b', nt, re.I) and act: od, act = od or act, 0
             if re.search(r'develop|future|planned|prototype|proposed', sec or head[1], re.I): od, act, nt = od or act or 0, 0, 'In development or planned. ' + nt
@@ -205,6 +208,9 @@ def article(title, t):
     r['md'] = paras(body, r'\bupgrad|moderni[sz]|mid-?life|service life extension|retrofit', 3); r['dv'] = paras(SECT(body, 'development|design and development|history'), r'.', 3)
     al = (short + ' ' + ty + ' ' + clean(lead, 1600)).lower()
     m = re.search(r'\[\[Category:\s*(first|second|third|fourth|fifth|sixth|4\.5)[- ]gen', t, re.I) or re.search(r'(first|second|third|fourth|fifth|sixth|4\.5|4\+|4\+\+)[- ]generation (?:[a-z-]+ ){0,3}(?:fighter|jet|combat|aircraft)', al)
+    if not m:
+        k = collections.Counter(q.lower() for q in re.findall(r'(first|second|third|fourth|fifth|sixth)[- ]generation (?:[a-z-]+ ){0,3}(?:fighter|jet|combat|aircraft)', body, re.I)).most_common(2)
+        if k and k[0][1] >= 3 and (len(k) < 2 or k[0][1] >= 2 * k[1][1]): m = re.match(r'(\w+)', k[0][0])
     if not any(z in ('fighter', 'multi', 'intercept') for z in c[:3]): m = None
     r['ge'] = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, '4.5': 4.5, '4+': 4.5, '4++': 4.5}[m.group(1).lower()] if m else None
     r['f'] = [k for k, z in (('stealth', r'stealth|low[- ]observable'), ('carrier', r'carrier-based|carrier-capable|aircraft carrier|carrier variant'), ('sar', r'search and rescue|search-and-rescue|\bsar\b'), ('fire', r'firefight|water bomber|aerial fire'), ('mil', r'military|air force|navy|fighter|bomber|attack|combat|army')) if (k == 'carrier' and len(re.findall(r'aircraft carrier|carrier-based|carrier landing|carrier variant|carrier operations|naval variant', body.lower())) >= 9 and c and c[0] in ('fighter', 'multi', 'attack', 'aew', 'ew', 'trainer', 'uav', 'mpa', 'cargo')) or re.search(z, al + (' ' + ' '.join(q[k] for k in ('hp',) if q[k])).lower())]
