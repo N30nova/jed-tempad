@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 90 (1 January 2027)
+Current version: 91 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,17 @@ Current version: 90 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 91
+
+- **Morse Code Translator** (Tools): text to Morse and back, with sound, speed and tone, moving signals, a chart and practice. Works offline.
+- **Website dashboard** (Tools): two or four websites at once, with sizes you can drag, full size, swapping, and up to 20 saved dashboards. In the Android app each panel is a real browser. On the website many sites refuse to be shown inside another one.
+- **Power keys** (Screenshots): opens the power menu or locks the phone, for a worn power button. It uses Android's accessibility service, which you switch on yourself and which cannot read your screen. Locking needs Android 9. No app can switch a phone off by itself.
+- **Aircraft search**: a registration or ICAO number is looked up in adsbdb.com, with a photo of exactly that plane from planespotters.net and its photographer.
+- **Satellites**: country, maker, launch date, status, numbers, place and direction. A new layer shows space junk.
+- **Abandoned places** on the Earth: 89 places read up one by one, with who may visit and how, and about 3,300 ghost towns of Wikidata marked "access not known". The descriptions are in English.
+- **Schools and universities** on the Earth: Wikidata, the list of Singapore's Ministry of Education, and OpenStreetMap when you zoom in.
+- **Airport vehicles**: their kind, read from their own call signs. The free networks hear none at Changi at the moment; the page says so and shows nothing invented.
 
 ## New in version 90
 
