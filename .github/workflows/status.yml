@@ -1,0 +1,37 @@
+name: Service status
+on:
+  schedule:
+    - cron: '1,11,21,31,41,51 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/status.py', '.github/workflows/status.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: status
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      # GitHub skips many timers, so one run looks six times, 6 minutes apart
+      - name: Look and save
+        run: |
+          mkdir -p old; git fetch -q --depth=1 origin status && git show FETCH_HEAD:status.json > old/status.json || rm -f old/status.json
+          git fetch -q --depth=1 origin atlas && git show FETCH_HEAD:airports.json > airports.json || true
+          for n in 1 2 3 4 5 6; do
+            rm -rf out; timeout 200 python3 tools/status.py out old airports.json || true
+            if [ -s out/status.json ]; then cp out/status.json old/status.json
+              (cd out && git init -q -b status && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm status && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status) || true
+            fi
+            [ $n = 6 ] || sleep 340
+          done
+      - name: Stay switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/status.yml/enable"
+          bash tools/wake.sh
