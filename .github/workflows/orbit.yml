@@ -20,7 +20,7 @@ jobs:
       - name: Fetch the last copies
         run: |
           mkdir -p old
-          git fetch --depth=1 origin orbit && for f in sats launch why; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
+          git fetch --depth=1 origin orbit && for f in sats launch why junk; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
       - name: Collect
         run: python3 tools/orbit.py out old
       - name: Save

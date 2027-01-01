@@ -1,0 +1,93 @@
+# Abandoned places that were read up one by one (Wikipedia, January 2027). title|o open, t ticket or tour, p permission, c closed|first purpose|since|left|condition|how to visit
+Pripyat|c|Town for the workers of the Chernobyl power station|1970|1986|Decaying, with some radiation|Tours ran for years, but they have been stopped since the war began in 2022. Do not go.
+Hashima Island|t|Coal mine and the homes of its miners|1887|1974|Crumbling concrete blocks|Only by boat tour from Nagasaki, on a fixed path. More than 95% of the island is off limits.
+Kolmanskop|p|Diamond mining town|1908|1956|Houses half filled with sand|You need a permit, because it lies inside a restricted diamond area. It is sold in Lüderitz.
+Bodie, California|t|Gold mining town|1859|1942|Kept as it was left|A state park with an entrance fee. Snow can close the road in winter.
+Craco|t|Hill town from the Middle Ages|1060|1980|Ruins on a sliding hill|Only with a guided tour and a helmet.
+Oradour-sur-Glane|o|Village|1264|1944|Ruins kept as a memorial|Open through the memory centre. Be quiet and respectful: 643 people were killed here.
+Pyramiden|o|Soviet coal mining town|1910|1998|Well kept by the cold, buildings locked|By boat or snowmobile from Longyearbyen. Go with a guide, because of polar bears.
+Kayaköy|t|Greek village|1700s|1923|Stone houses without roofs|Kept as a museum village near Fethiye.
+Teufelsberg|t|Listening station of the Cold War|1963|1992|Ruined domes covered in street art|The owner lets visitors in for a fee.
+Eastern State Penitentiary|t|Prison|1829|1971|Kept as a ruin|Museum with audio and guided tours.
+Alcatraz Federal Penitentiary|t|Prison on an island|1934|1963|Preserved|By ferry from San Francisco. Book early.
+Houtouwan|t|Fishing village|1950s|1990s|Overgrown by green plants|Visitors pay for the viewing point or the path. The houses themselves are unsafe.
+Ross Island, South Andaman district|t|British head office of the Andaman Islands|1858|1942|Ruins held by tree roots|By boat from Port Blair. The island is now called Netaji Subhas Chandra Bose Island.
+Port Arthur, Tasmania|t|Prison colony|1830|1877|Preserved ruins|Museum site with a day ticket.
+Grytviken|p|Whaling station|1904|1966|Rusting, partly cleaned up|Visits to South Georgia need a permit from its government. Cruise ships arrange it.
+Humberstone and Santa Laura Saltpeter Works|t|Saltpetre works and town|1872|1960|Weathered, being restored|Museum and World Heritage Site near Iquique.
+Rhyolite, Nevada|o|Gold mining town|1904|1916|A few ruins|Open public land near Death Valley. Do not climb on the walls.
+Bannack, Montana|t|Gold mining town|1862|1950s|Well preserved, about 60 buildings|A state park. Most buildings may be entered.
+Saint Elmo, Colorado|o|Mining town|1880|1920s|Well preserved|The street is open, the houses are private.
+Garnet, Montana|o|Gold mining town|1895|1940s|Well preserved|Open to visitors. In winter only by ski or snowmobile.
+Calico, California|t|Silver mining town|1881|1907|Restored|A county park with a ticket and a mine tour.
+Kennecott, Alaska|o|Copper mine and mill|1903|1938|Being stabilised|Part of a national park. Inside the mill only with a guide.
+Belchite|t|Town destroyed in the Spanish Civil War|1100s|1964|Ruins|Only with a guided tour that the town office sells.
+Spinalonga|t|Fortress, later a colony for people with leprosy|1579|1957|Ruins, partly restored|By boat from Plaka or Elounda, with a ticket.
+Tyneham|o|Village taken over by the army|1086|1943|Roofless houses, church and school kept|Open only when the army range is open, mostly at weekends and in August. Check the dates first.
+Imber|p|Village taken over by the army|1086|1943|Church kept, houses in ruins|Closed except for a few days a year that the army announces.
+Poveglia|c|Quarantine station, later a hospital|1776|1968|Collapsing|Closed to the public.
+Varosha, Famagusta|o|Beach resort|1970|1974|Collapsing hotels|Some streets and the beach have been open since 2020. The buildings are closed, and the matter is disputed between both sides of Cyprus.
+Centralia, Pennsylvania|o|Coal mining town|1866|1992|Almost all houses gone|The public roads are open. An underground fire makes the ground hot, weak and full of gas: stay on the road.
+Battersea Power Station|o|Coal power station|1933|1983|Restored|Now shops, homes and a viewing lift.
+Terlingua, Texas|o|Mercury mine|1903|1940s|Ruins among lived-in houses|Open, but many ruins are private.
+Animas Forks, Colorado|o|Mining town|1873|1920s|Stabilised|Open. Reached by a rough mountain road, in summer only.
+Ohio State Reformatory|t|Prison|1896|1990|Partly restored|Museum with guided and self-guided tours.
+Trans-Allegheny Lunatic Asylum|t|Hospital for mental illness|1864|1994|Partly restored|Guided tours in the season.
+Buzludzha Monument|c|Meeting hall of the Communist Party|1981|1989|Roof broken, unsafe|The building is closed. You may look from outside.
+Maunsell Forts|c|Sea forts of World War II|1942|1950s|Rusting in the sea|No landing. Boats pass by in summer.|51.4757,0.9935
+Kuldhara|t|Village|1291|1800s|Ruins|Kept as a monument near Jaisalmer, with a small fee.
+Dhanushkodi|o|Port town destroyed by a cyclone|1800s|1964|Ruins in the sand|Open by day. The sea is dangerous, so do not swim.
+Ōkunoshima|o|Poison gas factory|1929|1945|Ruins, and a museum|Open by ferry. Hundreds of rabbits live here.
+Gwalia, Western Australia|o|Gold mining town|1897|1963|Preserved|Museum and open cottages.
+Wittenoom, Western Australia|c|Asbestos mining town|1947|2022|Demolished|Closed by law. Asbestos dust here can kill: do not go.
+Silverton, New South Wales|o|Silver mining town|1883|1890s|Partly lived in|Open village with museums.
+Walhalla, Victoria|o|Gold mining town|1863|1914|Restored|Open village with a mine tour and an old railway.
+Barkerville|t|Gold rush town|1862|1950s|Restored|Museum town with an entrance fee.
+Sandon, British Columbia|o|Silver mining town|1892|1955|Few buildings left|Open, with a small museum.
+Val-Jalbert|t|Paper mill village|1901|1927|Restored|Historic village with an entrance fee.
+Ani|t|Capital of medieval Armenia|961|1700s|Ruins|World Heritage Site with a ticket. It lies at the border: stay inside the site.
+Bokor Hill Station|o|French holiday resort|1921|1972|Partly restored|Inside a national park.
+Presidio Modelo|t|Round prison|1926|1967|Empty shells|Museum and national monument.
+Fordlândia|o|Rubber town built by Henry Ford|1928|1945|Decaying, people live nearby|Reached by river boat from Santarém. Ask before you enter a building.
+Villa Epecuén|o|Lake resort drowned by a flood|1921|1985|Salt-white ruins|Open to walk through, near Carhué.
+Sewell, Chile|t|Copper mining town on a mountain|1905|1970s|Restored|Only with tour companies from Santiago or Rancagua.
+Real de Catorce|o|Silver mining town|1779|1910s|Partly lived in|Open town, reached through a long tunnel.
+Hỏa Lò Prison|t|Prison|1896|1993|The gate building is kept|Museum in Hanoi.
+Spreepark|p|Amusement park|1969|2001|Being rebuilt|Closed for building work. The city announces tours and the opening.
+Yongma Land|t|Amusement park|1983|2011|Rides left standing|The owner lets visitors in for a small fee.
+Changi Hospital|c|Military hospital, later a public hospital|1935|1997|Fenced off|Closed. Entering is trespassing. You may look from the road.
+Istana Woodneuk|c|Palace of a Johor Sultan|1932|1950s|Roof burnt down, unsafe|Not open to the public. A police sign warns trespassers.
+Keppel Hill Reservoir|o|Small reservoir, later a swimming pool|1905|1940s|In the forest|Not fenced. Keep to the path, wear shoes and do not swim.
+Bukit Brown Cemetery|o|Chinese cemetery|1922|1973|Overgrown, cared for by volunteers|Open by day, with a self-guided trail. Respect the graves.
+Fort Siloso|o|Coastal fort|1874|1956|Restored|Free museum on Sentosa.
+Fort Pasir Panjang|o|Coastal fort|1878|1942|A few remains|Inside Labrador Nature Reserve, free.
+Kellie's Castle|t|Unfinished mansion of a Scottish planter|1915|1926|Never finished, kept safe|Museum near Ipoh with a ticket.
+Lawang Sewu|t|Head office of a railway company|1904|1940s|Restored|Museum in Semarang.
+Gereja Ayam|t|Prayer house in the shape of a bird|1990s|2000|Partly finished|Open with a small fee, near Borobudur.
+HM Prison Belfast|t|Prison|1845|1996|Restored|Tours of Crumlin Road Gaol.
+Kilmainham Gaol|t|Prison|1796|1924|Restored|Museum in Dublin. Book early.
+St Kilda, Scotland|o|Island village|1000s|1930|Stone houses, some with roofs again|By day boat in summer when the sea allows it.
+Tintern Abbey|t|Abbey|1131|1536|Roofless ruin|Kept by Cadw, with a ticket.
+New Slains Castle|o|Castle|1597|1925|Unsafe ruin at a cliff|A path leads there. Keep away from the edge and the walls.
+Landschaftspark Duisburg-Nord|o|Iron works|1901|1985|Turned into a park|Free and always open.
+Völklingen Ironworks|t|Iron works|1873|1986|Preserved|World Heritage Site with a ticket.
+Prora|o|Huge Nazi holiday resort|1936|1939|Partly turned into homes|The beach and a museum are open.
+Canfranc International railway station|o|Border railway station|1928|1970|Now a hotel|The outside and the hall can be visited.
+Consonno|o|Holiday town of a rich count|1962|1976|Decaying|On some days only. The buildings are unsafe.
+Balestrino|c|Village|1100s|1953|Unsafe|The old part is fenced off. You may look from outside.
+Pentedattilo|o|Village under a rock|640 BC|1960s|Partly restored|Open, with small craft shops.
+Skrunda-1|c|Soviet radar town|1963|1998|Mostly demolished|Used by the army of Latvia. Closed.
+Goli Otok|o|Prison island|1949|1989|Crumbling|By boat in summer. The buildings are unsafe.
+North Brother Island, East River|c|Hospital for infectious diseases|1885|1963|Overgrown|Bird reserve. Off limits to the public.
+Sloss Furnaces|o|Iron works|1882|1971|Preserved|Free museum in Birmingham, Alabama.
+Michigan Central Station|o|Railway station|1913|1988|Restored|Open again since June 2024.
+Aldwych tube station|t|Underground station|1907|1994|Kept as it was|Only with the Hidden London tours of the London Transport Museum.
+Down Street tube station|t|Underground station, then a war bunker|1907|1932|Kept as it was|Only with the Hidden London tours.
+City Hall station (IRT Lexington Avenue Line)|t|Underground station|1904|1945|Beautifully kept|Tours for members of the New York Transit Museum.
+Chemin de fer de Petite Ceinture|o|Ring railway of Paris|1852|1934|Partly a walking path|Only the marked parts are open. Tunnels and tracks are forbidden.
+Fort Jefferson (Florida)|t|Sea fort|1846|1906|Preserved|In Dry Tortugas National Park, by ferry or seaplane.
+Port Lockroy|p|British base in Antarctica|1944|1962|Museum|Only with a ship that has an Antarctic permit.
+Whalers Bay (South Shetland Islands)|p|Whaling station|1906|1931|Rusting tanks|Only with a ship that has an Antarctic permit.
+Bhangarh Fort|t|Fort and town|1573|1783|Ruins|Open from sunrise to sunset. It is forbidden to stay after dark.
+Remains of the 13 Levels|c|Copper smelter|1933|1987|Unsafe|Closed, but lit up at night and easy to see from the road.
+Kupari|o|Hotels of the Yugoslav army|1960s|1991|Ruined hotels, being cleared|The beach is open. Keep out of the buildings.|42.6206,18.1903
