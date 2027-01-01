@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 96 (1 January 2027)
+Current version: 97 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,15 @@ Current version: 96 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 97
+
+- **Service status:** 41 websites, online services and games in one list, such as Google, WhatsApp, Discord, Steam, PlayStation, Xbox, Nintendo, Roblox, VALORANT and Fortnite.
+- Official status pages come first. A computer of GitHub also opens each website: address lookup, certificate, answer and time. A button looks from your own device.
+- Per service: parts with trouble, places, last trouble, planned work, share of answered looks and the official report.
+- **Favourites:** the Android app looks every half hour and tells when one has trouble, works again or has planned work soon.
+- **Trouble with services on the 3D Earth**, only at places that an official page names itself.
+- New job `status.yml` writes the branch `status`, without a key.
 
 ## New in version 96
 
