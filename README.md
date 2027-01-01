@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 95 (1 January 2027)
+Current version: 96 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,14 @@ Current version: 95 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 96
+
+- **Cybersecurity centre** in News: latest headlines, weak points (CVE), reported attacks, people to follow and a directory of 40 tools.
+- Every entry has its source, time, link, and a label: official, security company, press, or early and not verified.
+- The CVSS score and the app's own priority are shown apart. Exploited weak points come from the list of CISA, chances from FIRST EPSS, scores from NIST NVD.
+- **Reported cyberattacks on the 3D Earth:** coloured lines from the reported origin to the target, with a legend, details and a threat dashboard with filters. They come from news reports and MITRE ATT&CK, never from IP addresses. Research data of 2022 to 2024 comes from EuRepoC (CC BY-NC 4.0).
+- New job `cyber.yml` collects it on GitHub, without a key, into the branch `cyber`. Of Ransomware.live only counts are kept, as its rules ask.
 
 ## New in version 95
 
