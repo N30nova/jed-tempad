@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 97 (1 January 2027)
+Current version: 98 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,12 @@ Current version: 97 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 98
+
+- **PC remote for Chromebooks:** the phone becomes an ordinary Bluetooth keyboard and mouse. Nothing is installed on the Chromebook, and it also works for a Mac, a TV or a tablet. Needs the Android app on Android 9 or newer.
+- Touchpad, air mouse, typing, slides, media and game buttons work, plus a page with the keys of a Chromebook.
+- **Remote camera on a Chromebook:** it can be the camera or the remote, in the browser. With more than one camera you choose which. Space takes a photo, R starts or stops a film.
 
 ## New in version 97
 
