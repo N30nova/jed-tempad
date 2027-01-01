@@ -1,4 +1,4 @@
-"""Collects Singapore headlines for Jed TemPad: The Straits Times, Mothership and Stomp, which a web page cannot read directly,
+"""Collects Singapore headlines for Jed TemPad: The Straits Times, Mothership, Stomp and The Independent, which a web page cannot read directly,
 and a second copy of CNA and Business Times. Only the headline, the short summary that the site itself gives,
 the picture address and the link. Never the article. A source that fails keeps its last good part."""
 import json, os, re, sys, time, html, urllib.request
@@ -26,32 +26,29 @@ def rss(u, s, n):
         x = {'s': s, 't': clean(i.findtext('title'), 220), 'p': clean(i.findtext('description'), 500), 'u': web(i.findtext('link')), 'i': web(im), 'd': when(i.findtext('pubDate') or '')}
         if x['t'] and x['u'] and x['d']: o.append(x)
     return sorted(o, key=lambda x: -x['d'])[:n]
-def stomp():
-    o = []
-    for m in re.findall(r'<url>(.*?)</url>', get('https://www.stomp.sg/googlenews.xml'), re.S):
-        g = lambda k: (re.search(r'<%s>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</%s>' % (k, k), m, re.S) or [0, ''])[1]
-        x = {'s': 'stomp', 't': clean(g('news:title'), 220), 'p': clean(g('image:caption'), 400), 'u': web(g('loc')), 'i': web(g('image:loc')), 'd': when(g('news:publication_date'))}
-        if x['t'] and x['d'] and '/singapore-seen/' in x['u']: o.append(x)
-    return sorted(o, key=lambda x: -x['d'])[:10]
+def stomp(): return [x for x in rss('https://www.stomp.sg/rss.xml', 'stomp', 100) if re.search(r'/(singapore-seen|community-voices|in-a-nutshell)/', x['u'])][:30]
 def mothership():
-    # Its list has only addresses, so each new story is opened once for its headline and then remembered
-    N = {x['u']: x for x in OLD if x['s'] == 'ms'}; seen = 0
-    for m in re.findall(r'<url>(.*?)</url>', get('https://mothership.sg/feed/'), re.S):
-        u = re.search(r'<loc>\s*(https://mothership\.sg/20\d\d/\d\d/[a-z0-9-]+)/?\s*</loc>', m); d = re.search(r'<lastmod>([^<]+)', m); im = re.search(r'<image:loc>([^<]+)', m)
-        if not u or not d: continue
-        seen += 1; u = u[1] + '/'
-        if u in N: continue
-        time.sleep(1)
-        try: s = get(u, 400_000)
-        except Exception as e: print('mothership page', repr(e)[:60]); continue
-        def og(k): q = re.search(r'<meta[^>]+(?:property|name)="og:%s"[^>]+content="([^"]*)"' % k, s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="og:%s"' % k, s); return q[1] if q else ''
-        t = re.sub(r'\s*[-|]\s*Mothership(\.SG)?\b.*$', '', clean(og('title'), 220))
-        if t: N[u] = {'s': 'ms', 't': t, 'p': clean(og('description'), 400), 'u': u, 'i': web(im[1] if im else og('image')), 'd': when(d[1]) or T}
-    if not seen: raise RuntimeError('no list')
-    return sorted(N.values(), key=lambda x: -x['d'])[:20]
+    # The front page has every new story with its headline, picture and time. The feed of the site lists only ten and runs a day behind
+    N = {}; fb = {x['u']: x for x in OLD if x['s'] == 'ms'}; new = 0
+    for a in re.findall(r'<article.*?</article>', get('https://mothership.sg/'), re.S):
+        u = re.search(r'href="(https://mothership\.sg/20\d\d/\d\d/[a-z0-9-]+/)"', a); t = re.search(r'<h2.*?<a[^>]*>(.*?)</a>', a, re.S)
+        d = re.search(r'meta-time[^>]*>\s*([A-Z][a-z]+ \d\d?, 20\d\d, \d\d?:\d\d [AP]M)', a); im = re.search(r'<img[^>]+src="([^"]+)"', a)
+        if not (u and t and d): continue
+        at = int(datetime.strptime(d[1] + ' +0800', '%B %d, %Y, %I:%M %p %z').timestamp() * 1000)
+        N[u[1]] = {'s': 'ms', 't': clean(t[1], 220), 'p': fb.get(u[1], {}).get('p', ''), 'u': u[1], 'i': web(im[1] if im else ''), 'd': at}
+    if not N: raise RuntimeError('no list')
+    # The one-line summary stands only on the page of the story. Each is opened once, a few at a time, and then remembered
+    for x in sorted(N.values(), key=lambda x: -x['d']):
+        if x['p'] or x['u'] in fb or new >= 10: continue
+        new += 1; time.sleep(1)
+        try: q = re.search(r'property="og:description" content="([^"]*)"', get(x['u'], 200_000)); x['p'] = clean(q[1], 400) if q else ''
+        except Exception as e: print('mothership page', repr(e)[:60])
+    for u, x in fb.items(): N.setdefault(u, x)
+    return sorted(N.values(), key=lambda x: -x['d'])[:45]
 L = []
-for k, f in (('st', lambda: rss('https://www.straitstimes.com/news/singapore/rss.xml', 'st', 16)), ('cna', lambda: rss('https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416', 'cna', 12)),
-             ('bt', lambda: rss('https://www.businesstimes.com.sg/rss/singapore', 'bt', 12)), ('stomp', stomp), ('ms', mothership)):
+for k, f in (('st', lambda: rss('https://www.straitstimes.com/news/singapore/rss.xml', 'st', 40)), ('cna', lambda: rss('https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416', 'cna', 30)),
+             ('bt', lambda: rss('https://www.businesstimes.com.sg/rss/singapore', 'bt', 25)), ('stomp', stomp), ('ms', mothership),
+             ('ind', lambda: rss('https://theindependent.sg/feed/', 'ind', 20))):
     try: l = f(); print(k, len(l))
     except Exception as e: l = []; print(k, 'kept', repr(e)[:100])
     L += l or [x for x in OLD if x['s'] == k]

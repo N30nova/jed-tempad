@@ -1,0 +1,36 @@
+name: Singapore headlines
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/sgnews.py', '.github/workflows/sg.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: sg
+jobs:
+  sg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      # GitHub skips many timers, so one run looks three times, 12 minutes apart
+      - name: Collect and save
+        run: |
+          mkdir -p old; git fetch -q --depth=1 origin sg && git show FETCH_HEAD:sg.json > old/sg.json || rm -f old/sg.json
+          for n in 1 2 3; do
+            rm -rf out; timeout 240 python3 tools/sgnews.py out || true
+            if [ -s out/sg.json ]; then cp out/sg.json old/sg.json
+              (cd out && git init -q -b sg && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm headlines && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sg) || true
+            fi
+            [ $n = 3 ] || sleep 700
+          done
+      - name: Stay switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/sg.yml/enable"
+          bash tools/wake.sh
