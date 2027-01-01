@@ -1,0 +1,38 @@
+name: Cybersecurity centre
+on:
+  schedule:
+    - cron: '9,24,39,54 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/cyber.py', '.github/workflows/cyber.yml']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: cyber
+jobs:
+  cyber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      # GitHub skips many timers, so one run looks twice, 12 minutes apart
+      - name: Collect and save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old; git fetch -q --depth=1 origin cyber && git show FETCH_HEAD:cyber.json > old/cyber.json || rm -f old/cyber.json
+          for n in 1 2; do
+            rm -rf out; timeout 1100 python3 tools/cyber.py out old || true
+            if [ -s out/cyber.json ]; then cp out/cyber.json old/cyber.json
+              (cd out && git init -q -b cyber && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm cyber && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cyber) || true
+            fi
+            [ $n = 2 ] || sleep 700
+          done
+      - name: Stay switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS -o /dev/null -w '%{http_code}\n' -X PUT -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/cyber.yml/enable"
+          bash tools/wake.sh
