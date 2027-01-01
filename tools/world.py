@@ -55,6 +55,46 @@ def planes():
         if p[9]: h.setdefault(p[0], []).append([p[10], p[4], p[5], p[6]])
     h = {k: v for k, v in h.items() if v}
     return {'l': sorted(P.values(), key=lambda p: -p[9])[:9000], 'h': dict(sorted(h.items(), key=lambda x: -x[1][-1][0])[:2500]), 'miss': bad, 'src': 'adsb.lol (ODbL)'}
+def km(a, b, c, d):
+    k = math.pi / 180; x = math.sin((c - a) * k / 2) ** 2 + math.cos(a * k) * math.cos(c * k) * math.sin((d - b) * k / 2) ** 2; return 12742 * math.asin(min(1, math.sqrt(x)))
+def tracks(P):
+    """Where every plane was at the last looks: only real reports, at most 9 in 3 hours."""
+    h = (old('tracks') or {}).get('l') or {}; o = {}
+    for p in P:
+        if p[6] is None and p[7] is None: continue
+        v = [q for q in h.get(p[0], []) if p[10] - 10800 < q[0] < p[10] - 60]
+        # A gap of more than 50 minutes, or a speed that no plane has, starts a new line
+        if v and (p[10] - v[-1][0] > 3000 or km(v[-1][1], v[-1][2], p[4], p[5]) > (p[10] - v[-1][0]) / 3600 * 1400 + 15): v = []
+        o[p[0]] = (v + [[p[10], p[4], p[5], p[6]]])[-9:]
+    return {'l': o, 'src': 'adsb.lol (ODbL)'}
+VRS = 'https://vrs-standing-data.adsb.lol/'
+def keep(f):
+    """The lists of routes and airports change slowly, so they are fetched once a day (kept by the cache of GitHub)."""
+    os.makedirs('.vrs', exist_ok=True); q = '.vrs/' + f
+    if not os.path.exists(q): b = get(VRS + f + '.gz', 120); open(q, 'wb').write(b)
+    return csv.DictReader(io.StringIO(open(q, encoding='utf-8-sig').read()))
+def routes(P):
+    """Which airports a flight number joins. A route that does not fit the place of the plane is left out."""
+    want = {p[1]: p for p in P if re.match(r'^[A-Z]{3}\d', p[1] or '')}
+    A = {a['Code']: [a['IATA'] or a['Code'], a['Location'] or a['Name'], a['Name'], a['CountryISO2'], R(a['Latitude'], 3), R(a['Longitude'], 3)] for a in keep('airports.csv') if a['Latitude']}
+    use, ix, out = [], {}, {}
+    def n(c):
+        if c not in ix: ix[c] = len(use); use.append(A[c])
+        return ix[c]
+    for q in keep('routes.csv'):
+        p = want.get(q['Callsign'])
+        if not p: continue
+        c = [x for x in q['AirportCodes'].split('-') if x in A]; best = None
+        for a, b in zip(c, c[1:]):
+            if a == b: continue
+            o, d = A[a], A[b]; x, y = km(o[4], o[5], p[4], p[5]), km(p[4], p[5], d[4], d[5]); L = km(o[4], o[5], d[4], d[5])
+            if x + y > L * 1.22 + 160: continue
+            if p[8] is not None and y > 120 and x > 120:
+                k = math.pi / 180; z = math.atan2(math.sin((d[5] - p[5]) * k) * math.cos(d[4] * k), math.cos(p[4] * k) * math.sin(d[4] * k) - math.sin(p[4] * k) * math.cos(d[4] * k) * math.cos((d[5] - p[5]) * k)) / k
+                if abs((z - p[8] + 540) % 360 - 180) > 100: continue
+            if best is None or x + y - L < best[0]: best = (x + y - L, a, b)
+        if best: out[q['Callsign']] = [n(best[1]), n(best[2])]
+    return {'a': use, 'l': out, 'src': 'VRS standing data by adsb.lol'}
 def fires():
     g = {}
     for r in csv.DictReader(io.StringIO(get('https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv').decode())):
@@ -133,7 +173,10 @@ def cables():
 def rail(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_railroads.geojson', 240))['features'] if f['geometry'] and f['properties'].get('scalerank', 9) <= 8 for s in lines(f['geometry'], .03)], 'src': 'Natural Earth (public domain)'}
 def roads(): return {'l': [s for f in json.loads(get(NE + 'ne_10m_roads.geojson', 240))['features'] if f['geometry'] and f['properties'].get('scalerank', 9) <= 5 and f['properties'].get('type') != 'Ferry Route' for s in lines(f['geometry'], .03)], 'src': 'Natural Earth (public domain)'}
 if WHAT == 'live':
-    do('planes', planes, 300); do('fires', fires, 50); do('metar', metar, 1000)
+    do('planes', planes, 300)
+    try: PL = json.load(open(OUT + '/planes.json'))['l']
+    except Exception: PL = []
+    do('tracks', lambda: tracks(PL), 300); do('routes', lambda: routes(PL), 100); do('fires', fires, 50); do('metar', metar, 1000)
     if G: put('ground', {'at': int(time.time()), 'src': 'adsb.lol (ODbL)', 'l': sorted(G.values())[:9000]}); print('ground', len(G))
 else:
     for n, f, k in (('cams', cams, 500), ('airports', airports, 900), ('ports', ports, 500), ('power', power, 500), ('cables', cables, 200), ('rail', rail, 500), ('roads', roads, 500)): do(n, f, k)

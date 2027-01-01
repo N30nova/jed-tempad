@@ -20,8 +20,15 @@ jobs:
       - name: Fetch the last copies
         run: |
           mkdir -p old atlas
-          git fetch --depth=1 origin world && for f in planes fires metar; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
+          git fetch --depth=1 origin world && for f in planes fires metar tracks routes; do git show FETCH_HEAD:$f.json > old/$f.json || rm -f old/$f.json; done || true
           git fetch --depth=1 origin atlas && for f in cams airports ports power cables rail roads; do git show FETCH_HEAD:$f.json > atlas/$f.json || rm -f atlas/$f.json; done || true
+      - name: The day for the slow lists
+        id: day
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .vrs
+          key: vrs-${{ steps.day.outputs.d }}
       - name: Collect
         run: |
           python3 tools/world.py out old live
@@ -30,11 +37,15 @@ jobs:
           put() { ls -l $1; (cd $1 && git init -q -b $2 && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm "$2" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $2); }
           [ -f out/planes.json ] && put out world
       - name: Look at the sky once more
-        # GitHub can leave hours between two runs. A second look after ten minutes keeps the planes of the website fresh for longer
+        # GitHub can leave hours between two runs. Two more looks, 8 minutes apart, keep the planes of the website fresh for longer and give their flown paths more points
         run: |
-          sleep 600
-          rm -rf old2 && cp -r out old2 && rm -rf old2/.git
-          python3 tools/world.py out3 old2 live && [ -f out3/planes.json ] && cd out3 && git init -q -b world && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm world && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world
+          for n in 1 2; do
+            sleep 480
+            rm -rf old2 out3 && cp -r out old2 && rm -rf old2/.git
+            python3 tools/world.py out3 old2 live && [ -f out3/planes.json ] || continue
+            (cd out3 && git init -q -b world && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add . && git commit -qm world && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" world) || true
+            rm -rf out && mv out3 out
+          done
       - name: Slow lists
         run: |
           # The slow lists once a day
