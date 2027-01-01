@@ -157,7 +157,10 @@ S=[('google','Google','w','https://www.google.com/','https://www.google.com/apps
 ('steam','Steam','g','https://store.steampowered.com/','',None),('psn','PlayStation Network','g','https://www.playstation.com/','https://status.playstation.com/',psn),('xbox','Xbox','g','https://www.xbox.com/','https://support.xbox.com/en-US/xbox-live-status',xbox),('nintendo','Nintendo Switch Online','g','https://www.nintendo.com/','https://www.nintendo.co.jp/netinfo/en_US/index.html',nin),('epic','Epic Games Store','g','https://store.epicgames.com/','https://status.epicgames.com/',lambda:page('https://status.epicgames.com','Epic Games Store|Epic Online Services|Account')),('fortnite','Fortnite','g','https://www.fortnite.com/','https://status.epicgames.com/',lambda:page('https://status.epicgames.com','Fortnite')),('rocket','Rocket League','g','https://www.rocketleague.com/','https://status.epicgames.com/',lambda:page('https://status.epicgames.com','Rocket League')),
 ('valorant','VALORANT','g','https://playvalorant.com/','https://status.riotgames.com/valorant',lambda:riot('valorant',[('ap','Asia Pacific'),('na','North America'),('eu','Europe'),('kr','Korea'),('br','Brazil'),('latam','Latin America')],'https://status.riotgames.com/valorant')),('lol','League of Legends','g','https://www.leagueoflegends.com/','https://status.riotgames.com/lol',lambda:riot('lol',[('sg2','Singapore'),('na1','North America'),('euw1','Europe West'),('eun1','Europe East'),('jp1','Japan'),('br1','Brazil')],'https://status.riotgames.com/lol')),('roblox','Roblox','g','https://www.roblox.com/','https://status.roblox.com/',roblox),('minecraft','Minecraft','g','https://www.minecraft.net/','',None),('pogo','Pokémon GO','g','https://pokemongolive.com/','',None),('cod','Call of Duty','g','https://www.callofduty.com/','https://support.activision.com/onlineservices',None),('ow','Overwatch 2','g','https://overwatch.blizzard.com/','',None),('genshin','Genshin Impact','g','https://genshin.hoyoverse.com/','',None),('faceit','EA (Apex, FC)','g','https://www.ea.com/','',None)]
 S=[s if s[0]!='faceit' else ('ea',)+s[1:] for s in S]
+S.append(('helldivers','Helldivers 2','g','https://www.playstation.com/games/helldivers-2/','',None))
 PL={'steam':730}
+# No official page a program can read: here the game server itself is asked, and Steam for the number of players
+GS={'helldivers':('https://api.live.prod.thehelldiversgame.com/api/WarSeason/current/WarID',553850)}
 # ---- Our own look at the website: address lookup, certificate, answer and time
 def look(u):
     h=urllib.parse.urlparse(u).hostname; r={'t':int(NOW),'e':'','h':0,'ms':0,'x':0}; ip=None
@@ -175,7 +178,7 @@ def look(u):
     except Exception as e: r['e']='time' if 'timed out' in str(e) else r['e'] or 'conn'
     r['ms']=int((time.time()-a)*1000); return r
 def one(s):
-    i,n,k,u,pg,f=s; o=OS.get(i,{}); w=look(u)
+    i,n,k,u,pg,f=s; home=u; u=GS[i][0] if i in GS else u; o=OS.get(i,{}); w=look(u)
     if w['e']: time.sleep(4); w=look(u)
     r=None; er=0
     if f:
@@ -186,11 +189,15 @@ def one(s):
         # Without an official page only this one look remains. No answer here does not mean that it is down everywhere
         c=5 if w['e'] in('dns','time','conn','tls') else 1 if w['e']=='5xx' else 0; b=r; r=res(c)
         if biz: r['p']=b['p']
-    z=dict(r,id=i,name=n,k=k,url=u,pg=pg,off=1 if f and not er and not biz else 0,er=er,biz=int(biz),w=w); d=o.get('d') or {}; q=d.get(DAY,[0,0,0]); ok=0 if w['e'] else 1; q=[q[0]+1,q[1]+ok,q[2]+(1 if r['c'] in(2,3) else 0)]; d[DAY]=q; z['d']={a:b for a,b in sorted(d.items())[-90:]}
+    z=dict(r,id=i,name=n,k=k,url=home,pg=pg,off=1 if f and not er and not biz else 0,er=er,biz=int(biz),w=w); d=o.get('d') or {}; q=d.get(DAY,[0,0,0]); ok=0 if w['e'] else 1; q=[q[0]+1,q[1]+ok,q[2]+(1 if r['c'] in(2,3) else 0)]; d[DAY]=q; z['d']={a:b for a,b in sorted(d.items())[-90:]}
     # The last trouble, kept from run to run
     L=r.get('l') or o.get('l')
     if r['i']: L=r['i'][0]
     z['l']=L; z['sc']=o.get('sc',int(NOW)) if o.get('c')==r['c'] else int(NOW); z['pc']=o.get('c') if o.get('c')!=r['c'] else o.get('pc')
+    if i in GS:
+        z['gs']=1; z['lu']=GS[i][0]
+        try: z['pp']=J(f'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid={GS[i][1]}')['response'].get('player_count')
+        except Exception: pass
     if i in PL:
         try: z['pl']=J(f'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid={PL[i]}')['response'].get('player_count')
         except Exception: pass
