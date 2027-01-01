@@ -28,7 +28,7 @@ def when(s):
 # ---- Countries: code, place of the mark, then the words for the country and its people
 CC={}
 for l in '''US 39 -98 United States|U.S.|USA|American|Americans|Pentagon|White House|Texas|California|Florida|Ohio|Michigan|Illinois|Pennsylvania|Nevada|Minnesota|Massachusetts|Virginia|New York|New Jersey|North Carolina|Arizona|Colorado|Oregon|Washington state|Louisiana|Tennessee|Maryland|Wisconsin|Missouri|Connecticut|Oklahoma|Alabama|Kentucky|Utah
-GB 53 -1.5 United Kingdom|U.K.|UK|Britain|British|England|Scotland|Scottish|Welsh|NHS
+GB 53 -1.5 United Kingdom|U.K.|UK|Britain|British|England|Scotland|Scottish|Welsh|NHS|Downing Street|London
 CA 56 -106 Canada|Canadian|Canadians|Ontario|Quebec
 AU -25 134 Australia|Australian|Australians
 NZ -41.5 173 New Zealand
@@ -160,7 +160,7 @@ def prio(t,d,k,kev,cv):
     if k in('ransom','breach','apt','ddos','attack'): return 3 if k in('ransom','apt') else 2
     return 2 if k in('vuln','malware','scam') else 1 if k=='patch' else 0
 ORG=r'(hospital|health\w*|ministr\w+|government\w*|agenc\w+|compan\w+|firm\w*|bank\w*|telecom\w*|airline\w*|airport\w*|universit\w+|retail\w*|giant|utilit\w+|power|energy|military|defen[cs]e|parliament|cit(y|ies)|school\w*|users|customers|organi[sz]ations?|orgs|entities|businesses|officials|diplomat\w*|embass\w+|telco\w*|manufacturer\w*|maker|carmaker|insurer|railway|port|water|state|county|council|court|police|citizens|taxpayers|journalists|networks|systems|infrastructure|targets|victims|sector|industr\w+|media|broadcaster|operator\w*|provider\w*|targets)'
-SEC=[('Health',r'hospital|health|medical|clinic|pharma|patient'),('Government',r'government|ministr|agenc(y|ies)|parliament|embass|diplomat|state department|council|county|municipal|city of|court|tax'),('Banking and money',r'\bbank|financ|crypto|exchange|insur|payment|fintech'),('Telecoms',r'telecom|telco|carrier|mobile operator|broadband'),('Energy and water',r'energy|power grid|utilit|oil|gas|water|nuclear|electric'),('Transport',r'airline|airport|railway|port\b|shipping|logistic|transport|aviation'),('Education',r'universit|school|college|student'),('Defence',r'military|defen[cs]e|army|navy|weapon'),('Technology',r'software|cloud|tech|saas|developer|it provider|msp|hosting|github|npm'),('Shops and food',r'retail|store|supermarket|food|restaurant|hotel|casino'),('Factories',r'manufactur|carmaker|industrial|factory|automotive'),('Media',r'media|news|broadcast|journalist')]
+SEC=[('Health',r'hospital|health|medical|clinic|pharma|patient'),('Government',r'government|ministr|agenc(y|ies)|parliament|embass|diplomat|state department|council|county|municipal|city of|court|tax'),('Banking and money',r'\bbank|financ|crypto|exchange|insur|payment|fintech'),('Telecoms',r'telecom|telco|carrier|mobile operator|broadband'),('Energy and water',r'energy|power grid|utilit|oil|gas|water|nuclear|electric'),('Transport',r'airline|airport|railway|\bport\b|shipping|logistic|transport|aviation'),('Education',r'universit|school|college|student'),('Defence',r'military|defen[cs]e|army|navy|weapon'),('Technology',r'software|cloud|tech|saas|developer|it provider|msp|hosting|github|npm'),('Shops and food',r'retail|store|supermarket|food|restaurant|hotel|casino'),('Factories',r'manufactur|carmaker|industrial|factory|automotive'),('Media',r'media|news|broadcast|journalist')]
 def sector(s):
     for n,r in SEC:
         if re.search(r,s,re.I): return n
@@ -207,6 +207,9 @@ def places(t,d):
             if i==1 and not m.group(2) and not re.match(r"\s(\w+ )?(hack|threat|apt|spies|cyberspies|spy|espionage|IT worker|state[- ]|APT)",tail): continue
             sp.append(m.span(i))
             if not org or why=='mitre' and org==c: org=c; why='report'
+    if not org:
+        m=re.search(r"(?<![\w.])(Russian|Chinese|Iranian|North Korean|Belarusian) (cyber ?-?attack|cyberattacks|cyber operation|cyber campaign|hack|wiper|disinformation)",s)
+        if m: org=W2C[m.group(1)]; why='report'; sp.append(m.span(1))
     T=[]; HIT=re.search(r'hit|breach|attack|hack|theft|ransom|stole|steal|leak|target|spy|spies|infect|compromis|outage|disrupt|data',t,re.I)
     for m in WRE.finditer(s):
         c=W2C[m.group(1)]
@@ -214,16 +217,19 @@ def places(t,d):
         a=s[m.end():m.end()+40]; b=s[max(0,m.start()-40):m.start()]
         if BADT.match(a): continue
         if m.start()<len(t):
-            if HIT and(PRE.search(b) or re.match(r"('s)?\s(\w+ ){0,2}"+ORG+r"\b",a,re.I) or re.match(r"[ ][a-z]",a) and m.group(1) in ADJ): T.append(c)
+            if HIT and(PRE.search(b) or re.match(r"('s)?\s(?!industrial cyber|cyber)(\w+ ){0,2}"+ORG+r"\b",a,re.I) or re.match(r"[ ][a-z]",a) and m.group(1) in ADJ): T.append(c)
         # In the first lines only a plain "attacks on", "targeting" or "against" counts
         elif PR2.search(b): T.append(c)
     return org,why,act,T[:5]
 # ---- Headlines. The last mark: o = official, v = the maker or its research team, p = press
 FE=[('CISA','https://www.cisa.gov/cybersecurity-advisories/all.xml','o'),('CSA Singapore','https://www.csa.gov.sg/alerts-and-advisories/rss.xml','o'),('NCSC UK','https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml','o'),('CERT-EU','https://cert.europa.eu/publications/security-advisories-rss','o'),
-('Microsoft MSRC','https://msrc.microsoft.com/blog/feed','v'),('Google Threat Intelligence','https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/','v'),('Cisco Talos','https://blog.talosintelligence.com/rss/','v'),('CrowdStrike','https://www.crowdstrike.com/en-us/blog/feed','v'),('Unit 42','https://unit42.paloaltonetworks.com/feed/','v'),
+('Microsoft MSRC','https://api.msrc.microsoft.com/update-guide/rss','v'),('Google Threat Intelligence','https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/','v'),('Cisco Talos','https://blog.talosintelligence.com/rss/','v'),('CrowdStrike','https://www.crowdstrike.com/en-us/blog/feed','v'),('Unit 42','https://unit42.paloaltonetworks.com/feed/','v'),
 ('The Hacker News','https://feeds.feedburner.com/TheHackersNews','p'),('BleepingComputer','https://www.bleepingcomputer.com/feed/','p'),('Krebs on Security','https://krebsonsecurity.com/feed/','p'),('SecurityWeek','https://www.securityweek.com/feed/','p'),('Dark Reading','https://www.darkreading.com/rss.xml','p'),('The Register','https://www.theregister.com/security/headlines.atom','p'),('The Record','https://therecord.media/feed/','p'),('CyberScoop','https://cyberscoop.com/feed/','p'),('Help Net Security','https://www.helpnetsecurity.com/feed/','p'),('Infosecurity Magazine','https://www.infosecurity-magazine.com/rss/news/','p')]
 def feed(f):
-    n,u,k=f; r=X.fromstring(get(u)); L=[]
+    n,u,k=f; b=get(u); L=[]
+    try: r=X.fromstring(b)
+    except X.ParseError:
+        q=re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',b.decode('utf-8','replace')); r=X.fromstring(re.sub(r'&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)','&amp;',q).encode())
     for i in list(r.iter('item'))+list(r.iter('{http://www.w3.org/2005/Atom}entry')):
         def g(*a):
             for t in a:
@@ -233,7 +239,7 @@ def feed(f):
             return ''
         t=txt(g('title')); l=(g('link') or '').strip(); w=when(g('pubDate','published','updated')); up=when(g('updated'))
         if t and l.startswith('http') and w and w<NOW+7200 and NOW-w<21*86400 and not re.search(r'webinar|podcast|sponsored|product showcase|week in review|\[PDF',t,re.I): L.append([n,k,cut(t,220),l.split('?utm')[0],w,txt(g('description','summary','content'))[:700],up if up>w else 0])
-    return sorted(L,key=lambda x:-x[4])[:40]
+    return sorted(L,key=lambda x:-x[4])[:12 if n=='Microsoft MSRC' else 40]
 KEV=[]
 try:
     for u in('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json','https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json'):
@@ -379,16 +385,16 @@ with F.ThreadPoolExecutor(6) as P:
 S=[s for s in S if SR.search(s[5]) and NOW-s[4]<14*86400]; ok('Mastodon, Bluesky',bool(S),len(S)); S=sorted(S,key=lambda s:-s[4])[:90] or O.get('s',[])
 # ---- Newest versions of the open tools
 T=O.get('t') or {}
-if NOW-T.get('at',0)>20*3600 and os.environ.get('GH_TOKEN'):
+if (NOW-T.get('at',0)>20*3600 or not T.get('x')) and os.environ.get('GH_TOKEN'):
     for r in 'wireshark/wireshark nmap/nmap zaproxy/zaproxy CISOfy/lynis rapid7/metasploit-framework objective-see/LuLu objective-see/KnockKnock emanuele-f/PCAPdroid celzero/rethink-app termux/termux-app MaintainTeam/Hypatia Kunzisoft/KeePassDX keepassxreboot/keepassxc bitwarden/clients VirusTotal/yara OISF/suricata snort3/snort3 zeek/zeek volatilityfoundation/volatility3 sleuthkit/autopsy NationalSecurityAgency/ghidra greenbone/openvas-scanner MISP/MISP OpenCTI-Platform/opencti beemdevelopment/Aegis mvt-project/mvt M66B/NetGuard safing/portmaster wazuh/wazuh fail2ban/fail2ban veracrypt/VeraCrypt aquasecurity/trivy sqlmapproject/sqlmap'.split():
         try:
             q=urllib.request.Request(f'https://api.github.com/repos/{r}/releases/latest',headers={'User-Agent':UA,'Authorization':'Bearer '+os.environ['GH_TOKEN']})
-            try: j=json.load(urllib.request.urlopen(q,timeout=20)); v,d=j['tag_name'],j['published_at'][:10]
-            except Exception:
-                q=urllib.request.Request(f'https://api.github.com/repos/{r}/tags?per_page=40',headers=dict(q.header_items())); L=[x['name'] for x in json.load(urllib.request.urlopen(q,timeout=20)) if re.search(r'\d+\.\d+',x['name']) and not re.search(r'rc|beta|alpha|dev|pre',x['name'],re.I)]; v=max(L,key=lambda n:[int(z) for z in re.findall(r'\d+',n)][:4]); d=''
-            m=re.search(r'\d+([._]\d+)+\w*',v); T[r.split('/')[1]]=[(m.group(0) if m else v).replace('_','.'),d]
+            j=json.load(urllib.request.urlopen(q,timeout=20)); v,d=j['tag_name'],j['published_at'][:10]
+            m=re.search(r'\d+([._]\d+)+',v); T[r.split('/')[1]]=[(m.group(0) if m else v).replace('_','.'),d]
         except Exception as e: print(r,str(e)[:60])
-    T['at']=int(NOW)
+    T['at']=int(NOW); T['x']=1
+    for k in('wireshark','nmap','metasploit-framework','sqlmap'):
+        if k in T and not T[k][1]: del T[k]
 assert NW and V, 'nothing read'
 json.dump({'at':int(NOW),'n':NW,'i':I,'v':V,'b':B,'bm':bm,'km':km,'r':R,'d':days,'s':S,'t':T,'gr':GR,'c':{c:[v[0],v[1]] for c,v in CC.items()},'st':ST},open(out+'/cyber.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(NW),'news',len(I),'attacks',len(V),'cves',len(S),'posts',os.path.getsize(out+'/cyber.json'),{k:v for k,v in ST.items() if not v[0]})
