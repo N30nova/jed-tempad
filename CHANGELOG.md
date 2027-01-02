@@ -2,6 +2,13 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 107
+
+- **New theme: Dark.** Black, dark grey and white, with thin lines and no glow. Settings, Theme, Dark. Red, amber and other colours stay only where they mean something.
+- **Control room:** the small up and down lines that ran into the date are gone.
+- **No more coloured strip beside the camera hole.** In the app the page now uses that space, so the menu has more room. In a browser the strip is black.
+- The weather picture is drawn again at once when the theme changes, so it is no longer squashed. The language box no longer has its arrow on top of the letters.
+
 ## New in version 106
 
 - **Night Racer has a joystick.** Put your thumb anywhere and the stick comes to it. A small move steers a little, a full move steers hard. Pull it down, or hold the Brake button, to slow down. Hold sides, Drag and Tilt are still in the game's Settings.

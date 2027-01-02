@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 106 (3 January 2027)
+Current version: 107 (3 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,11 +70,12 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 106
+## What's new in version 107
 
-- **Night Racer has a joystick.** Put your thumb anywhere and the stick comes to it. A small move steers a little, a full move steers hard. Pull it down, or hold the Brake button, to slow down. Hold sides, Drag and Tilt are still in the game's Settings.
-- **Night Racer has a Garage.** Four cars (sports car, hatchback, supercar, off-roader), any paint colour, gloss or matte, five kinds of stripes, wings, wheels, a light under the car, the colour of the turbo flame, your own number plate, and a setup for more grip or more speed. The car is kept on the device.
-- **Bug Squash crunches.** Every kind of bug has its own crunch, made from many tiny cracks. No two squashes in a row sound the same.
+- **New theme: Dark.** Black, dark grey and white, with thin lines and no glow. Settings, Theme, Dark. Red, amber and other colours stay only where they mean something.
+- **Control room:** the small up and down lines that ran into the date are gone.
+- **No more coloured strip beside the camera hole.** In the app the page now uses that space, so the menu has more room. In a browser the strip is black.
+- The weather picture is drawn again at once when the theme changes, so it is no longer squashed. The language box no longer has its arrow on top of the letters.
 
 Older versions are in the [version history](CHANGELOG.md).
 
