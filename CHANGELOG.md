@@ -2,6 +2,10 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 108
+
+- **Bug Squash sounds wet now.** The cracking sounds are gone. Every squash uses two real sounds, a tomato squish and a slime squish. Big bugs sound deep, small bugs sound high, and the boss gets a long one.
+
 ## New in version 107
 
 - **New theme: Dark.** Black, dark grey and white, with thin lines and no glow. Settings, Theme, Dark. Red, amber and other colours stay only where they mean something.
