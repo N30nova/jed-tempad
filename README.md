@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 102 (1 January 2027)
+Current version: 103 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,12 @@ Current version: 102 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 103
+
+- **Diplomat** (under Tools): turns casual messages into professional or more polite ones, writes, answers and improves e-mails, points out words that can sound harsh, translates, reads aloud, and has a dictionary of business words and phrases. Built-in rules always work, also offline. With your own free Groq key, or the AI on the device, the results are better.
+- **Wordsmith** is the new name of Word of the day. It now has the **words of the year** from six dictionaries, 2015 to 2026.
+- SoftwareADS is now called **Sentinel**.
 
 ## New in version 102
 
