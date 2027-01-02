@@ -2,6 +2,14 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 105
+
+- **Smoother movement across the app:** menus open tile by tile and slip back into their button, titles and labels change softly, icons sharpen into place, and digits roll when a number changes.
+- **On and Off buttons are now real switches** with a soft, springy knob.
+- Pinned buses and saved texts fly along a curve to where they are kept. Searching opens from the magnifier. Update checks and finished tasks close a ring into a check mark.
+- The edge of the screen glows softly while something takes longer to load.
+- Turn it all off with **Settings, Animations**. It is also off when the device asks for less motion.
+
 ## New in version 104
 
 - **Search for buses:** type a bus number, a stop, a road or a stop number. A bus shows its next times from the closest stop in both directions.

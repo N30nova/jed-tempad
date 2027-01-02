@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 104 (2 January 2027)
+Current version: 105 (3 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,12 +70,13 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 104
+## What's new in version 105
 
-- **Search for buses:** type a bus number, a stop, a road or a stop number. A bus shows its next times from the closest stop in both directions.
-- **Pin a bus:** pinned buses stand at the top of the Buses page with live times, and come first in the bus line of the home screen.
-- **Sunrise and sunset have a sun icon**, so that the time is not taken for the clock. Phones held upright show it too.
-- Bus lines have more room for the destination. The temperature is easy to read again in the Treehouse HQ theme.
+- **Smoother movement across the app:** menus open tile by tile and slip back into their button, titles and labels change softly, icons sharpen into place, and digits roll when a number changes.
+- **On and Off buttons are now real switches** with a soft, springy knob.
+- Pinned buses and saved texts fly along a curve to where they are kept. Searching opens from the magnifier. Update checks and finished tasks close a ring into a check mark.
+- The edge of the screen glows softly while something takes longer to load.
+- Turn it all off with **Settings, Animations**. It is also off when the device asks for less motion.
 
 Older versions are in the [version history](CHANGELOG.md).
 
