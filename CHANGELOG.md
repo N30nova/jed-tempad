@@ -2,6 +2,13 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 109
+
+- **New game: Naval Air Defence.** A 3D ship defence game that works offline. Guard your warship against drones, missiles, fighters, bombers and two bosses, by day and night, in fog and storm.
+- 12 missions, Endless, and a daily challenge with the same waves for everyone.
+- Five ships up to an aircraft carrier, five kinds of friendly aircraft, and nine upgrades with a flak cannon and a laser to unlock.
+- Play with touch, mouse, keyboard or a game controller. Best scores stay on the device.
+
 ## New in version 108
 
 - **Bug Squash sounds wet now.** The cracking sounds are gone. Every squash uses two real sounds, a tomato squish and a slime squish. Big bugs sound deep, small bugs sound high, and the boss gets a long one.
