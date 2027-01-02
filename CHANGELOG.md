@@ -2,6 +2,14 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 110
+
+- **New game: Dead Air.** Fly a delivery drone through an Asian city after the outbreak. Bring food, water and medicine along open corridors, balconies, alleys and roofs in Singapore, Seoul and Tokyo. It works offline.
+- Zombies hear the rotors, see your lamp, look for what they heard and call each other. Six kinds. Use decoys, smoke, or slow flying.
+- A workshop: five drones, six parts with three levels, six gadgets, paint. Everything that is fitted can be seen on the drone. Load the crates and check the drone before each flight.
+- 12 story missions with ranks from D to S, Endless, four challenges, and free flight.
+- Night camera, heat camera, rain, wind, fog, day and night, and real shadows from the buildings.
+
 ## New in version 109
 
 - **New game: Naval Air Defence.** A 3D ship defence game that works offline. Guard your warship against drones, missiles, fighters, bombers and two bosses, by day and night, in fog and storm.

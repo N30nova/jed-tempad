@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 109 (3 January 2027)
+Current version: 110 (3 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,12 +70,13 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 109
+## What's new in version 110
 
-- **New game: Naval Air Defence.** A 3D ship defence game that works offline. Guard your warship against drones, missiles, fighters, bombers and two bosses, by day and night, in fog and storm.
-- 12 missions, Endless, and a daily challenge with the same waves for everyone.
-- Five ships up to an aircraft carrier, five kinds of friendly aircraft, and nine upgrades with a flak cannon and a laser to unlock.
-- Play with touch, mouse, keyboard or a game controller. Best scores stay on the device.
+- **New game: Dead Air.** Fly a delivery drone through an Asian city after the outbreak. Bring food, water and medicine along open corridors, balconies, alleys and roofs in Singapore, Seoul and Tokyo. It works offline.
+- Zombies hear the rotors, see your lamp, look for what they heard and call each other. Six kinds. Use decoys, smoke, or slow flying.
+- A workshop: five drones, six parts with three levels, six gadgets, paint. Everything that is fitted can be seen on the drone. Load the crates and check the drone before each flight.
+- 12 story missions with ranks from D to S, Endless, four challenges, and free flight.
+- Night camera, heat camera, rain, wind, fog, day and night, and real shadows from the buildings.
 
 Older versions are in the [version history](CHANGELOG.md).
 
