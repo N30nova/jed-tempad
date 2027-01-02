@@ -90,3 +90,5 @@ Plate boundaries come from [PB2002](https://github.com/fraxen/tectonicplates) by
 Films, station positions and names come from [Wikidata](https://www.wikidata.org/) (CC0), film descriptions from Wikipedia (CC BY-SA 4.0), cinemas from OpenStreetMap (ODbL). Space events are worked out with [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross (MIT). With a key, film posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 The AI runs with [wllama](https://github.com/ngxson/wllama) (MIT). The models are downloaded from Hugging Face when you ask for them: Qwen3.5 (Apache 2.0) and LFM2.5 (LFM Open License).
+
+The wet sounds in Bug Squash are "Tomato squish wet" by freesound_community and "Slime squish 5" by floraphonic, both from [Pixabay](https://pixabay.com/) ([Pixabay Content License](https://pixabay.com/service/license-summary/)). They were cut shorter and change pitch with the size of the bug.
