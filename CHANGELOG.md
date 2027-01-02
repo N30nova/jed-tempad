@@ -2,6 +2,13 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 104
+
+- **Search for buses:** type a bus number, a stop, a road or a stop number. A bus shows its next times from the closest stop in both directions.
+- **Pin a bus:** pinned buses stand at the top of the Buses page with live times, and come first in the bus line of the home screen.
+- **Sunrise and sunset have a sun icon**, so that the time is not taken for the clock. Phones held upright show it too.
+- Bus lines have more room for the destination. The temperature is easy to read again in the Treehouse HQ theme.
+
 ## New in version 103
 
 - **Diplomat** (under Tools): turns casual messages into professional or more polite ones, writes, answers and improves e-mails, points out words that can sound harsh, translates, reads aloud, and has a dictionary of business words and phrases. Built-in rules always work, also offline. With your own free Groq key, or the AI on the device, the results are better.

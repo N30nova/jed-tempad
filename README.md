@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 103 (2 January 2027)
+Current version: 104 (2 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,11 +70,12 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 103
+## What's new in version 104
 
-- **Diplomat** (under Tools): turns casual messages into professional or more polite ones, writes, answers and improves e-mails, points out words that can sound harsh, translates, reads aloud, and has a dictionary of business words and phrases. Built-in rules always work, also offline. With your own free Groq key, or the AI on the device, the results are better.
-- **Wordsmith** is the new name of Word of the day. It now has the **words of the year** from six dictionaries, 2015 to 2026.
-- SoftwareADS is now called **Sentinel**.
+- **Search for buses:** type a bus number, a stop, a road or a stop number. A bus shows its next times from the closest stop in both directions.
+- **Pin a bus:** pinned buses stand at the top of the Buses page with live times, and come first in the bus line of the home screen.
+- **Sunrise and sunset have a sun icon**, so that the time is not taken for the clock. Phones held upright show it too.
+- Bus lines have more room for the destination. The temperature is easy to read again in the Treehouse HQ theme.
 
 Older versions are in the [version history](CHANGELOG.md).
 
