@@ -2,6 +2,16 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 111
+
+- **Dead Air from the drone.** You now see through the drone's own camera. Tap Tilt to look down for the drop, or drag it for any angle. Landing on the ring unloads by itself. "Behind the drone" is still there in Settings.
+- **Real city plans.** The buildings, lanes, car park, railway and shrine stand where they stand in real districts of Singapore (Toa Payoh), Seoul (Haebangchon) and Tokyo (Koenji). Plans: © OpenStreetMap contributors. Heights and looks are made up, and no names or addresses are kept.
+- People now wait inside their homes, on balconies or at their corridor door. Many more zombies, on the roads, in corridors and in some homes, with moving arms and legs.
+- Brick, plaster, tiles, wood, metal, asphalt and grass textures in Dead Air; hull plates, rust and deck grain in Naval Air Defence.
+- **Your own controls in both games.** Settings, "Move and resize": drag every button, the radar, the map and the sticks, change the size of all or only one, or swap the sides. Kept for upright and sideways screens on their own.
+- Better places from the start: buttons sit in an arc around the thumb, the radar and map are bigger, and a tap on the Dead Air map makes it large.
+- Naval Air Defence: less glare, a brightness setting, clearer targets, auto fire, and aim help with a line to the point to shoot at.
+
 ## New in version 110
 
 - **New game: Dead Air.** Fly a delivery drone through an Asian city after the outbreak. Bring food, water and medicine along open corridors, balconies, alleys and roofs in Singapore, Seoul and Tokyo. It works offline.

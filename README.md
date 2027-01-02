@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 110 (3 January 2027)
+Current version: 111 (3 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,13 +70,15 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 110
+## What's new in version 111
 
-- **New game: Dead Air.** Fly a delivery drone through an Asian city after the outbreak. Bring food, water and medicine along open corridors, balconies, alleys and roofs in Singapore, Seoul and Tokyo. It works offline.
-- Zombies hear the rotors, see your lamp, look for what they heard and call each other. Six kinds. Use decoys, smoke, or slow flying.
-- A workshop: five drones, six parts with three levels, six gadgets, paint. Everything that is fitted can be seen on the drone. Load the crates and check the drone before each flight.
-- 12 story missions with ranks from D to S, Endless, four challenges, and free flight.
-- Night camera, heat camera, rain, wind, fog, day and night, and real shadows from the buildings.
+- **Dead Air from the drone.** You now see through the drone's own camera. Tap Tilt to look down for the drop, or drag it for any angle. Landing on the ring unloads by itself. "Behind the drone" is still there in Settings.
+- **Real city plans.** The buildings, lanes, car park, railway and shrine stand where they stand in real districts of Singapore (Toa Payoh), Seoul (Haebangchon) and Tokyo (Koenji). Plans: © OpenStreetMap contributors. Heights and looks are made up, and no names or addresses are kept.
+- People now wait inside their homes, on balconies or at their corridor door. Many more zombies, on the roads, in corridors and in some homes, with moving arms and legs.
+- Brick, plaster, tiles, wood, metal, asphalt and grass textures in Dead Air; hull plates, rust and deck grain in Naval Air Defence.
+- **Your own controls in both games.** Settings, "Move and resize": drag every button, the radar, the map and the sticks, change the size of all or only one, or swap the sides. Kept for upright and sideways screens on their own.
+- Better places from the start: buttons sit in an arc around the thumb, the radar and map are bigger, and a tap on the Dead Air map makes it large.
+- Naval Air Defence: less glare, a brightness setting, clearer targets, auto fire, and aim help with a line to the point to shoot at.
 
 Older versions are in the [version history](CHANGELOG.md).
 
