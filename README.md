@@ -4,7 +4,7 @@
 
 **[Open the website](https://n30nova.github.io/jed-tempad/)** · **[Download the Android app](https://n30nova.github.io/jed-tempad/Jed-TemPad.apk)** · [Version history](CHANGELOG.md) · [Credits](CREDITS.md)
 
-Current version: 105 (3 January 2027)
+Current version: 106 (3 January 2027)
 
 ![Jed TemPad on a tablet: a 3D Earth beside the clock, weather, haze and buses](pictures/tablet.png)
 
@@ -70,13 +70,11 @@ It has **7 themes** and **11 languages**: English, Chinese, Malay, Tamil, Indone
 
 **Only in the Android app:** the card and NFC reader, infrared remote, Bluetooth keyboard and mouse, off-grid chat, fall detection, screenshots, deleted messages, Pins, and rain alerts while the app is closed. In the menu, a label shows what needs the app and what works offline.
 
-## What's new in version 105
+## What's new in version 106
 
-- **Smoother movement across the app:** menus open tile by tile and slip back into their button, titles and labels change softly, icons sharpen into place, and digits roll when a number changes.
-- **On and Off buttons are now real switches** with a soft, springy knob.
-- Pinned buses and saved texts fly along a curve to where they are kept. Searching opens from the magnifier. Update checks and finished tasks close a ring into a check mark.
-- The edge of the screen glows softly while something takes longer to load.
-- Turn it all off with **Settings, Animations**. It is also off when the device asks for less motion.
+- **Night Racer has a joystick.** Put your thumb anywhere and the stick comes to it. A small move steers a little, a full move steers hard. Pull it down, or hold the Brake button, to slow down. Hold sides, Drag and Tilt are still in the game's Settings.
+- **Night Racer has a Garage.** Four cars (sports car, hatchback, supercar, off-roader), any paint colour, gloss or matte, five kinds of stripes, wings, wheels, a light under the car, the colour of the turbo flame, your own number plate, and a setup for more grip or more speed. The car is kept on the device.
+- **Bug Squash crunches.** Every kind of bug has its own crunch, made from many tiny cracks. No two squashes in a row sound the same.
 
 Older versions are in the [version history](CHANGELOG.md).
 

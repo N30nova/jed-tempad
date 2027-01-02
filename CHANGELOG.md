@@ -2,6 +2,12 @@
 
 What changed in each version of [Jed TemPad](README.md), newest first. Names and places in old notes are as they were at that time.
 
+## New in version 106
+
+- **Night Racer has a joystick.** Put your thumb anywhere and the stick comes to it. A small move steers a little, a full move steers hard. Pull it down, or hold the Brake button, to slow down. Hold sides, Drag and Tilt are still in the game's Settings.
+- **Night Racer has a Garage.** Four cars (sports car, hatchback, supercar, off-roader), any paint colour, gloss or matte, five kinds of stripes, wings, wheels, a light under the car, the colour of the turbo flame, your own number plate, and a setup for more grip or more speed. The car is kept on the device.
+- **Bug Squash crunches.** Every kind of bug has its own crunch, made from many tiny cracks. No two squashes in a row sound the same.
+
 ## New in version 105
 
 - **Smoother movement across the app:** menus open tile by tile and slip back into their button, titles and labels change softly, icons sharpen into place, and digits roll when a number changes.
