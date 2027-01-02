@@ -8,7 +8,7 @@ Jed TemPad turns a phone or an old tablet into a smart display for your room. It
 
 iPhone and iPad cannot use the APK. Open the website there, tap Share, then Add to Home Screen.
 
-Current version: 101 (1 January 2027)
+Current version: 102 (1 January 2027)
 
 ## What it does
 
@@ -42,6 +42,12 @@ Current version: 101 (1 January 2027)
 - **Safety:** Singapore emergency numbers and world alerts
 
 It has 7 themes (Control room, Portal lab, Field guide, Bunker terminal, Smooth, Night Nova and Treehouse HQ) and 11 languages.
+
+## New in version 102
+
+- **A new menu order**, with more pages joined under one button and one short name on each button, such as SoftwareADS, LocaDeNet, Universal Remote, Nexus Comms and MailVault.
+- The group Fun is now called **Enjoyment**, and Survival is now called **SurvSkills**.
+- The search in All pages still finds every page by its own name.
 
 ## New in version 101
 
