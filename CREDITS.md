@@ -92,3 +92,7 @@ Films, station positions and names come from [Wikidata](https://www.wikidata.org
 The AI runs with [wllama](https://github.com/ngxson/wllama) (MIT). The models are downloaded from Hugging Face when you ask for them: Qwen3.5 (Apache 2.0) and LFM2.5 (LFM Open License).
 
 The wet sounds in Bug Squash are "Tomato squish wet" by freesound_community and "Slime squish 5" by floraphonic, both from [Pixabay](https://pixabay.com/) ([Pixabay Content License](https://pixabay.com/service/license-summary/)). They were cut shorter and change pitch with the size of the bug.
+
+## Dead Air city plans
+
+The building and road layout of the three districts in the game Dead Air comes from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, Open Database Licence (ODbL). It was straightened and simplified, the heights and looks are made up, and no names or addresses are kept.
